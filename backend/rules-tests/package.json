@@ -1,0 +1,19 @@
+{
+  "name": "sortix-rules-tests",
+  "private": true,
+  "description": "Tests for backend/firestore.rules on the Firestore emulator (SPEC section 12.3).",
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "test": "firebase emulators:exec --only firestore --project demo-sortix \"vitest run\"",
+    "test:watch": "firebase emulators:exec --only firestore --project demo-sortix \"vitest\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "firebase": "13.4.0",
+    "firebase-tools": "15.37.0",
+    "vitest": "5.1.2"
+  }
+}

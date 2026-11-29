@@ -64,3 +64,10 @@ fastlane/test_output
 
 # Firebase: the real config stays out of Git (see ios/GoogleService-Info.example.plist)
 GoogleService-Info.plist
+
+# Node.js tooling (backend/rules-tests and, later, backend/cleanup and web)
+node_modules/
+
+# Firebase emulator logs and local cache
+*-debug.log
+.firebase/

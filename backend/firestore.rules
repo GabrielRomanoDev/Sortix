@@ -1,0 +1,200 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function uid() {
+      return request.auth.uid;
+    }
+
+    function groupPath(groupId) {
+      return /databases/$(database)/documents/groups/$(groupId);
+    }
+
+    function tokenPath(token) {
+      return /databases/$(database)/documents/tokens/$(token);
+    }
+
+    function changedOnly(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    // Creation retries rewrite the same data (BR-26).
+    function isIdenticalRewriteByCreator() {
+      return resource.data.creatorUid == uid() && request.resource.data == resource.data;
+    }
+
+    function isOrganizerOf(groupId) {
+      return get(groupPath(groupId)).data.organizerUid == uid();
+    }
+
+    // Accidental-peek guard: the organizer's device opens only the organizer's own link and result.
+    function isNotPeekingOrganizer(data) {
+      return data.isOrganizer
+        || !exists(groupPath(data.groupId))
+        || get(groupPath(data.groupId)).data.organizerUid != uid();
+    }
+
+    function isValidExpiry(value) {
+      return value is timestamp
+        && value > request.time
+        && value < request.time + duration.value(730, 'd');
+    }
+
+    function isValidWish(wish) {
+      return wish is map
+        && wish.keys().hasAll(['description', 'createdAt', 'updatedAt'])
+        && wish.keys().hasOnly(['description', 'size', 'color', 'notes', 'link', 'createdAt', 'updatedAt'])
+        && wish.description is string && wish.description.size() > 0
+        && (!('link' in wish) || wish.link.matches('^https?://.+'));
+    }
+
+    function isValidWishAt(wishes, index) {
+      return wishes.size() <= index || isValidWish(wishes[index]);
+    }
+
+    function isValidWishMap(wishes) {
+      return wishes is map
+        && wishes.size() <= 5
+        && isValidWishAt(wishes.values(), 0)
+        && isValidWishAt(wishes.values(), 1)
+        && isValidWishAt(wishes.values(), 2)
+        && isValidWishAt(wishes.values(), 3)
+        && isValidWishAt(wishes.values(), 4);
+    }
+
+    // Token proof: the same request also touched tokens/{token}.wishesUpdatedAt.
+    function isWishListOwner(groupId, participantId) {
+      let token = get(/databases/$(database)/documents/groups/$(groupId)/participants/$(participantId)).data.token;
+      let link = getAfter(tokenPath(token)).data;
+      return link.wishesUpdatedAt == request.time
+        && request.resource.data.expiresAt == link.expiresAt;
+    }
+
+    match /groups/{groupId} {
+      allow get: if isSignedIn() && resource.data.organizerUid == uid();
+      allow list: if false;
+      allow create: if isSignedIn()
+        && request.resource.data.creatorUid == uid()
+        && request.resource.data.organizerUid == uid()
+        && request.resource.data.participantCount is int
+        && request.resource.data.participantCount >= 3
+        && request.resource.data.participantCount <= 50
+        && request.resource.data.createdAt == request.time
+        && isValidExpiry(request.resource.data.expiresAt);
+      // Recovery (BR-47): the same batch must hand the recovery token to the caller.
+      allow update: if isSignedIn()
+        && changedOnly(['organizerUid'])
+        && request.resource.data.organizerUid == uid()
+        && getAfter(/databases/$(database)/documents/recoveryTokens/$(resource.data.recoveryToken)).data.organizerUid == uid();
+      allow delete: if isSignedIn() && resource.data.organizerUid == uid();
+
+      match /participants/{participantId} {
+        allow read: if isSignedIn() && isOrganizerOf(groupId);
+        allow create: if isSignedIn()
+          && request.resource.data.creatorUid == uid()
+          && request.resource.data.linkSharedAt == null
+          && request.resource.data.revealedAt == null
+          && isValidExpiry(request.resource.data.expiresAt);
+        allow update: if isSignedIn() && (
+          isIdenticalRewriteByCreator()
+          || (isOrganizerOf(groupId)
+              && !resource.data.isOrganizer
+              && changedOnly(['linkSharedAt'])
+              && request.resource.data.linkSharedAt == request.time)
+          || (changedOnly(['revealedAt'])
+              && resource.data.revealedAt == null
+              && request.resource.data.revealedAt == request.time
+              && getAfter(tokenPath(resource.data.token)).data.revealedAt == request.time)
+        );
+        allow delete: if isSignedIn() && isOrganizerOf(groupId);
+      }
+
+      match /wishLists/{participantId} {
+        allow get: if isSignedIn();
+        allow list: if false;
+        allow create, update: if isSignedIn()
+          && request.resource.data.keys().hasOnly(['wishes', 'updatedAt', 'expiresAt'])
+          && request.resource.data.updatedAt == request.time
+          && isValidWishMap(request.resource.data.wishes)
+          && isWishListOwner(groupId, participantId);
+        allow delete: if isSignedIn() && isOrganizerOf(groupId);
+      }
+    }
+
+    match /tokens/{token} {
+      allow get: if isSignedIn()
+        && (resource == null || isNotPeekingOrganizer(resource.data));
+      allow list: if false;
+      allow create: if isSignedIn()
+        && request.resource.data.creatorUid == uid()
+        && request.resource.data.revealedAt == null
+        && request.resource.data.wishesUpdatedAt == null
+        && isValidExpiry(request.resource.data.expiresAt);
+      // Knowing the token path is the proof of holding the link.
+      allow update: if isSignedIn() && (
+        isIdenticalRewriteByCreator()
+        || (changedOnly(['revealedAt'])
+            && resource.data.revealedAt == null
+            && request.resource.data.revealedAt == request.time)
+        || (changedOnly(['wishesUpdatedAt'])
+            && request.resource.data.wishesUpdatedAt == request.time)
+      );
+      allow delete: if isSignedIn()
+        && (resource == null || isOrganizerOf(resource.data.groupId) || resource.data.creatorUid == uid());
+    }
+
+    match /assignments/{token} {
+      allow get: if isSignedIn()
+        && (resource == null || isNotPeekingOrganizer(resource.data));
+      allow list: if false;
+      allow create: if isSignedIn()
+        && request.resource.data.creatorUid == uid()
+        && isValidExpiry(request.resource.data.expiresAt);
+      allow update: if isSignedIn() && isIdenticalRewriteByCreator();
+      allow delete: if isSignedIn()
+        && (resource == null || isOrganizerOf(resource.data.groupId) || resource.data.creatorUid == uid());
+    }
+
+    match /recoveryTokens/{token} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isSignedIn()
+        && request.resource.data.creatorUid == uid()
+        && request.resource.data.organizerUid == uid()
+        && isValidExpiry(request.resource.data.expiresAt);
+      allow update: if isSignedIn() && (
+        isIdenticalRewriteByCreator()
+        || (changedOnly(['organizerUid'])
+            && request.resource.data.organizerUid == uid()
+            && getAfter(groupPath(resource.data.groupId)).data.organizerUid == uid())
+      );
+      allow delete: if isSignedIn()
+        && (resource == null || resource.data.organizerUid == uid());
+    }
+
+    match /users/{userId}/memberships/{groupId} {
+      allow read: if isSignedIn() && uid() == userId;
+      allow create, update: if isSignedIn()
+        && uid() == userId
+        && request.resource.data.groupId == groupId
+        && (
+          (request.resource.data.role == 'organizer'
+            && getAfter(groupPath(groupId)).data.organizerUid == uid())
+          || (request.resource.data.role == 'participant'
+            && get(tokenPath(request.resource.data.participantToken)).data.groupId == groupId)
+        );
+      allow delete: if isSignedIn() && (
+        uid() == userId
+        // The previous organizer's entry, removed by the device that just recovered the group.
+        || resource == null
+        || (resource.data.role == 'organizer'
+            && getAfter(groupPath(groupId)).data.organizerUid == uid())
+      );
+    }
+  }
+}
