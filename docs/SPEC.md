@@ -2791,9 +2791,10 @@ All three use one transaction:
 
 #### 13.3.8 Delete group (app, organizer)
 
-1. Read the participants (tokens and IDs) and the recovery token from the status listener's data (`OrganizerGroup`). The status screen stops listening first, so the deleted documents do not show up as changes.
-2. Delete in batches of at most 10: `groups/{g}/wishLists/{p}`, `assignments/{token}`, `tokens/{token}` and `groups/{g}/participants/{p}` for each participant.
-3. Last batch: `recoveryTokens/{token}`, `users/{uid}/memberships/{g}` and `groups/{g}`. The group goes last so the rules can still confirm the organizer during the earlier batches.
+1. `get groups/{g}` from the server (`source: .server`). Offline, Firestore would queue the batches and wait without failing; this read fails at once with `NETWORK`.
+2. Read the participants (tokens and IDs) and the recovery token from the status listener's data (`OrganizerGroup`). The status screen stops listening first, so the deleted documents do not show up as changes.
+3. Delete in batches of at most 10: `groups/{g}/wishLists/{p}`, `assignments/{token}`, `tokens/{token}` and `groups/{g}/participants/{p}` for each participant.
+4. Last batch: `recoveryTokens/{token}`, `users/{uid}/memberships/{g}` and `groups/{g}`. The group goes last so the rules can still confirm the organizer during the earlier batches.
 - Deleting a document that no longer exists is accepted, so an interrupted deletion is retried from the start.
 - Memberships on participants' devices are not reachable from the organizer's device. Those apps remove the entry when the link reports `LINK_NOT_FOUND`, and the daily cleanup job removes the rest (section 11.3).
 - **Errors:** `NOT_ORGANIZER`, `NETWORK`. A group that no longer exists counts as success. The rules refuse deleting the content of a group that is gone, so a retry after the last batch already reached the server reports `NOT_ORGANIZER`.

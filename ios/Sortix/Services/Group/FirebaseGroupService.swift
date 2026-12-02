@@ -214,6 +214,7 @@ final class FirebaseGroupService: GroupServiceProtocol, @unchecked Sendable {
     func deleteGroup(_ group: OrganizerGroup) async throws {
         do {
             let userID = try await authService.ensureSignedIn()
+            try await confirmServerIsReachable(for: group.id)
             let contentPaths = group.participants.flatMap { participant in
                 [
                     FirestorePaths.wishList(of: participant.id, in: group.id),
@@ -231,6 +232,13 @@ final class FirebaseGroupService: GroupServiceProtocol, @unchecked Sendable {
         } catch {
             throw FirebaseErrorMapper.serviceError(from: error, operation: .deleteGroup)
         }
+    }
+
+    /// Offline, Firestore queues the batches and waits for the connection without failing, which
+    /// would leave the screen deleting forever. Reading the group from the server fails at once
+    /// without internet, so the person gets the error and can retry (flow 4.11).
+    private func confirmServerIsReachable(for groupID: GroupID) async throws {
+        _ = try await firestore.document(FirestorePaths.group(groupID)).getDocument(source: .server)
     }
 
     /// Deletes in batches of `maxDeletesPerBatch`, one after the other. Paths contain tokens: never
