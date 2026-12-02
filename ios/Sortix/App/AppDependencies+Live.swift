@@ -9,9 +9,11 @@ extension AppDependencies {
     @MainActor
     static func live() -> AppDependencies {
         let authService = FirebaseAuthService(auth: Auth.auth())
+        let firestore = Firestore.firestore()
         return AppDependencies(
             authService: authService,
-            groupService: FirebaseGroupService(firestore: Firestore.firestore(), authService: authService),
+            membershipService: FirebaseMembershipService(firestore: firestore),
+            groupService: FirebaseGroupService(firestore: firestore, authService: authService),
             drawService: DrawService(engine: DrawEngine()),
             settingsStore: UserDefaultsSettingsStore(defaults: .standard),
             crashReporter: CrashlyticsReporter(crashlytics: Crashlytics.crashlytics()),

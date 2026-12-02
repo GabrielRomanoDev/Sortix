@@ -435,7 +435,7 @@ sequenceDiagram
 
 1. The list has two sections: "Organizados por você" (`role == organizer`) and "Participando" (`role == participant`).
 2. Within each section, the order is by event date (ascending, no date last) and then by membership date (most recent first).
-3. Each row shows the group name and, below it, the date and number of participants ("24 de dezembro · 8 participantes") or "Sem data definida".
+3. Each row shows the group name and, below it, the date and number of participants ("24 de dezembro · 8 participantes"); without a date, "Sem data definida" takes the date's place.
 4. Tapping an organized group opens the status screen. Tapping a joined group opens the access screen with the token saved in the membership.
 5. The Firestore listener keeps the list up to date: a group appears after a draw, after opening a link or after a recovery, and disappears after a deletion, an expiration or a recovery on another device.
 
@@ -502,9 +502,9 @@ sequenceDiagram
 - Header: "Seus grupos" (`largeTitle`), the subtitle "Seus sorteios de fim de ano" and a round accent "+" button on the right that creates a group.
 - Navigation bar (plain): only the left button, a `UIBarButtonItem` with the `info.circle` symbol and an "About" `UIMenu`: "Política de privacidade", "Ajuda e suporte" and the app version (disabled item).
 - Bottom: `PrimaryButton` "Criar novo grupo" with the `plus` symbol.
-- `UICollectionView` as an `insetGrouped` list with two sections (`organized`, `participating`), `UIListContentConfiguration.groupedHeader()` headers and `subtitleCell()` cells with the `.disclosureIndicator()` accessory.
+- `UICollectionView` as an `insetGrouped` list where each group is a card of its own (`GroupCardCell`): a tinted icon tile (`gift` on `accentSoft` for organized groups, `person.2` on `warningSoft` for joined groups), the group name, the date and number of participants, and a chevron. The first card of each role carries the `ListSectionHeaderView` title ("Organizados por você", "Participando").
 - Empty sections are hidden.
-- `UIRefreshControl` to force a new read.
+- `UIRefreshControl` to restart the listener; the list on screen stays until the new answer arrives.
 
 **States**
 
@@ -525,7 +525,7 @@ sequenceDiagram
 | `groupList.backButton` | Grupos |
 | `groupList.section.organized` | Organizados por você |
 | `groupList.section.participating` | Participando |
-| `groupList.cell.subtitle` | %1$@ · %2$lld participantes (plural on the 2nd argument: "1 participante") |
+| `groupList.cell.subtitle` | %1$@ · %#@participants@ (`participants` substitution on the 2nd argument, plural: "%arg participante" / "%arg participantes"; %1$@ is the date or `groupList.cell.noDate`) |
 | `groupList.cell.noDate` | Sem data definida |
 | `groupList.empty.title` | Nenhum grupo ainda |
 | `groupList.empty.message` | Crie um amigo secreto ou abra o link que você recebeu. |
@@ -1332,8 +1332,8 @@ protocol AuthServiceProtocol: Sendable {
 }
 
 protocol MembershipServiceProtocol: Sendable {
-    func observeMemberships() -> AsyncThrowingStream<[Membership], any Error>
-    func removeMembership(groupID: GroupID) async throws
+    func observeMemberships(of userID: UserID) -> AsyncThrowingStream<[Membership], any Error>
+    func removeMembership(groupID: GroupID, of userID: UserID) async throws
 }
 
 protocol GroupServiceProtocol: Sendable {
@@ -1573,7 +1573,8 @@ sortix/
 │   │   │   │           ├── GroupListViewController.swift
 │   │   │   │           ├── GroupListViewModel.swift
 │   │   │   │           ├── GroupListState.swift
-│   │   │   │           └── GroupListItem.swift
+│   │   │   │           ├── GroupListItem.swift
+│   │   │   │           └── GroupCardCell.swift
 │   │   │   ├── CreateGroup/
 │   │   │   │   ├── Coordinators/
 │   │   │   │   │   ├── CreateGroupCoordinator.swift

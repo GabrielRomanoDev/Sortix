@@ -24,8 +24,12 @@ final class AppCoordinator: Coordinator {
     private func makeGroupListScene() -> UIViewController {
         let viewModel = GroupListViewModel(
             authService: dependencies.authService,
+            membershipService: dependencies.membershipService,
             crashReporter: dependencies.crashReporter,
-            appVersion: appVersion()
+            calendar: .autoupdatingCurrent,
+            locale: dependencies.locale,
+            appVersion: appVersion(),
+            now: { .now }
         )
         viewModel.onNavigation = { [weak self] navigation in
             self?.handle(navigation)
@@ -45,6 +49,12 @@ final class AppCoordinator: Coordinator {
             startCreateGroupFlow()
         case .openWebPage(let page):
             presentSafari(for: page)
+        case .openOrganizedGroup:
+            // TODO(group-status): start the GroupCoordinator in organizer mode (stage 18).
+            break
+        case .openJoinedGroup:
+            // TODO(group-access): start the GroupCoordinator in participant mode with the token (stage 22).
+            break
         }
     }
 

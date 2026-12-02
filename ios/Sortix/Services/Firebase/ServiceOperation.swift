@@ -5,6 +5,8 @@
 enum ServiceOperation: String, Sendable {
     case signIn
     case createGroup
+    case observeMemberships
+    case removeMembership
     case openLink
     case reveal
     case loadWishes

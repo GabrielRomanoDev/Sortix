@@ -1,22 +1,35 @@
 import UIKit
 
 /// Root view of the group list: the header with the round add button, the content area and the
-/// "Criar novo grupo" button. The list of groups will take the content area once memberships load.
+/// "Criar novo grupo" button. The content area shows either the list of groups or the state view
+/// (loading, empty or error).
 final class GroupListView: UIView {
     let addButton: UIButton
     let headerView: ScreenHeaderView
     let stateView = UIContentUnavailableView(configuration: .empty())
+    let collectionView: UICollectionView
+    let refreshControl = UIRefreshControl()
     let createButton: PrimaryButton
 
-    /// - Parameter onCreate: Called by both create buttons. Assign it with `[weak self]`.
-    init(onCreate: @escaping @MainActor () -> Void) {
+    /// - Parameters:
+    ///   - layout: Built by the ViewController, which knows which sections have a header.
+    ///   - onCreate: Called by both create buttons. Assign it with `[weak self]`.
+    init(layout: UICollectionViewLayout, onCreate: @escaping @MainActor () -> Void) {
+        collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
         let addButton = UIButton(configuration: .filled())
         self.addButton = addButton
         headerView = ScreenHeaderView(titleFont: TypographyToken.largeTitle, accessoryView: addButton)
         createButton = PrimaryButton(title: "", image: IconToken.add.image, action: onCreate)
         super.init(frame: .zero)
         setUpAddButton(onCreate: onCreate)
+        setUpCollectionView()
         setUpLayout()
+    }
+
+    /// Shows the list, or the state view in its place.
+    func setListHidden(_ isHidden: Bool) {
+        collectionView.isHidden = isHidden
+        stateView.isHidden = !isHidden
     }
 
     @available(*, unavailable)
@@ -41,6 +54,12 @@ final class GroupListView: UIView {
         ])
     }
 
+    private func setUpCollectionView() {
+        collectionView.backgroundColor = ColorToken.background
+        collectionView.refreshControl = refreshControl
+        collectionView.isHidden = true
+    }
+
     private func setUpLayout() {
         backgroundColor = ColorToken.background
         // `UIContentUnavailableView` keeps the height of its content, so it is centered inside a
@@ -48,7 +67,7 @@ final class GroupListView: UIView {
         // to that space directly would stretch the header instead.
         let footerView = FooterActionView(button: createButton)
         let stateContainer = UIView()
-        stateContainer.addSubviewsForAutoLayout(stateView)
+        stateContainer.addSubviewsForAutoLayout(collectionView, stateView)
         addSubviewsForAutoLayout(headerView, stateContainer, footerView)
         NSLayoutConstraint.activate([
             headerView.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor),
@@ -59,6 +78,11 @@ final class GroupListView: UIView {
             stateContainer.leadingAnchor.constraint(equalTo: leadingAnchor),
             stateContainer.trailingAnchor.constraint(equalTo: trailingAnchor),
             stateContainer.bottomAnchor.constraint(equalTo: footerView.topAnchor),
+
+            collectionView.topAnchor.constraint(equalTo: stateContainer.topAnchor),
+            collectionView.leadingAnchor.constraint(equalTo: stateContainer.leadingAnchor),
+            collectionView.trailingAnchor.constraint(equalTo: stateContainer.trailingAnchor),
+            collectionView.bottomAnchor.constraint(equalTo: stateContainer.bottomAnchor),
 
             stateView.centerYAnchor.constraint(equalTo: stateContainer.centerYAnchor),
             stateView.leadingAnchor.constraint(equalTo: stateContainer.leadingAnchor),

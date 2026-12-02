@@ -529,6 +529,52 @@
         }
       }
     },
+    "groupList.cell.noDate": {
+      "comment": "Shown in place of the event date on a group card when the group has no date.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem data definida"
+          }
+        }
+      }
+    },
+    "groupList.cell.subtitle": {
+      "comment": "Subtitle of a group card. %1$@ is the formatted event date, such as \"24 de dezembro\", or \"Sem data definida\"; the second argument is the number of participants.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %#@participants@"
+          },
+          "substitutions": {
+            "participants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg participante"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg participantes"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "groupList.createButton.accessibilityLabel": {
       "comment": "VoiceOver label of the + button in the group list navigation bar.",
       "extractionState": "manual",
@@ -585,6 +631,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Não foi possível carregar seus grupos."
+          }
+        }
+      }
+    },
+    "groupList.section.organized": {
+      "comment": "Title of the group list section with the groups this device organizes, shown in uppercase.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Organizados por você"
+          }
+        }
+      }
+    },
+    "groupList.section.participating": {
+      "comment": "Title of the group list section with the groups this device takes part in, shown in uppercase.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Participando"
           }
         }
       }

@@ -6,6 +6,7 @@ extension AppDependencies {
     @MainActor
     static func mock(
         authService: any AuthServiceProtocol = MockAuthService(),
+        membershipService: any MembershipServiceProtocol = MockMembershipService(),
         groupService: any GroupServiceProtocol = MockGroupService(),
         drawService: any DrawServiceProtocol = MockDrawService(),
         settingsStore: any LocalSettingsStoreProtocol = MockSettingsStore(),
@@ -14,6 +15,7 @@ extension AppDependencies {
     ) -> AppDependencies {
         AppDependencies(
             authService: authService,
+            membershipService: membershipService,
             groupService: groupService,
             drawService: drawService,
             settingsStore: settingsStore,

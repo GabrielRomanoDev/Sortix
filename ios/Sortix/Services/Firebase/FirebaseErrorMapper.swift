@@ -61,7 +61,7 @@ enum FirebaseErrorMapper {
             .organizerLinkBlocked
         case .markLinkShared, .observeGroup, .deleteGroup:
             .notOrganizer
-        case .signIn, .createGroup, .recoveryPreview, .claimGroup:
+        case .signIn, .createGroup, .observeMemberships, .removeMembership, .recoveryPreview, .claimGroup:
             .unknown
         }
     }
@@ -72,7 +72,7 @@ enum FirebaseErrorMapper {
             .linkNotFound
         case .markLinkShared, .observeGroup, .deleteGroup:
             .groupNotFound
-        case .signIn, .createGroup:
+        case .signIn, .createGroup, .observeMemberships, .removeMembership:
             .unknown
         }
     }
