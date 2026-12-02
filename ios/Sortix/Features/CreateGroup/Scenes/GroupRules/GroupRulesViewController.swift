@@ -97,7 +97,8 @@ final class GroupRulesViewController: UIViewController {
         rulesView.eventDatePickerRow.configure(
             date: eventDate,
             minimumDate: viewModel.minimumEventDate,
-            errorMessage: state.eventDateError == nil ? nil : String(localized: .groupRulesEventDateErrorPast)
+            maximumDate: viewModel.maximumEventDate,
+            errorMessage: eventDateMessage(for: state.eventDateError)
         )
     }
 
@@ -118,6 +119,14 @@ final class GroupRulesViewController: UIViewController {
         let limit = Money(amountMinor: FieldLimits.maxGiftValueMinor, currencyCode: value.currencyCode)
         let formattedLimit = limit.amount.formatted(.currency(code: limit.currencyCode).locale(viewModel.locale))
         return String(localized: .groupRulesMaxValueErrorTooHigh(formattedLimit))
+    }
+
+    private func eventDateMessage(for error: ValidationError?) -> String? {
+        switch error {
+        case .dateInPast: String(localized: .groupRulesEventDateErrorPast)
+        case .outOfRange: String(localized: .groupRulesEventDateErrorTooFar)
+        default: nil
+        }
     }
 
     private func tooLongMessage(for error: ValidationError?) -> String? {

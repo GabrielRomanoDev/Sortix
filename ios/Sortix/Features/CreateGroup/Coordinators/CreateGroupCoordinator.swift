@@ -3,14 +3,18 @@ import UIKit
 
 /// The group creation flow, presented modally with its own navigation: rules → participants →
 /// detail → review. Owns the draft and confirms the discard when the person leaves with data.
+///
+/// Leaving without a group dismisses the modal here. A created group is reported while the modal is
+/// still on screen: the parent dismisses it and opens the group (flow 4.3, step 9).
 @MainActor
 final class CreateGroupCoordinator: NSObject, Coordinator {
     enum Result: Equatable {
         case cancelled
+        case created(GroupID)
     }
 
     var childCoordinators: [any Coordinator] = []
-    /// Called once, after the modal is gone.
+    /// Called once: after the modal is gone when cancelled, with the modal still shown when created.
     var onFinish: ((Result) -> Void)?
 
     private let router: any NavigationRouting
@@ -74,6 +78,23 @@ final class CreateGroupCoordinator: NSObject, Coordinator {
         return ParticipantDetailViewController(viewModel: viewModel)
     }
 
+    private func makeDrawReviewScene() -> UIViewController {
+        let viewModel = DrawReviewViewModel(
+            draftStore: draftStore,
+            drawService: dependencies.drawService,
+            groupService: dependencies.groupService,
+            settingsStore: dependencies.settingsStore,
+            crashReporter: dependencies.crashReporter,
+            calendar: .autoupdatingCurrent,
+            locale: dependencies.locale,
+            now: .now
+        )
+        viewModel.onNavigation = { [weak self] navigation in
+            self?.handle(navigation)
+        }
+        return DrawReviewViewController(viewModel: viewModel)
+    }
+
     // MARK: - Navigation
 
     private func handle(_ navigation: GroupRulesViewModel.Navigation) {
@@ -94,8 +115,7 @@ final class CreateGroupCoordinator: NSObject, Coordinator {
         case .showRestrictionsTip(let onConfirm):
             presentRestrictionsTip(onConfirm: onConfirm)
         case .review:
-            // TODO(create-group-draw-review): push the review once stage 16 adds it.
-            break
+            router.push(makeDrawReviewScene(), animated: true, onPop: nil)
         }
     }
 
@@ -103,6 +123,15 @@ final class CreateGroupCoordinator: NSObject, Coordinator {
         switch navigation {
         case .done, .removed:
             router.pop(animated: true)
+        }
+    }
+
+    private func handle(_ navigation: DrawReviewViewModel.Navigation) {
+        switch navigation {
+        case .editRules:
+            router.popToRoot(animated: true)
+        case .created(let groupID):
+            onFinish?(.created(groupID))
         }
     }
 
@@ -167,6 +196,8 @@ extension CreateGroupCoordinator: UIAdaptivePresentationControllerDelegate {
     }
 
     func presentationControllerDidAttemptToDismiss(_ presentationController: UIPresentationController) {
+        // Closing halfway through the writes could leave a group the person never sees (flow 4.3).
+        guard !draftStore.isCreatingGroup else { return }
         confirmDiscard()
     }
 

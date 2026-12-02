@@ -277,6 +277,246 @@
         }
       }
     },
+    "draw.failure.giverWithoutReceivers": {
+      "comment": "Why the draw is impossible. %@ is the name of the participant who cannot draw anybody.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ não pode tirar ninguém, porque está nas restrições de todos os outros participantes."
+          }
+        }
+      }
+    },
+    "draw.failure.onlyMutualPairs": {
+      "comment": "Why the draw is impossible: only draws with two people drawing each other exist, which the app forbids.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com essas restrições, o único sorteio possível teria duas pessoas tirando uma à outra. Remova alguma restrição ou adicione participantes."
+          }
+        }
+      }
+    },
+    "draw.failure.receiverWithoutGivers": {
+      "comment": "Why the draw is impossible. %@ is the name of the participant nobody can draw.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguém pode tirar %@. Remova uma restrição ou adicione participantes."
+          }
+        }
+      }
+    },
+    "draw.failure.receiversShareTooFewGivers": {
+      "comment": "Why the draw is impossible. %1$@ is a list of two or more names, such as \"Mãe e Pedro\"; %2$@ is the list of the only people who can draw them.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ só podem ser tirados por %2$@. Remova restrições ou adicione participantes."
+          }
+        }
+      }
+    },
+    "draw.failure.searchLimitReached": {
+      "comment": "Why the draw is impossible: the search gave up without finding a valid draw.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não encontramos um sorteio que respeite todas as restrições. Tente remover algumas."
+          }
+        }
+      }
+    },
+    "drawReview.button.checking": {
+      "comment": "Title of the review button while the app checks whether a draw is possible.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificando as restrições…"
+          }
+        }
+      }
+    },
+    "drawReview.button.draw": {
+      "comment": "Main button of the review screen that runs the draw and creates the group.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sortear"
+          }
+        }
+      }
+    },
+    "drawReview.edit": {
+      "comment": "Button on the summary card of the review that goes back to the group name and rules.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar"
+          }
+        }
+      }
+    },
+    "drawReview.edit.accessibilityLabel": {
+      "comment": "Accessibility label of the Edit button on the review summary card.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar grupo"
+          }
+        }
+      }
+    },
+    "drawReview.error.network": {
+      "comment": "Message of the draw error alert when there is no internet.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifique sua conexão e tente de novo. Se o sorteio já tiver sido salvo, ele aparecerá na sua lista."
+          }
+        }
+      }
+    },
+    "drawReview.error.title": {
+      "comment": "Title of the alert shown when the group could not be saved after the draw.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível sortear"
+          }
+        }
+      }
+    },
+    "drawReview.feasible": {
+      "comment": "Notice on the review screen when a draw that respects every restriction exists.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tudo certo. O sorteio é possível com essas restrições."
+          }
+        }
+      }
+    },
+    "drawReview.summary.participants": {
+      "comment": "Row title on the review screen, followed by the number of participants.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Participantes"
+          }
+        }
+      }
+    },
+    "drawReview.summary.restrictions": {
+      "comment": "Row title on the review screen, followed by the number of restrictions.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restrições"
+          }
+        }
+      }
+    },
+    "drawReview.title": {
+      "comment": "Title of the review screen, step 3 of the creation flow.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisão"
+          }
+        }
+      }
+    },
+    "drawReview.warning.locked": {
+      "comment": "Warning on the review screen: participants and restrictions are locked after the draw.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depois do sorteio, não será possível alterar participantes nem restrições."
+          }
+        }
+      }
+    },
+    "drawReview.warning.threeParticipants": {
+      "comment": "Warning on the review screen when the group has exactly 3 participants.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com 3 participantes, quem souber quem tirou consegue descobrir o sorteio inteiro."
+          }
+        }
+      }
+    },
+    "group.rules.eventDate": {
+      "comment": "Label of the event date in a group summary.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data"
+          }
+        }
+      }
+    },
+    "group.rules.location": {
+      "comment": "Label of the event location in a group summary.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local"
+          }
+        }
+      }
+    },
+    "group.rules.maxValue": {
+      "comment": "Label of the maximum gift value in a group summary.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor máximo"
+          }
+        }
+      }
+    },
     "groupList.backButton": {
       "comment": "Back button title on screens opened from the group list.",
       "extractionState": "manual",
@@ -381,6 +621,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "A data não pode ser anterior a hoje."
+          }
+        }
+      }
+    },
+    "groupRules.eventDate.error.tooFar": {
+      "comment": "Error below the event date when it is more than one year from today.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha uma data até daqui a 1 ano."
           }
         }
       }

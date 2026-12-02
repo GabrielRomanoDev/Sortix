@@ -27,10 +27,11 @@ final class DatePickerRow: UIView {
         fatalError("init(coder:) is not supported; DatePickerRow is built in code.")
     }
 
-    /// Shows the given date, the earliest date allowed and the validation message. Does not call
+    /// Shows the given date, the range of dates allowed and the validation message. Does not call
     /// `onDateChange`.
-    func configure(date: Date, minimumDate: Date?, errorMessage: String?) {
+    func configure(date: Date, minimumDate: Date?, maximumDate: Date?, errorMessage: String?) {
         datePicker.minimumDate = minimumDate
+        datePicker.maximumDate = maximumDate
         if datePicker.date != date {
             datePicker.setDate(date, animated: false)
         }

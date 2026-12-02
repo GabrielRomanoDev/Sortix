@@ -15,7 +15,7 @@ npm test
 
 `npm test` starts the emulator with the demo project `demo-sortix`, so it never touches the real Firebase project. The same tests run on GitHub Actions (`.github/workflows/checks.yml`).
 
-Deploy the rules and indexes (Firebase CLI signed in to `sortix-amigo-secreto`):
+Deploy the rules and indexes (Firebase CLI signed in to the account that owns project `sortix-b7d7a`):
 
 ```sh
 npx firebase-tools deploy --only firestore

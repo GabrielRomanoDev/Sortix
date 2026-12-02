@@ -1,5 +1,5 @@
-/// Checks a draw result against BR-18 to BR-21. Mirrored in TypeScript by the `createGroup`
-/// Function, which re-validates the draw before writing (section 10.7).
+/// Checks a draw result against BR-18 to BR-21. `FirebaseGroupService` runs it right before
+/// writing, because there is no server code to check the draw (section 10.7).
 enum AssignmentValidator {
     static func isValid(_ assignment: Assignment, for input: DrawInput) -> Bool {
         let participants = Set(input.participantIDs)

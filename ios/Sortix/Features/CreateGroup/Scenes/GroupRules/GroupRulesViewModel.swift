@@ -20,6 +20,8 @@ final class GroupRulesViewModel {
     let currencyCode = "BRL"
     /// The earliest date the picker allows: today (BR-04).
     let minimumEventDate: Date?
+    /// The latest date the picker allows: one year from today (BR-04).
+    let maximumEventDate: Date?
 
     private let draftStore: CreateGroupDraftStore
     private let calendar: Calendar
@@ -36,6 +38,7 @@ final class GroupRulesViewModel {
         let today = CalendarDate(date: now, calendar: calendar)
         self.today = today
         self.minimumEventDate = today.date(in: calendar)
+        self.maximumEventDate = GroupDraftValidator.latestEventDate(today: today).date(in: calendar)
     }
 
     func viewDidLoad() {

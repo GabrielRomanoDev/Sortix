@@ -54,10 +54,13 @@ final class AppCoordinator: Coordinator {
             presentingRouter: router,
             dependencies: dependencies
         )
-        // TODO(create-group-draw-review): on `.created`, start the group flow (stage 16).
-        coordinator.onFinish = { [weak self, weak coordinator] _ in
+        coordinator.onFinish = { [weak self, weak coordinator] result in
             guard let self, let coordinator else { return }
             removeChild(coordinator)
+            if case .created = result {
+                // TODO(group-status): push the organizer's status screen once the modal is gone (stage 18).
+                router.dismiss(animated: true, completion: nil)
+            }
         }
         addChild(coordinator)
         coordinator.start()

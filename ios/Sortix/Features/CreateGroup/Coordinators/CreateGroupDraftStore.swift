@@ -5,6 +5,8 @@
 @MainActor
 final class CreateGroupDraftStore {
     var draft = GroupDraft()
+    /// Set by the review while the group is being written, so the modal cannot be closed halfway.
+    var isCreatingGroup = false
 
     /// Whether anything was filled in, which makes leaving the flow ask for confirmation.
     var hasData: Bool {

@@ -62,7 +62,7 @@ Sortix is an iPhone app that organizes Secret Santa ("amigo secreto") without si
 | Subtitle | Sorteio fácil com link pessoal |
 | Domain | `sortixamigosecreto.com.br` |
 | Bundle ID | `br.com.sortixamigosecreto.app.Sortix` (final after the first submission) |
-| Firebase project ID | `sortix-amigo-secreto` (final) |
+| Firebase project ID | `sortix-b7d7a` (final; display name "sortix-amigo-secreto") |
 | Firestore region | `southamerica-east1` (São Paulo) |
 | Minimum iOS | 17.0 |
 | Devices | iPhone only, portrait only |
@@ -157,7 +157,7 @@ Size limits are centralized in `FieldLimits` (app) and `web/js/limits.js` (websi
 - **BR-01** The group name is required and has 1 to 50 characters after trimming leading and trailing spaces.
 - **BR-02** Group rules are optional: maximum value, event date, location and notes. There are no other fields in v1.
 - **BR-03** The maximum value, if set, must be greater than zero and at most R$ 100,000.00. It is stored as an integer in cents together with the currency code (`BRL` in v1).
-- **BR-04** The date, if set, is a date only, without time. It cannot be earlier than today in the organizer's device calendar at creation time. It is stored as `YYYY-MM-DD` text so it does not shift days in another time zone.
+- **BR-04** The date, if set, is a date only, without time. It cannot be earlier than today nor later than the same day one year from today, in the organizer's device calendar at creation time; the limit keeps `expiresAt` (BR-51) inside what the security rules accept. It is stored as `YYYY-MM-DD` text so it does not shift days in another time zone.
 - **BR-05** Location has up to 120 characters; group notes, up to 500.
 - **BR-06** The group only exists on the server from the moment of the draw. There is no saved draft. Leaving the creation flow discards the data, with a confirmation if anything was filled in.
 - **BR-07** After the draw, name, rules, participants and restrictions do not change in v1. Only these change: link-shared status, reveal, suggestions, organizer (through recovery) and group deletion.
@@ -275,7 +275,7 @@ The flow is presented modally, with its own navigation, by the `CreateGroupCoord
 
 **Step 3 — Review and draw (screen 4)**
 
-1. The screen shows the summary: group, rules, participants and restrictions.
+1. The screen shows the summary: group name and rules, and the number of participants and restrictions. "Editar" goes back to step 1.
 2. On open, the app checks draw feasibility (flow 4.3, steps 1 and 2). If it is impossible, it shows the reason and the "Sortear" button is disabled.
 3. It shows the warnings: lock after the draw and, with 3 participants, the possibility of deduction.
 4. "Sortear" starts flow 4.3.
@@ -557,7 +557,7 @@ sequenceDiagram
 - Header: "Novo grupo" with the progress bar on the first segment.
 - `FormScrollView` with three sections:
   - "Nome do grupo": `TextFieldRow` for the name (`returnKeyType = .next`, `autocapitalizationType = .sentences`).
-  - "Regras (opcional)": `CurrencyFieldRow` for the maximum value (`keyboardType = .numberPad`, digits fill the cents from right to left and the value is formatted with `Decimal.FormatStyle.Currency`), `ToggleRow` "Data da confraternização" which, when on, shows a `DatePickerRow` "Data" with the compact picker on the right (`UIDatePicker` with `datePickerMode = .date`, `preferredDatePickerStyle = .compact`, `minimumDate` = today) and `TextFieldRow` for the location.
+  - "Regras (opcional)": `CurrencyFieldRow` for the maximum value (`keyboardType = .numberPad`, digits fill the cents from right to left and the value is formatted with `Decimal.FormatStyle.Currency`), `ToggleRow` "Data da confraternização" which, when on, shows a `DatePickerRow` "Data" with the compact picker on the right (`UIDatePicker` with `datePickerMode = .date`, `preferredDatePickerStyle = .compact`, `minimumDate` = today, `maximumDate` = one year from today) and `TextFieldRow` for the location.
   - "Observações": `TextViewRow` without a title, with the footer "Todos os participantes veem estas regras."
 - Error messages (`InlineErrorLabel`) below each field.
 - Bottom: `PrimaryButton` "Próximo: participantes" (disabled until the name is valid).
@@ -594,6 +594,8 @@ There is no loading: the screen does not access the network.
 | `groupRules.name.error.empty` | Informe o nome do grupo. |
 | `groupRules.maxValue.error.zero` | Informe um valor maior que zero. |
 | `groupRules.maxValue.error.tooHigh` | O valor máximo permitido é %@. |
+| `groupRules.eventDate.error.past` | A data não pode ser anterior a hoje. |
+| `groupRules.eventDate.error.tooFar` | Escolha uma data até daqui a 1 ano. |
 | `createGroup.discard.title` | Descartar grupo? |
 | `createGroup.discard.message` | Os dados preenchidos serão perdidos. |
 | `createGroup.discard.confirm` | Descartar |
@@ -722,36 +724,37 @@ There is no loading: the screen does not access the network.
 
 **Components**
 
-- `UICollectionView` as an `insetGrouped` list:
-  - "Grupo": name and filled-in rules (formatted value, formatted date, location, notes).
-  - "Participantes": names, with the count in the footer.
-  - "Restrições": one row per restriction ("Mãe não pode ser tirada por Pedro") or "Nenhuma restrição".
-  - "Avisos": lock after the draw and, with 3 participants, the possibility of deduction.
-  - Impossibility message, when there is one, in a cell with the `exclamationmark.triangle.fill` symbol in `ColorToken.warning`.
-- `PrimaryButton` "Sortear" pinned at the bottom.
+- Navigation bar (plain): Back and the title "Etapa 3 de 3".
+- Header: "Revisão" with the progress bar full.
+- `FormScrollView` with:
+  - Summary card (`GroupSummaryCardView`): group name with the "Editar" button (back to step 1), the filled-in rules in two columns (formatted value, formatted date, location) and the notes below them.
+  - Counts card: "Participantes" and "Restrições" with their numbers (each "X não pode tirar Y" counts once).
+  - Feasibility notice (`NoticeBannerView`): green with `checkmark.circle` when the draw is possible; amber with `exclamationmark.triangle.fill` and the reason (section 10.5) when it is impossible. Hidden while checking.
+  - Amber notice with `lock`: participants and restrictions are locked after the draw.
+  - Amber notice with `eye.slash`, only with 3 participants: the possibility of deduction (BR-24).
+- `PrimaryButton` "Sortear" with the `shuffle` symbol, pinned at the bottom.
 
 **States**
 
 | State | What shows |
 |---|---|
 | Checking | Summary visible; the button shows "Verificando as restrições…" and is disabled. |
-| Impossible | Message with the reason (section 10.5); button disabled. |
-| Ready | "Sortear" button enabled. |
-| Drawing | Button with a progress indicator; interaction blocked; the modal dismiss gesture is disabled. |
+| Impossible | Notice with the reason (section 10.5); button disabled. |
+| Ready | "Tudo certo" notice; "Sortear" button enabled. |
+| Drawing | Button with a progress indicator; the form and Back are blocked; the modal dismiss gesture is ignored. |
 | Error | "Não foi possível sortear" alert with "Tentar novamente" and "Cancelar". |
-| Success | The coordinator dismisses the modal and opens screen 5. |
+| Success | The `AppCoordinator` dismisses the modal (screen 5 arrives with the `GroupCoordinator`). |
 
 **Localization keys**
 
 | Key | pt-BR text |
 |---|---|
 | `drawReview.title` | Revisão |
-| `drawReview.section.group` | Grupo |
-| `drawReview.section.participants` | Participantes |
-| `drawReview.section.restrictions` | Restrições |
-| `drawReview.restriction.row` | %1$@ não pode ser tirado(a) por %2$@ |
-| `drawReview.restrictions.none` | Nenhuma restrição |
-| `drawReview.section.warnings` | Antes de sortear |
+| `drawReview.edit` | Editar |
+| `drawReview.edit.accessibilityLabel` | Editar grupo |
+| `drawReview.summary.participants` | Participantes |
+| `drawReview.summary.restrictions` | Restrições |
+| `drawReview.feasible` | Tudo certo. O sorteio é possível com essas restrições. |
 | `drawReview.warning.locked` | Depois do sorteio, não será possível alterar participantes nem restrições. |
 | `drawReview.warning.threeParticipants` | Com 3 participantes, quem souber quem tirou consegue descobrir o sorteio inteiro. |
 | `drawReview.button.draw` | Sortear |
@@ -766,11 +769,10 @@ There is no loading: the screen does not access the network.
 | `group.rules.maxValue` | Valor máximo |
 | `group.rules.eventDate` | Data |
 | `group.rules.location` | Local |
-| `group.rules.notes` | Observações |
 
-**Navigation:** Back → screen 3 (except in the "Drawing" state); success → end of the `CreateGroupCoordinator`.
+**Navigation:** Back → screen 3 (except in the "Drawing" state); "Editar" → screen 2; success → end of the `CreateGroupCoordinator` with `.created(groupId)`.
 
-**Accessibility:** when the impossibility message appears, `.layoutChanged` with focus on it; during the draw, the button announces "Em andamento" (native to the indicator); warnings read as regular text.
+**Accessibility:** when the impossibility notice appears, `.layoutChanged` with focus on it; during the draw, the button announces "Em andamento" (native to the indicator); notices read as regular text.
 
 ### 5.6 Screen 5 — Group status (organizer)
 
@@ -1618,6 +1620,7 @@ sortix/
 │   │   │       ├── ListSectionHeaderView.swift
 │   │   │       ├── AvatarView.swift
 │   │   │       ├── PersonPillView.swift
+│   │   │       ├── NoticeBannerView.swift
 │   │   │       └── WishCardContentView.swift
 │   │   ├── Extensions/
 │   │   │   ├── UIView+Constraints.swift
@@ -2726,7 +2729,7 @@ Tokens are 32 bytes from a cryptographically secure generator (`SystemRandomNumb
 2. Generate one access token per participant, the recovery token and `expiresAt` (`ExpiryCalculator`: event date + 60 days at 00:00 UTC or, without a date, now + 120 days). The full request, with IDs and tokens, is kept in memory for retries.
 3. **Content batches** (up to 100 writes each): for each participant, `groups/{g}/participants/{p}`, `tokens/{token}` and `assignments/{token}`.
 4. **Commit batch:** `groups/{g}` (with `createdAt = serverTimestamp()`), `recoveryTokens/{token}` and `users/{uid}/memberships/{g}` (`role: organizer`). The group appears in the list only after this batch, and links are shared only after it.
-5. **Retry (BR-26):** steps 3 and 4 are repeated with the same request. Content documents are accepted as identical rewrites. Before repeating step 4, the app reads `groups/{g}`; if it exists with `organizerUid == uid`, the creation already succeeded.
+5. **Retry (BR-26):** steps 3 and 4 are repeated with the same request. Content documents are accepted as identical rewrites. If the commit batch is refused with `permission-denied`, the app reads `groups/{g}`: if it exists with `organizerUid == uid`, the first commit already reached the server and the creation succeeded. A refused read means the group does not exist, because the rules deny `get` on a missing group.
 - **Output:** `CreatedGroup` with the participants' tokens and the recovery token, built from the request itself.
 - **Errors:** `NETWORK`, `UNKNOWN`.
 
@@ -3038,7 +3041,7 @@ routeIfReady():               // also called when authentication and the creatio
 | 12 | Exactly 3 participants | Deduction warning on the review | BR-24 |
 | 13 | Restrictions leave a single possible draw | Allowed. Whoever knows the restrictions may deduce part of the result; there is no warning in v1 (counting solutions would be expensive) | — |
 | 14 | 50 participants with many restrictions | Sampling and search off the main thread; step limit with its own message | 10.2 |
-| 15 | Date in the past | Blocked at creation; the `UIDatePicker` does not allow it | BR-04 |
+| 15 | Date in the past or more than one year ahead | Blocked at creation; the `UIDatePicker` does not allow it | BR-04 |
 | 16 | The event date has passed | Nothing changes until expiration | BR-51 |
 | 17 | Organizer and participant in different time zones | The date is `YYYY-MM-DD` text, so the day is the same for everyone | BR-04 |
 | 18 | Maximum value typed as zero or above the limit | Error on the field | BR-03 |
@@ -3102,7 +3105,7 @@ Framework: Swift Testing (`import Testing`, `@Test`, `#expect`, parameterized te
 |---|---|
 | `DrawEngineTests` | T1 to T16 from section 10.8 |
 | `AssignmentValidatorTests` | Valid, broken bijection, self-assignment, mutual pair, violated restriction, missing participant, extra participant |
-| `GroupDraftValidatorTests` | Empty name, spaces only, 50 and 51 characters (with emoji); 2, 3, 50 and 51 participants; duplicate names (vectors); organizer missing and duplicated; value 0, 1, 10,000,000 and 10,000,001 cents; date yesterday, today and tomorrow (injected calendar and clock); location and notes limits; restriction on a nonexistent participant and on oneself |
+| `GroupDraftValidatorTests` | Empty name, spaces only, 50 and 51 characters (with emoji); 2, 3, 50 and 51 participants; duplicate names (vectors); organizer missing and duplicated; value 0, 1, 10,000,000 and 10,000,001 cents; date yesterday, today, tomorrow, one year ahead and one year and one day ahead (injected calendar and clock); location and notes limits; restriction on a nonexistent participant and on oneself |
 | `WishValidatorTests` | Empty description, 100 and 101 characters; size, color and notes limits; description only; all fields |
 | `NameNormalizerTests` | Vectors from `normalization.json` |
 | `LinkNormalizerTests` | `loja.com/x` becomes `https://loja.com/x`; `http://` and `https://` accepted; `javascript:`, `ftp:`, `mailto:` rejected; leading and trailing spaces removed; 2,000 and 2,001 characters; URL without a host rejected |

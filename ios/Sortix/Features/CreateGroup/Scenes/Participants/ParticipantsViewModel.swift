@@ -136,7 +136,7 @@ final class ParticipantsViewModel {
 
     private func append(_ name: String) {
         let participant = ParticipantDraft(
-            id: ParticipantID(rawValue: UUID().uuidString),
+            id: ParticipantID(rawValue: UUID().uuidString.lowercased()),
             name: name,
             isOrganizer: false
         )
@@ -148,7 +148,7 @@ final class ParticipantsViewModel {
     private func addOrganizerIfNeeded() {
         guard !draftStore.draft.participants.contains(where: \.isOrganizer) else { return }
         let organizer = ParticipantDraft(
-            id: ParticipantID(rawValue: UUID().uuidString),
+            id: ParticipantID(rawValue: UUID().uuidString.lowercased()),
             name: settingsStore.lastOrganizerName ?? "",
             isOrganizer: true
         )

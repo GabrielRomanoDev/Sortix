@@ -35,7 +35,7 @@ Do not introduce new dependencies, frameworks or patterns without a clear need. 
 |---|---|
 | Bundle ID | `br.com.sortixamigosecreto.app.Sortix` |
 | Domain | `sortixamigosecreto.com.br` |
-| Firebase project | `sortix-amigo-secreto`, region `southamerica-east1`, free Spark plan |
+| Firebase project | ID `sortix-b7d7a` (display name `sortix-amigo-secreto`), region `southamerica-east1`, free Spark plan |
 | Minimum iOS | 17.0 |
 | Devices | iPhone only, portrait only |
 | Language | pt-BR (development language), ready for others |

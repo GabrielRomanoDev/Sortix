@@ -14,7 +14,16 @@ enum GroupDraftValidator {
     /// - Parameter today: Today in the organizer's calendar, passed in so tests can fix it.
     static func validateEventDate(_ date: CalendarDate?, today: CalendarDate) -> ValidationError? {
         guard let date else { return nil }
-        return date < today ? .dateInPast : nil
+        if date < today {
+            return .dateInPast
+        }
+        return date > latestEventDate(today: today) ? .outOfRange : nil
+    }
+
+    /// The same day one year from today (BR-04). Data expires 60 days after the event (BR-51), and
+    /// the security rules refuse expirations more than 730 days ahead.
+    static func latestEventDate(today: CalendarDate) -> CalendarDate {
+        CalendarDate(year: today.year + 1, month: today.month, day: today.day)
     }
 
     static func validateLocation(_ location: String?) -> ValidationError? {

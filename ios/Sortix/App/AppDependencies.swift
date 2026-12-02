@@ -6,6 +6,7 @@ import Foundation
 /// Services join this type as their stages land (section 6.5 of the specification).
 struct AppDependencies {
     let authService: any AuthServiceProtocol
+    let groupService: any GroupServiceProtocol
     let drawService: any DrawServiceProtocol
     let settingsStore: any LocalSettingsStoreProtocol
     let crashReporter: any CrashReporterProtocol

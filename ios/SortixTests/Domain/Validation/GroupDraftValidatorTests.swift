@@ -37,6 +37,14 @@ struct GroupDraftValidatorTests {
         #expect(GroupDraftValidator.validateEventDate(nil, today: today) == nil)
     }
 
+    @Test func eventDateCanBeAtMostOneYearAhead() {
+        let oneYearAhead = CalendarDate(year: 2027, month: 12, day: 10)
+        let oneYearAndOneDayAhead = CalendarDate(year: 2027, month: 12, day: 11)
+
+        #expect(GroupDraftValidator.validateEventDate(oneYearAhead, today: today) == nil)
+        #expect(GroupDraftValidator.validateEventDate(oneYearAndOneDayAhead, today: today) == .outOfRange)
+    }
+
     @Test func locationAndNotesLimits() {
         #expect(GroupDraftValidator.validateLocation(String(repeating: "a", count: 120)) == nil)
         #expect(GroupDraftValidator.validateLocation(String(repeating: "a", count: 121)) == .tooLong(limit: 120))

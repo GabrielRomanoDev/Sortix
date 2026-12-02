@@ -22,6 +22,12 @@ final class FormScrollView: UIScrollView {
         fatalError("init(coder:) is not supported; FormScrollView is built in code.")
     }
 
+    /// Space between the sections. `SpacingToken.large` by default.
+    var sectionSpacing: CGFloat {
+        get { contentStack.spacing }
+        set { contentStack.spacing = newValue }
+    }
+
     /// Appends a section, or any other view, at the end of the form.
     func addArrangedSubview(_ view: UIView) {
         contentStack.addArrangedSubview(view)

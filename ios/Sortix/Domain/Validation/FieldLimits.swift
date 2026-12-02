@@ -1,4 +1,4 @@
-/// Size limits of every field. Must stay identical to `backend/functions/src/domain/limits.ts`.
+/// Size limits of every field. Must stay identical to `web/js/limits.js`.
 ///
 /// Text limits count characters as people see them (grapheme clusters, `String.count`), so an
 /// emoji counts as one character.
