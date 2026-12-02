@@ -23,6 +23,10 @@ enum SizeToken {
     static let iconTile: CGFloat = 48
     /// Diameter of the circle behind the icon of a success header.
     static let heroIcon: CGFloat = 72
+    /// Point size of the symbol inside the `heroIcon` circle. Fixed, so it never outgrows the circle.
+    static let heroSymbol: CGFloat = 34
+    /// Border of outlined buttons, such as "Enviar" on the group status list.
+    static let outlineWidth: CGFloat = 1.5
     /// Thickness of the separator between rows of a `FormSectionView`.
     static let separatorThickness: CGFloat = 0.5
     /// Side of the square buttons next to a text field, such as "pick from contacts".

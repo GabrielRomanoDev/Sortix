@@ -7,6 +7,8 @@ struct ErrorMessageMapperTests {
         (ServiceError.network, "common.error.network.message"),
         (.invalidToken, "common.invalidLink.message"),
         (.linkNotFound, "common.invalidLink.message"),
+        (.notOrganizer, "groupStatus.error.lostAccess"),
+        (.groupNotFound, "groupStatus.error.notFound"),
         (.wishLimitReached, "common.error.generic.message"),
         (.quotaExceeded, "common.error.generic.message"),
         (.unknown, "common.error.generic.message")

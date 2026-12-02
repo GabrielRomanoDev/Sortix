@@ -5,7 +5,7 @@ import Foundation
 ///
 /// The switches have no `default`, so a new error case does not compile until it gets a message.
 enum ErrorMessageMapper {
-    // TODO(error-messages): give organizer, group and suggestion errors their own messages when
+    // TODO(error-messages): give the blocked link and suggestion errors their own messages when
     // their screens land. Until then they use the generic message (section 6.7).
     static func message(for error: ServiceError) -> LocalizedStringResource {
         switch error {
@@ -13,8 +13,11 @@ enum ErrorMessageMapper {
             .commonErrorNetworkMessage
         case .invalidToken, .linkNotFound:
             .commonInvalidLinkMessage
-        case .unauthenticated, .organizerLinkBlocked, .notOrganizer, .groupNotFound,
-             .wishLimitReached, .wishNotFound, .quotaExceeded, .unknown:
+        case .notOrganizer:
+            .groupStatusErrorLostAccess
+        case .groupNotFound:
+            .groupStatusErrorNotFound
+        case .unauthenticated, .organizerLinkBlocked, .wishLimitReached, .wishNotFound, .quotaExceeded, .unknown:
             .commonErrorGenericMessage
         }
     }

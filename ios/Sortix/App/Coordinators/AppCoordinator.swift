@@ -49,9 +49,8 @@ final class AppCoordinator: Coordinator {
             startCreateGroupFlow()
         case .openWebPage(let page):
             presentSafari(for: page)
-        case .openOrganizedGroup:
-            // TODO(group-status): start the GroupCoordinator in organizer mode (stage 18).
-            break
+        case .openOrganizedGroup(let groupID):
+            startGroupFlow(mode: .organizer(groupID), animated: true)
         case .openJoinedGroup:
             // TODO(group-access): start the GroupCoordinator in participant mode with the token (stage 22).
             break
@@ -67,10 +66,27 @@ final class AppCoordinator: Coordinator {
         coordinator.onFinish = { [weak self, weak coordinator] result in
             guard let self, let coordinator else { return }
             removeChild(coordinator)
-            if case .created = result {
-                // TODO(group-status): push the organizer's status screen once the modal is gone (stage 18).
+            if case .created(let groupID) = result {
+                // The status screen goes in behind the modal, so its Back button leads to the list,
+                // never back to the review (section 6.2).
+                startGroupFlow(mode: .organizer(groupID), animated: false)
                 router.dismiss(animated: true, completion: nil)
             }
+        }
+        addChild(coordinator)
+        coordinator.start()
+    }
+
+    private func startGroupFlow(mode: GroupFlowMode, animated: Bool) {
+        let coordinator = GroupCoordinator(
+            mode: mode,
+            router: router,
+            dependencies: dependencies,
+            animatesStart: animated
+        )
+        coordinator.onFinish = { [weak self, weak coordinator] in
+            guard let self, let coordinator else { return }
+            removeChild(coordinator)
         }
         addChild(coordinator)
         coordinator.start()

@@ -1,4 +1,6 @@
-import FirebaseFirestore
+// The SDK does not mark its listener registration as `Sendable`; each stream only removes it once,
+// when the consumer stops, as the SDK's own async sequence does.
+@preconcurrency import FirebaseFirestore
 import Foundation
 
 /// The organizer's group operations on Firestore (section 13.3).
@@ -83,6 +85,117 @@ final class FirebaseGroupService: GroupServiceProtocol, @unchecked Sendable {
         let nsError = error as NSError
         return nsError.domain == FirestoreErrorDomain
             && nsError.code == FirestoreErrorCode.Code.permissionDenied.rawValue
+    }
+
+    // MARK: - Status
+
+    /// Reads the group once for its name, rules and creator, then follows the participants live
+    /// (section 13.3.7). The group itself does not change in v1, so its own listener only watches
+    /// for this device losing the organizer role (flow 4.10) or for the group going away.
+    func observeGroup(_ groupID: GroupID) -> AsyncThrowingStream<OrganizerGroup, any Error> {
+        AsyncThrowingStream { continuation in
+            let task = Task { [self] in
+                do {
+                    let (group, creatorUid) = try await readGroup(groupID)
+                    try await withThrowingTaskGroup(of: Void.self) { tasks in
+                        tasks.addTask {
+                            for try await _ in self.groupRemovals(of: groupID) {}
+                        }
+                        tasks.addTask {
+                            for try await participants in self.participantUpdates(of: groupID, creatorUid: creatorUid) {
+                                continuation.yield(group.replacingParticipants(with: participants))
+                            }
+                        }
+                        // Either listener ending stops the other one.
+                        _ = try await tasks.next()
+                        tasks.cancelAll()
+                    }
+                    continuation.finish()
+                } catch {
+                    continuation.finish(
+                        throwing: FirebaseErrorMapper.serviceError(from: error, operation: .observeGroup)
+                    )
+                }
+            }
+            continuation.onTermination = { _ in
+                task.cancel()
+            }
+        }
+    }
+
+    /// Records the completed send with the server time (section 13.3.6).
+    func markLinkShared(groupID: GroupID, participantID: ParticipantID) async throws {
+        do {
+            try await firestore.document(FirestorePaths.participant(participantID, of: groupID))
+                .updateData(["linkSharedAt": FieldValue.serverTimestamp()])
+        } catch {
+            throw FirebaseErrorMapper.serviceError(from: error, operation: .markLinkShared)
+        }
+    }
+
+    /// The group without participants, plus the creator the participants query filters on.
+    private func readGroup(_ groupID: GroupID) async throws -> (group: OrganizerGroup, creatorUid: String) {
+        let snapshot = try await firestore.document(FirestorePaths.group(groupID)).getDocument()
+        // Expiration is done by the clients: an expired group counts as gone (BR-51).
+        guard let dto = try? snapshot.data(as: GroupDTO.self), dto.expiresAt > .now else {
+            throw ServiceError.groupNotFound
+        }
+        let group = OrganizerGroup(id: groupID, name: dto.name, rules: dto.rules.rules, participants: [])
+        return (group, dto.creatorUid)
+    }
+
+    /// Finishes with an error when the group is deleted or this device is no longer its organizer.
+    /// It never sends values.
+    private func groupRemovals(of groupID: GroupID) -> AsyncThrowingStream<Void, any Error> {
+        let reference = firestore.document(FirestorePaths.group(groupID))
+        return AsyncThrowingStream { continuation in
+            let registration = reference.addSnapshotListener { snapshot, error in
+                if let error {
+                    continuation.finish(throwing: error)
+                } else if let snapshot, !snapshot.exists {
+                    continuation.finish(throwing: ServiceError.groupNotFound)
+                }
+            }
+            continuation.onTermination = { _ in
+                registration.remove()
+            }
+        }
+    }
+
+    /// Anyone signed in can create a participant document, so only the ones written by the group's
+    /// creator are read (section 11.2).
+    private func participantUpdates(
+        of groupID: GroupID,
+        creatorUid: String
+    ) -> AsyncThrowingStream<[OrganizerGroup.Participant], any Error> {
+        let query = firestore.collection(FirestorePaths.participants(of: groupID))
+            .whereField("creatorUid", isEqualTo: creatorUid)
+        return AsyncThrowingStream { continuation in
+            let registration = query.addSnapshotListener { snapshot, error in
+                if let error {
+                    continuation.finish(throwing: error)
+                } else if let snapshot {
+                    continuation.yield(snapshot.documents.compactMap(Self.makeParticipant))
+                }
+            }
+            continuation.onTermination = { _ in
+                registration.remove()
+            }
+        }
+    }
+
+    /// A send that the server has not confirmed yet shows with an estimated time, so the row
+    /// changes right away. Documents that do not match the expected shape are skipped.
+    private static func makeParticipant(from document: QueryDocumentSnapshot) -> OrganizerGroup.Participant? {
+        guard let dto = try? document.data(as: ParticipantDTO.self, with: .estimate) else { return nil }
+        return OrganizerGroup.Participant(
+            id: ParticipantID(rawValue: document.documentID),
+            name: dto.name,
+            isOrganizer: dto.isOrganizer,
+            token: AccessToken(rawValue: dto.token),
+            linkSharedAt: dto.linkSharedAt,
+            revealedAt: dto.revealedAt
+        )
     }
 
     // MARK: - Documents

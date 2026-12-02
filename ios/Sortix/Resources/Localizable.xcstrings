@@ -923,6 +923,294 @@
         }
       }
     },
+    "groupStatus.button.resend": {
+      "comment": "Button on a participant's row when their link was already sent once.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reenviar"
+          }
+        }
+      }
+    },
+    "groupStatus.button.resend.accessibilityLabel": {
+      "comment": "VoiceOver action on a participant's row when the link was already sent. %@ is the participant's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reenviar link para %@"
+          }
+        }
+      }
+    },
+    "groupStatus.button.share": {
+      "comment": "Button on a participant's row that opens the share sheet with their personal link.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar"
+          }
+        }
+      }
+    },
+    "groupStatus.button.share.accessibilityLabel": {
+      "comment": "VoiceOver action on a participant's row. %@ is the participant's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar link para %@"
+          }
+        }
+      }
+    },
+    "groupStatus.error.lostAccess": {
+      "comment": "Shown when another iPhone recovered the group and this device is no longer its organizer.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este grupo agora é administrado em outro aparelho."
+          }
+        }
+      }
+    },
+    "groupStatus.error.notFound": {
+      "comment": "Shown when the group was deleted or expired.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este grupo não existe mais."
+          }
+        }
+      }
+    },
+    "groupStatus.error.statusUpdate": {
+      "comment": "Alert shown when a completed send could not be recorded on the server.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível atualizar o status do envio."
+          }
+        }
+      }
+    },
+    "groupStatus.hero.message": {
+      "comment": "Message below the title of the group status screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envie o link de cada pessoa. Só ela vai ver quem tirou."
+          }
+        }
+      }
+    },
+    "groupStatus.hero.title": {
+      "comment": "Title at the top of the organizer's group status screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorteio feito!"
+          }
+        }
+      }
+    },
+    "groupStatus.lostAccess.action": {
+      "comment": "Button that goes back to the group list after this device lost the group.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voltar para os grupos"
+          }
+        }
+      }
+    },
+    "groupStatus.organizer.myDraw": {
+      "comment": "Button on the organizer's own row that opens their own draw.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meu sorteio"
+          }
+        }
+      }
+    },
+    "groupStatus.organizer.name": {
+      "comment": "Name on the organizer's own row. %@ is the organizer's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (você)"
+          }
+        }
+      }
+    },
+    "groupStatus.privacyNote": {
+      "comment": "Note at the bottom of the group status screen explaining that the organizer never sees the draw result.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como organizador, você vê só o status. O resultado de cada pessoa fica escondido, inclusive de você."
+          }
+        }
+      }
+    },
+    "groupStatus.row.accessibilityLabel": {
+      "comment": "VoiceOver label of a participant's row. %1$@ is the name; %2$@ is the link status, such as \"Link enviado\".",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "groupStatus.rules.accessibilityLabel": {
+      "comment": "Accessibility label of the info button that shows the group rules on the status screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver regras do grupo"
+          }
+        }
+      }
+    },
+    "groupStatus.rules.empty": {
+      "comment": "Message of the group rules alert when the group has no rules.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhuma regra definida."
+          }
+        }
+      }
+    },
+    "groupStatus.rules.line": {
+      "comment": "One line of the group rules alert. %1$@ is the rule name, such as \"Valor máximo\"; %2$@ is its value.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "groupStatus.rules.title": {
+      "comment": "Title of the alert that shows the group rules.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regras do grupo"
+          }
+        }
+      }
+    },
+    "groupStatus.section.sentCount": {
+      "comment": "Trailing text of the participants list title on the group status screen. %1$lld is how many links were sent; %2$lld is how many people receive a link (always 2 or more, the organizer is not counted).",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld de %2$lld enviados"
+          }
+        }
+      }
+    },
+    "groupStatus.share.message": {
+      "comment": "Text sent through the share sheet with a participant's personal link. %1$@ is the participant's name; %2$@ is the group name; %3$@ is the link.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oi, %1$@! Você está no amigo secreto “%2$@”. Este é o seu link pessoal para descobrir quem você tirou. Não encaminhe para ninguém: %3$@"
+          }
+        }
+      }
+    },
+    "groupStatus.status.notShared": {
+      "comment": "Status of a participant whose link was never sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link não enviado"
+          }
+        }
+      }
+    },
+    "groupStatus.status.organizer": {
+      "comment": "Status of the organizer's own row on the group status screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu link está pronto"
+          }
+        }
+      }
+    },
+    "groupStatus.status.revealed": {
+      "comment": "Status of a participant who already revealed who they drew.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já revelou"
+          }
+        }
+      }
+    },
+    "groupStatus.status.shared": {
+      "comment": "Status of a participant whose link was sent but who has not revealed yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link enviado"
+          }
+        }
+      }
+    },
     "participantDetail.done": {
       "comment": "Button that closes the participant detail.",
       "extractionState": "manual",

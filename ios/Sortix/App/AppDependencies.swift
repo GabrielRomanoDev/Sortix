@@ -11,5 +11,6 @@ struct AppDependencies {
     let drawService: any DrawServiceProtocol
     let settingsStore: any LocalSettingsStoreProtocol
     let crashReporter: any CrashReporterProtocol
+    let linkBuilder: LinkBuilder
     let locale: Locale
 }

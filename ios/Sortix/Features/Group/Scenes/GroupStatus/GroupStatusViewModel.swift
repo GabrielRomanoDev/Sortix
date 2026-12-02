@@ -1,0 +1,233 @@
+import Foundation
+
+/// Drives the organizer's status screen: follows the participants live and sends their links
+/// (flow 4.4).
+///
+/// It knows each participant's token, to build the links, but never who drew whom (P3).
+@MainActor
+final class GroupStatusViewModel {
+    enum Navigation {
+        /// Presents the share sheet with the text. `onCompleted` runs only when sharing completes.
+        case shareLink(message: String, onCompleted: @MainActor () -> Void)
+        /// The organizer's own access screen, with their token.
+        case openMyDraw(AccessToken)
+        /// Back to the group list.
+        case close
+    }
+
+    var onStateChange: ((GroupStatusState) -> Void)?
+    var onNavigation: ((Navigation) -> Void)?
+
+    private(set) var state = GroupStatusState()
+    /// The live group. It runs until cancelled; tests await it with a mock stream that ends.
+    private(set) var observationTask: Task<Void, Never>?
+    /// Records each completed send, by participant. Tests await them.
+    private(set) var markTasks: [ParticipantID: Task<Void, Never>] = [:]
+
+    private let groupID: GroupID
+    private let groupService: any GroupServiceProtocol
+    private let linkBuilder: LinkBuilder
+    private let crashReporter: any CrashReporterProtocol
+    private let calendar: Calendar
+    private let locale: Locale
+    /// The group on screen, used to build the links.
+    private var group: OrganizerGroup?
+    /// Sends completed on this device that the listener has not shown yet, so the row changes
+    /// right away (flow 4.4, step 4).
+    private var pendingSharedIDs: Set<ParticipantID> = []
+
+    init(
+        groupID: GroupID,
+        groupService: any GroupServiceProtocol,
+        linkBuilder: LinkBuilder,
+        crashReporter: any CrashReporterProtocol,
+        calendar: Calendar,
+        locale: Locale
+    ) {
+        self.groupID = groupID
+        self.groupService = groupService
+        self.linkBuilder = linkBuilder
+        self.crashReporter = crashReporter
+        self.calendar = calendar
+        self.locale = locale
+    }
+
+    deinit {
+        observationTask?.cancel()
+        markTasks.values.forEach { $0.cancel() }
+    }
+
+    func viewDidLoad() {
+        startObserving()
+    }
+
+    // MARK: - Actions
+
+    func didTapRetry() {
+        startObserving()
+    }
+
+    func didTapBackToList() {
+        onNavigation?(.close)
+    }
+
+    func didTapMyDraw() {
+        guard let organizer = group?.participants.first(where: \.isOrganizer) else { return }
+        onNavigation?(.openMyDraw(organizer.token))
+    }
+
+    func didTapShare(_ participantID: ParticipantID) {
+        guard
+            let group,
+            let participant = group.participants.first(where: { $0.id == participantID }),
+            !participant.isOrganizer
+        else { return }
+        let message = ShareMessageBuilder.participantMessage(
+            name: participant.name,
+            groupName: group.name,
+            link: linkBuilder.participantLink(for: participant.token),
+            locale: locale
+        )
+        onNavigation?(.shareLink(message: message, onCompleted: { [weak self] in
+            self?.didCompleteShare(of: participantID)
+        }))
+    }
+
+    /// "OK" in the alert about a send that could not be recorded.
+    func didDismissError() {
+        state.showsStatusUpdateError = false
+        updateState(state)
+    }
+
+    // MARK: - Observing
+
+    private func startObserving() {
+        observationTask?.cancel()
+        state.phase = .loading
+        updateState(state)
+        // `self` is captured weakly inside the loop, so the endless listener never keeps the screen alive.
+        observationTask = Task { [weak self, groupService, groupID] in
+            do {
+                for try await group in groupService.observeGroup(groupID) {
+                    self?.didReceive(group)
+                }
+            } catch {
+                guard !Task.isCancelled else { return }
+                self?.handleError(ServiceError(error))
+            }
+        }
+    }
+
+    private func didReceive(_ group: OrganizerGroup) {
+        self.group = group
+        pendingSharedIDs.subtract(group.participants.filter { $0.linkSharedAt != nil }.map(\.id))
+        state.phase = .loaded
+        state.groupName = group.name
+        state.ruleItems = ruleItems(for: group.rules)
+        state.notes = group.rules.notes
+        state.participants = makeItems(for: group)
+        updateState(state)
+    }
+
+    private func handleError(_ error: ServiceError) {
+        if error == .notOrganizer {
+            state.phase = .lostAccess
+        } else {
+            // No internet and a deleted or expired group are expected; anything else is reported.
+            if error != .network && error != .groupNotFound {
+                crashReporter.recordNonFatal(error, context: [
+                    "operation": ServiceOperation.observeGroup.rawValue,
+                    "reason": error.reason.rawValue,
+                    "screen": "groupStatus"
+                ])
+            }
+            state.phase = .failed(error)
+        }
+        updateState(state)
+    }
+
+    // MARK: - Sending
+
+    /// Shows the row as sent right away and records it. The server is tried twice; if both fail,
+    /// the row goes back to its previous status and the person is told (flow 4.4).
+    private func didCompleteShare(of participantID: ParticipantID) {
+        pendingSharedIDs.insert(participantID)
+        refreshParticipants()
+        markTasks[participantID] = Task { [weak self, groupService, groupID] in
+            for _ in 1...2 {
+                do {
+                    try await groupService.markLinkShared(groupID: groupID, participantID: participantID)
+                    return
+                } catch {
+                    guard !Task.isCancelled else { return }
+                }
+            }
+            self?.didFailToRecordShare(of: participantID)
+        }
+    }
+
+    private func didFailToRecordShare(of participantID: ParticipantID) {
+        pendingSharedIDs.remove(participantID)
+        state.showsStatusUpdateError = true
+        refreshParticipants()
+    }
+
+    private func refreshParticipants() {
+        guard let group else { return }
+        state.participants = makeItems(for: group)
+        updateState(state)
+    }
+
+    // MARK: - Items
+
+    /// The organizer first, then the others by name (section 5.6).
+    private func makeItems(for group: OrganizerGroup) -> [GroupStatusItem] {
+        let organizer = group.participants.filter(\.isOrganizer)
+        let others = group.participants
+            .filter { !$0.isOrganizer }
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        return (organizer + others).enumerated().map { index, participant in
+            GroupStatusItem(
+                id: participant.id,
+                name: participant.name,
+                status: status(of: participant),
+                colorIndex: index
+            )
+        }
+    }
+
+    private func status(of participant: OrganizerGroup.Participant) -> GroupStatusItem.Status {
+        if participant.isOrganizer {
+            return .organizer
+        }
+        if participant.revealedAt != nil {
+            return .revealed
+        }
+        if participant.linkSharedAt != nil || pendingSharedIDs.contains(participant.id) {
+            return .shared
+        }
+        return .notShared
+    }
+
+    private func ruleItems(for rules: GroupRules) -> [GroupStatusState.RuleItem] {
+        var items: [GroupStatusState.RuleItem] = []
+        if let value = rules.maxGiftValue {
+            let formatted = value.amount.formatted(.currency(code: value.currencyCode).locale(locale))
+            items.append(GroupStatusState.RuleItem(kind: .maxGiftValue, value: formatted))
+        }
+        if let date = rules.eventDate?.date(in: calendar) {
+            let style = Date.FormatStyle(date: .numeric, time: .omitted, locale: locale, calendar: calendar,
+                                         timeZone: calendar.timeZone)
+            items.append(GroupStatusState.RuleItem(kind: .eventDate, value: date.formatted(style)))
+        }
+        if let location = rules.location {
+            items.append(GroupStatusState.RuleItem(kind: .location, value: location))
+        }
+        return items
+    }
+
+    private func updateState(_ newState: GroupStatusState) {
+        state = newState
+        onStateChange?(newState)
+    }
+}

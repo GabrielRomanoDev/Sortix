@@ -1,9 +1,16 @@
 /// Writes and reads the organizer's groups.
 ///
-/// Only creation exists for now. Observing, sharing links, deletion and recovery join this
-/// protocol as their stages land (section 6.5 of the specification).
+/// Deletion and recovery join this protocol as their stages land (section 6.5 of the specification).
 protocol GroupServiceProtocol: Sendable {
     /// Writes the group, checking the draw first (BR-23). Calling it again with the same request
     /// after a failure is safe (BR-26).
     func createGroup(_ request: CreateGroupRequest) async throws -> CreatedGroup
+
+    /// The group and its participants, again on each change. Fails with `.notOrganizer` when this
+    /// device lost the group (flow 4.10) and `.groupNotFound` when it was deleted or expired.
+    /// Cancelling the consumer stops listening.
+    func observeGroup(_ groupID: GroupID) -> AsyncThrowingStream<OrganizerGroup, any Error>
+
+    /// Records that the organizer completed sending a participant's link (BR-30).
+    func markLinkShared(groupID: GroupID, participantID: ParticipantID) async throws
 }

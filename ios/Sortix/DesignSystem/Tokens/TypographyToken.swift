@@ -18,6 +18,8 @@ enum TypographyToken {
     static var callout: UIFont { scaled(16, .regular, .callout) }
     /// 15 pt regular. Subtitles, banners and supporting paragraphs.
     static var subheadline: UIFont { scaled(15, .regular, .subheadline) }
+    /// 14 pt semibold. Compact capsule buttons inside list rows, such as "Enviar".
+    static var smallButton: UIFont { scaled(14, .semibold, .subheadline) }
     /// 13 pt regular. Row subtitles, footers and counters.
     static var footnote: UIFont { scaled(13, .regular, .footnote) }
     /// 13 pt semibold. Section headers, displayed in uppercase by the caller.

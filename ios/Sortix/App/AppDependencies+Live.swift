@@ -17,6 +17,7 @@ extension AppDependencies {
             drawService: DrawService(engine: DrawEngine()),
             settingsStore: UserDefaultsSettingsStore(defaults: .standard),
             crashReporter: CrashlyticsReporter(crashlytics: Crashlytics.crashlytics()),
+            linkBuilder: LinkBuilder(domain: "sortixamigosecreto.com.br"),
             locale: .autoupdatingCurrent
         )
     }

@@ -13,4 +13,14 @@ struct GroupRulesDTO: Codable, Equatable {
         location = rules.location
         notes = rules.notes
     }
+
+    /// The rules as the app uses them. A date in an unexpected format is dropped.
+    var rules: GroupRules {
+        GroupRules(
+            maxGiftValue: maxGiftValue?.money,
+            eventDate: eventDate.flatMap(CalendarDate.init(isoString:)),
+            location: location,
+            notes: notes
+        )
+    }
 }

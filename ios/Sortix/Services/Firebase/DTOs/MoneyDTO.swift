@@ -7,4 +7,8 @@ struct MoneyDTO: Codable, Equatable {
         amountMinor = money.amountMinor
         currencyCode = money.currencyCode
     }
+
+    var money: Money {
+        Money(amountMinor: amountMinor, currencyCode: currencyCode)
+    }
 }

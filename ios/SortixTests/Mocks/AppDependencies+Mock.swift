@@ -11,6 +11,7 @@ extension AppDependencies {
         drawService: any DrawServiceProtocol = MockDrawService(),
         settingsStore: any LocalSettingsStoreProtocol = MockSettingsStore(),
         crashReporter: any CrashReporterProtocol = MockCrashReporter(),
+        linkBuilder: LinkBuilder = LinkBuilder(domain: "sortixamigosecreto.com.br"),
         locale: Locale = Locale(identifier: "pt_BR")
     ) -> AppDependencies {
         AppDependencies(
@@ -20,6 +21,7 @@ extension AppDependencies {
             drawService: drawService,
             settingsStore: settingsStore,
             crashReporter: crashReporter,
+            linkBuilder: linkBuilder,
             locale: locale
         )
     }

@@ -194,9 +194,9 @@ Size limits are centralized in `FieldLimits` (app) and `web/js/limits.js` (websi
 
 - **BR-27** Each participant, including the organizer, receives an access token: 32 random bytes from a cryptographically secure generator on the organizer's iPhone, in base64url (43 characters). The link is `https://sortixamigosecreto.com.br/g/<token>`.
 - **BR-28** Tokens do not expire with time. They stop working when the group is deleted or expires (BR-51).
-- **BR-29** The organizer sends each participant's link through the iOS share sheet. The button stays available after the first send, labeled "Reenviar".
+- **BR-29** The organizer sends each participant's link through the iOS share sheet. The button stays available after the first send, labeled "Reenviar", until the person reveals.
 - **BR-30** The "Link enviado" status is recorded when the share sheet completes. iOS does not confirm message delivery.
-- **BR-31** The organizer's row on the status screen shows "Você" and the "Ver meu sorteio" button, without a send button.
+- **BR-31** The organizer's row on the status screen shows "(você)" after the name and the "Meu sorteio" button, without a send button.
 - **BR-32** The access screen shows whose link it is ("Este link é de Bruno. Não é você? Não revele.") and warns that the link is personal.
 - **BR-33** Opening the link never records a reveal. Only tapping "Revelar" does. This prevents WhatsApp link previews or bots from marking "Já revelou".
 - **BR-34** The first reveal records date and time. From then on, the access screen shows "Revelado pela primeira vez em <data> às <hora>", in the app and on the website.
@@ -782,16 +782,16 @@ There is no loading: the screen does not access the network.
 
 **Components**
 
-- Title: group name.
-- Right button: `UIBarButtonItem` with the `ellipsis.circle` symbol and an "Opções do grupo" `UIMenu`: "Link de recuperação" and "Excluir grupo" (`.destructive` attribute).
-- `UICollectionView` as an `insetGrouped` list:
+- Navigation bar: Back ("Grupos") and, on the right, an `info.circle` button labeled "Ver regras do grupo" that shows the filled-in rules and notes in an alert. The "Opções do grupo" `UIMenu` (`ellipsis.circle`, with "Link de recuperação" and "Excluir grupo" with the `.destructive` attribute) joins the bar with the deletion and recovery flows.
+- `UICollectionView` as an `insetGrouped` list with a single section:
+  - Header: gift symbol in an `accentSoft` circle, "Sorteio feito!", the message "Envie o link de cada pessoa. Só ela vai ver quem tirou." and the list title: the group name in uppercase with "2 de 4 enviados" on the trailing side (sent links over everyone except the organizer).
   - Recovery card (until saved): cell with title, text and a "Guardar link" button.
-  - "Regras": the filled-in rules.
-  - "Participantes": organizer first, then the others in alphabetical order (compared with `localizedStandardCompare`).
-    - Organizer row: name, "Você" tag and "Ver meu sorteio" button.
-    - Other rows: name, status as secondary text with a symbol (`circle` for not shared, `paperplane.fill` for shared, `checkmark.circle.fill` for revealed) and an "Enviar" or "Reenviar" button (`UICellAccessory.customView` with `UIButton.Configuration.tinted()`).
-- Real-time updates through a Firestore listener on `groups/{groupId}/participants`.
-- `UIActivityViewController` to send links (a single text item with the link). In `popoverPresentationController`, the source is always the tapped button, as a safeguard for iPad compatibility mode.
+  - Rows: organizer first, then the others in alphabetical order (compared with `localizedStandardCompare`). Each row has the avatar with the initial, the name and the status as secondary text.
+    - Organizer row: "Gabriel (você)", "Seu link está pronto" and a filled "Meu sorteio" capsule button.
+    - Other rows: "Link não enviado" with an outlined "Enviar" button, "Link enviado" with "Reenviar", or "Já revelou" without a button.
+- Privacy note pinned to the bottom: lock symbol and "Como organizador, você vê só o status. O resultado de cada pessoa fica escondido, inclusive de você."
+- Real-time updates through a Firestore listener on `groups/{groupId}/participants` (section 13.3.7).
+- `UIActivityViewController` to send links (a single text item with the link). In `popoverPresentationController`, the source is the navigation view, as a safeguard for iPad compatibility mode.
 
 **States**
 
@@ -799,27 +799,35 @@ There is no loading: the screen does not access the network.
 |---|---|
 | Loading | `UIContentUnavailableConfiguration.loading()` |
 | Error | Message and "Tentar novamente" |
-| Access lost | Message "Este grupo agora é administrado em outro aparelho." and return to the list |
+| Access lost | Message "Este grupo agora é administrado em outro aparelho." and "Voltar para os grupos" |
 | Success | Full list |
 
 **Localization keys**
 
 | Key | pt-BR text |
 |---|---|
+| `groupStatus.hero.title` | Sorteio feito! |
+| `groupStatus.hero.message` | Envie o link de cada pessoa. Só ela vai ver quem tirou. |
+| `groupStatus.section.sentCount` | %1$lld de %2$lld enviados |
 | `groupStatus.recoveryCard.title` | Guarde seu link de recuperação |
 | `groupStatus.recoveryCard.message` | Se você trocar de iPhone, ele devolve o acesso a este grupo e ao seu sorteio. Não envie para ninguém. |
 | `groupStatus.recoveryCard.action` | Guardar link |
-| `groupStatus.section.rules` | Regras |
-| `groupStatus.section.participants` | Participantes |
+| `groupStatus.status.organizer` | Seu link está pronto |
 | `groupStatus.status.notShared` | Link não enviado |
 | `groupStatus.status.shared` | Link enviado |
 | `groupStatus.status.revealed` | Já revelou |
 | `groupStatus.button.share` | Enviar |
 | `groupStatus.button.resend` | Reenviar |
 | `groupStatus.button.share.accessibilityLabel` | Enviar link para %@ |
+| `groupStatus.button.resend.accessibilityLabel` | Reenviar link para %@ |
 | `groupStatus.row.accessibilityLabel` | %1$@, %2$@ |
-| `groupStatus.organizer.tag` | Você |
-| `groupStatus.organizer.viewMyDraw` | Ver meu sorteio |
+| `groupStatus.organizer.name` | %@ (você) |
+| `groupStatus.organizer.myDraw` | Meu sorteio |
+| `groupStatus.rules.accessibilityLabel` | Ver regras do grupo |
+| `groupStatus.rules.title` | Regras do grupo |
+| `groupStatus.rules.line` | %1$@: %2$@ |
+| `groupStatus.rules.empty` | Nenhuma regra definida. |
+| `groupStatus.privacyNote` | Como organizador, você vê só o status. O resultado de cada pessoa fica escondido, inclusive de você. |
 | `groupStatus.menu.accessibilityLabel` | Opções do grupo |
 | `groupStatus.menu.recoveryLink` | Link de recuperação |
 | `groupStatus.menu.delete` | Excluir grupo |
@@ -829,15 +837,17 @@ There is no loading: the screen does not access the network.
 | `groupStatus.share.message` | Oi, %1$@! Você está no amigo secreto “%2$@”. Este é o seu link pessoal para descobrir quem você tirou. Não encaminhe para ninguém: %3$@ |
 | `groupStatus.recovery.shareMessage` | Link de recuperação do amigo secreto “%1$@” no Sortix. Use só se trocar de iPhone e não envie para ninguém: %2$@ |
 | `groupStatus.error.lostAccess` | Este grupo agora é administrado em outro aparelho. |
+| `groupStatus.error.notFound` | Este grupo não existe mais. |
 | `groupStatus.error.statusUpdate` | Não foi possível atualizar o status do envio. |
+| `groupStatus.lostAccess.action` | Voltar para os grupos |
 
 **Navigation**
 
-- "Ver meu sorteio" → screen 6 with the organizer's token (saved in the membership).
+- "Meu sorteio" → screen 6 with the organizer's token (read from the organizer's participant document).
 - "Excluir grupo" → confirmation → group deletion (section 13.3.8) → back to the list.
-- Back → group list.
+- Back, or "Voltar para os grupos" after losing access → group list.
 
-**Accessibility:** each row grouped into one element labeled "Ana, link enviado"; the send button inside the row is no longer reachable, so the action is recreated in `accessibilityCustomActions` ("Enviar link para Ana"); the status does not depend only on the symbol (it is in the text); the menu labeled "Opções do grupo".
+**Accessibility:** each row grouped into one element labeled "Ana, Link enviado"; the button inside the row is no longer reachable, so the action is recreated in `accessibilityCustomActions` ("Enviar link para Ana", "Reenviar link para Ana" or "Meu sorteio"); the status does not depend only on the avatar or the button (it is in the text); the capsule is drawn smaller than the button, which keeps a 44 pt touch target; the rules button labeled "Ver regras do grupo".
 
 ### 5.7 Screen 6 — Group access
 
@@ -2770,7 +2780,11 @@ All three use one transaction:
 
 #### 13.3.7 Observe the group (app, organizer)
 
-Listener on `groups/{g}` plus a listener on `groups/{g}/participants` filtered by `creatorUid == group.creatorUid`. `permission-denied` on the group means `NOT_ORGANIZER` (flow 4.10); a missing or expired group means `GROUP_NOT_FOUND`.
+1. `get groups/{g}` for the name, the rules and `creatorUid`. An expired group means `GROUP_NOT_FOUND`.
+2. A listener on `groups/{g}/participants` filtered by `creatorUid == group.creatorUid` sends the group with its participants on every change. Pending `linkSharedAt` writes are read with an estimated time, so a send shows at once.
+3. A listener on `groups/{g}` runs alongside it only to end the observation: the group does not change in v1, so an error or a missing document means it was recovered elsewhere or deleted.
+
+`permission-denied` on the group means `NOT_ORGANIZER` (flow 4.10); a deleted or expired group means `GROUP_NOT_FOUND`. The rules refuse reading a group that no longer exists, so a group deleted before the screen opens also shows as `NOT_ORGANIZER`.
 
 #### 13.3.8 Delete group (app, organizer)
 
