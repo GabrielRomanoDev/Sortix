@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["5FP42UUG2W.br.com.sortixamigosecreto.app.Sortix"],
+        "components": [
+          { "/": "/g/*", "comment": "Participant personal link" },
+          { "/": "/r/*", "comment": "Organizer recovery link" }
+        ]
+      }
+    ]
+  }
+}
