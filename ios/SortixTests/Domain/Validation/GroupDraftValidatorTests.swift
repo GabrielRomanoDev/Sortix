@@ -60,12 +60,13 @@ struct GroupDraftValidatorTests {
         #expect((GroupDraftValidator.validateParticipantCount(count) == nil) == isValid)
     }
 
-    @Test func duplicatedNamesIgnoreCaseAccentsAndSpaces() {
+    @Test func duplicatedNamesIgnoreCaseAndSpacesButNotAccents() {
         let ana = participant("Ana")
-        let others = [ana, participant(" aná "), participant("Bruno")]
+        let others = [ana, participant(" ANA "), participant("Aná"), participant("Bruno")]
 
         #expect(GroupDraftValidator.validateParticipantName(others[1], among: others) == .duplicated)
         #expect(GroupDraftValidator.validateParticipantName(others[2], among: others) == nil)
+        #expect(GroupDraftValidator.validateParticipantName(others[3], among: others) == nil)
     }
 
     @Test func participantNameLimit() {

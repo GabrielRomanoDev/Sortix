@@ -1,10 +1,10 @@
 {
   "normalization": [
     { "input": "  Ana  ", "expected": "ana" },
-    { "input": "Aná", "expected": "ana" },
-    { "input": "JOÃO   Pedro", "expected": "joao pedro" },
+    { "input": "Aná", "expected": "aná" },
+    { "input": "JOÃO   Pedro", "expected": "joão pedro" },
     { "input": "Ｍａｒｉａ", "expected": "maria" },
-    { "input": "Mãe", "expected": "mae" }
+    { "input": "Mãe", "expected": "mãe" }
   ],
   "graphemeCount": [
     { "input": "Mãe", "expected": 3 },

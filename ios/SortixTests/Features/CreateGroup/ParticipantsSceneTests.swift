@@ -92,11 +92,22 @@ struct ParticipantsSceneTests {
         viewModel.viewDidLoad()
 
         add("Ana", to: viewModel)
-        add("aná", to: viewModel)
+        add(" ANA ", to: viewModel)
 
         #expect(viewModel.state.participants.count == 1)
         #expect(viewModel.state.addError == .duplicate)
-        #expect(viewModel.state.newName == "aná")
+        #expect(viewModel.state.newName == " ANA ")
+    }
+
+    @Test func namesThatDifferOnlyByAccentAreBothAdded() {
+        let viewModel = makeViewModel()
+        viewModel.viewDidLoad()
+
+        add("Vó", to: viewModel)
+        add("Vô", to: viewModel)
+
+        #expect(viewModel.state.participants.map(\.name) == ["Vó", "Vô"])
+        #expect(viewModel.state.addError == nil)
     }
 
     @Test func typedNameAboveTheLimitIsNotAdded() {

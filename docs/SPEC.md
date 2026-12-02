@@ -166,7 +166,7 @@ Size limits are centralized in `FieldLimits` (app) and `web/js/limits.js` (websi
 
 - **BR-08** A group has at least 3 and at most 50 participants, counting the organizer.
 - **BR-09** The participant name is required and has 1 to 20 characters.
-- **BR-10** Names cannot repeat within a group. The comparison ignores case, accents, character width and extra spaces: "Ana", " ana " and "Aná" are the same name.
+- **BR-10** Names cannot repeat within a group. The comparison ignores case, character width and extra spaces, but not accents: "Ana", " ana " and "ANA" are the same name, while "Vó" and "Vô" (or "Ana" and "Aná") are different people.
 - **BR-11** The organizer always takes part. They occupy the first row of the list ("Você"), cannot be removed and must enter their name. The last name used is saved only on the device and comes prefilled in the next group.
 - **BR-12** Participants can come from the contact picker or be typed. Only the contact's name is used; no other data is read or stored.
 - **BR-13** A contact without a name is ignored, with a warning. A contact whose name exceeds 20 characters is added to the list flagged with an error, for the organizer to shorten.
@@ -2832,7 +2832,7 @@ In the app, each document has a `Codable` DTO in `Services/Firebase/DTOs`, conve
 - Firestore paths are built in one place: `FirestorePaths` (app) and `web/js/paths.js` (website).
 - Token resolution (format, `get tokens/{token}`, `expiresAt`, error mapping) is a single function on each side: `AccessService.groupAccess(token:)` and `resolveLink(token)`.
 - Character counting by grapheme: Swift's `count` in the app and `Intl.Segmenter` on the website, checked by the shared vectors.
-- Name normalization exists only in the app (`NameNormalizer`): `trim`, collapsed inner spaces, `folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)`. The vectors in `shared/test-vectors/normalization.json` cover it.
+- Name normalization exists only in the app (`NameNormalizer`): `trim`, collapsed inner spaces, `folding(options: [.caseInsensitive, .widthInsensitive], locale: nil)` (accents are kept, BR-10). The vectors in `shared/test-vectors/normalization.json` cover it.
 - Field limits are identical in `FieldLimits` (Swift) and `web/js/limits.js`.
 
 ---
@@ -3032,7 +3032,7 @@ routeIfReady():               // also called when authentication and the creatio
 | 2 | No internet when drawing | Alert that retries the same request (idempotent) | BR-26, 4.3 |
 | 3 | App closed during group creation | If the commit batch was written, the group appears in the list through the membership; otherwise nothing appears and the cleanup job removes the partial documents when they expire | 4.3 |
 | 4 | Firestore rejects a creation write (`permission-denied`) | Generic message, non-fatal error in Crashlytics, new draw with a new `groupId` | 4.3 |
-| 5 | Names that differ only by accent, case or spacing | Treated as equal; duplicate error | BR-10 |
+| 5 | Names that differ only by case or spacing | Treated as equal; duplicate error. Names that differ by an accent ("Vó" and "Vô") are different | BR-10 |
 | 6 | Name with an emoji | Counted the way the user sees it (a composed emoji is 1 character) in the app and on the website | 13.5 |
 | 7 | Organizer without a name | "Revisar" disabled; the "Você" row shows the hint | BR-11 |
 | 8 | Contact without a name | Warning, nothing is added | BR-13 |
@@ -3200,8 +3200,8 @@ JSON files in `shared/test-vectors/`, read by the Swift tests (`TestVectors` fin
 {
   "normalization": [
     { "input": "  Ana  ", "expected": "ana" },
-    { "input": "Aná", "expected": "ana" },
-    { "input": "JOÃO   Pedro", "expected": "joao pedro" },
+    { "input": "Aná", "expected": "aná" },
+    { "input": "JOÃO   Pedro", "expected": "joão pedro" },
     { "input": "Ｍａｒｉａ", "expected": "maria" }
   ],
   "graphemeCount": [

@@ -6,13 +6,18 @@ import Testing
 struct NameNormalizerTests {
     @Test(arguments: [
         ("  Ana  ", "ana"),
-        ("Aná", "ana"),
-        ("JOÃO   Pedro", "joao pedro"),
+        ("Aná", "aná"),
+        ("JOÃO   Pedro", "joão pedro"),
         ("Ｍａｒｉａ", "maria"),
-        ("Mãe", "mae")
+        ("Mãe", "mãe")
     ])
     func normalizesNames(input: String, expected: String) {
         #expect(NameNormalizer.normalize(input) == expected)
+    }
+
+    @Test func accentsTellNamesApart() {
+        #expect(NameNormalizer.normalize("Vó") != NameNormalizer.normalize("Vô"))
+        #expect(NameNormalizer.normalize("Ana") != NameNormalizer.normalize("Aná"))
     }
 
     @Test(arguments: [
