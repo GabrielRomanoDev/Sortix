@@ -8,6 +8,8 @@ import Foundation
 final class FirebaseGroupService: GroupServiceProtocol, @unchecked Sendable {
     /// Firestore accepts up to 500 writes per batch; 100 keeps each request small (section 13.3.1).
     static let maxWritesPerBatch = 100
+    /// Each delete makes up to two reads in the rules, and a batch allows 20 (section 12.2).
+    static let maxDeletesPerBatch = 10
 
     /// One document to write in a batch. The path contains tokens: never log it (BR-55).
     private struct DocumentWrite {
@@ -140,7 +142,13 @@ final class FirebaseGroupService: GroupServiceProtocol, @unchecked Sendable {
         guard let dto = try? snapshot.data(as: GroupDTO.self), dto.expiresAt > .now else {
             throw ServiceError.groupNotFound
         }
-        let group = OrganizerGroup(id: groupID, name: dto.name, rules: dto.rules.rules, participants: [])
+        let group = OrganizerGroup(
+            id: groupID,
+            name: dto.name,
+            rules: dto.rules.rules,
+            participants: [],
+            recoveryToken: RecoveryToken(rawValue: dto.recoveryToken)
+        )
         return (group, dto.creatorUid)
     }
 
@@ -196,6 +204,45 @@ final class FirebaseGroupService: GroupServiceProtocol, @unchecked Sendable {
             linkSharedAt: dto.linkSharedAt,
             revealedAt: dto.revealedAt
         )
+    }
+
+    // MARK: - Delete
+
+    /// Deletes everything the group owns, with the group last so the rules can still confirm the
+    /// organizer in the earlier batches (section 13.3.8). Deleting a document that is already gone
+    /// is accepted, so an interrupted deletion can start over.
+    func deleteGroup(_ group: OrganizerGroup) async throws {
+        do {
+            let userID = try await authService.ensureSignedIn()
+            let contentPaths = group.participants.flatMap { participant in
+                [
+                    FirestorePaths.wishList(of: participant.id, in: group.id),
+                    FirestorePaths.assignment(participant.token),
+                    FirestorePaths.token(participant.token),
+                    FirestorePaths.participant(participant.id, of: group.id)
+                ]
+            }
+            try await delete(contentPaths)
+            try await delete([
+                FirestorePaths.recoveryToken(group.recoveryToken),
+                FirestorePaths.membership(of: userID, in: group.id),
+                FirestorePaths.group(group.id)
+            ])
+        } catch {
+            throw FirebaseErrorMapper.serviceError(from: error, operation: .deleteGroup)
+        }
+    }
+
+    /// Deletes in batches of `maxDeletesPerBatch`, one after the other. Paths contain tokens: never
+    /// log them (BR-55).
+    private func delete(_ paths: [String]) async throws {
+        for start in stride(from: 0, to: paths.count, by: Self.maxDeletesPerBatch) {
+            let batch = firestore.batch()
+            for path in paths[start..<min(start + Self.maxDeletesPerBatch, paths.count)] {
+                batch.deleteDocument(firestore.document(path))
+            }
+            try await batch.commit()
+        }
     }
 
     // MARK: - Documents

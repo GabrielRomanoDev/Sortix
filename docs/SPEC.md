@@ -782,7 +782,7 @@ There is no loading: the screen does not access the network.
 
 **Components**
 
-- Navigation bar: Back ("Grupos") and, on the right, an `info.circle` button labeled "Ver regras do grupo" that shows the filled-in rules and notes in an alert. The "Opções do grupo" `UIMenu` (`ellipsis.circle`, with "Link de recuperação" and "Excluir grupo" with the `.destructive` attribute) joins the bar with the deletion and recovery flows.
+- Navigation bar: Back ("Grupos") and, on the right, an `info.circle` button labeled "Ver regras do grupo" that shows the filled-in rules and notes in an alert. Next to it, an `ellipsis.circle` button labeled "Opções do grupo" opens a `UIMenu` with "Excluir grupo" (`.destructive` attribute); "Link de recuperação" joins the menu with the recovery flow.
 - `UICollectionView` as an `insetGrouped` list with a single section:
   - Header: gift symbol in an `accentSoft` circle, "Sorteio feito!", the message "Envie o link de cada pessoa. Só ela vai ver quem tirou." and the list title: the group name in uppercase with "2 de 4 enviados" on the trailing side (sent links over everyone except the organizer).
   - Recovery card (until saved): cell with title, text and a "Guardar link" button.
@@ -800,6 +800,7 @@ There is no loading: the screen does not access the network.
 | Loading | `UIContentUnavailableConfiguration.loading()` |
 | Error | Message and "Tentar novamente" |
 | Access lost | Message "Este grupo agora é administrado em outro aparelho." and "Voltar para os grupos" |
+| Deleting | `UIContentUnavailableConfiguration.loading()` with "Excluindo grupo…"; the bar buttons are disabled. A failure shows an alert with "Cancelar" and "Tentar novamente" |
 | Success | Full list |
 
 **Localization keys**
@@ -834,6 +835,8 @@ There is no loading: the screen does not access the network.
 | `groupStatus.delete.title` | Excluir “%@”? |
 | `groupStatus.delete.message` | Os links enviados deixarão de funcionar. Essa ação não pode ser desfeita. |
 | `groupStatus.delete.confirm` | Excluir |
+| `groupStatus.delete.progress` | Excluindo grupo… |
+| `groupStatus.delete.error` | Não foi possível excluir o grupo. |
 | `groupStatus.share.message` | Oi, %1$@! Você está no amigo secreto “%2$@”. Este é o seu link pessoal para descobrir quem você tirou. Não encaminhe para ninguém: %3$@ |
 | `groupStatus.recovery.shareMessage` | Link de recuperação do amigo secreto “%1$@” no Sortix. Use só se trocar de iPhone e não envie para ninguém: %2$@ |
 | `groupStatus.error.lostAccess` | Este grupo agora é administrado em outro aparelho. |
@@ -1350,7 +1353,7 @@ protocol GroupServiceProtocol: Sendable {
     func createGroup(_ request: CreateGroupRequest) async throws -> CreatedGroup
     func observeGroup(_ groupID: GroupID) -> AsyncThrowingStream<OrganizerGroup, any Error>
     func markLinkShared(groupID: GroupID, participantID: ParticipantID) async throws
-    func deleteGroup(_ groupID: GroupID) async throws
+    func deleteGroup(_ group: OrganizerGroup) async throws
     func previewRecovery(token: RecoveryToken) async throws -> RecoveryPreview
     func claimGroup(token: RecoveryToken) async throws -> GroupID
 }
@@ -2788,12 +2791,12 @@ All three use one transaction:
 
 #### 13.3.8 Delete group (app, organizer)
 
-1. Read the participants (tokens and IDs) from the status listener's data.
+1. Read the participants (tokens and IDs) and the recovery token from the status listener's data (`OrganizerGroup`). The status screen stops listening first, so the deleted documents do not show up as changes.
 2. Delete in batches of at most 10: `groups/{g}/wishLists/{p}`, `assignments/{token}`, `tokens/{token}` and `groups/{g}/participants/{p}` for each participant.
 3. Last batch: `recoveryTokens/{token}`, `users/{uid}/memberships/{g}` and `groups/{g}`. The group goes last so the rules can still confirm the organizer during the earlier batches.
 - Deleting a document that no longer exists is accepted, so an interrupted deletion is retried from the start.
 - Memberships on participants' devices are not reachable from the organizer's device. Those apps remove the entry when the link reports `LINK_NOT_FOUND`, and the daily cleanup job removes the rest (section 11.3).
-- **Errors:** `NOT_ORGANIZER`, `NETWORK`. A group that no longer exists counts as success.
+- **Errors:** `NOT_ORGANIZER`, `NETWORK`. A group that no longer exists counts as success. The rules refuse deleting the content of a group that is gone, so a retry after the last batch already reached the server reports `NOT_ORGANIZER`.
 
 #### 13.3.9 Recovery preview (app)
 

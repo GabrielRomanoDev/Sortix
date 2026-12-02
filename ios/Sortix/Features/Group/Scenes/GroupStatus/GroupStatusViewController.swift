@@ -41,7 +41,7 @@ final class GroupStatusViewController: UIViewController {
 
     // MARK: - Setup
 
-    /// The title lives in the list header; the bar keeps only the rules button.
+    /// The title lives in the list header; the bar keeps the group options and the rules button.
     private func setUpNavigationItem() {
         navigationItem.applyPlainAppearance()
         let rulesButton = UIBarButtonItem(
@@ -49,7 +49,20 @@ final class GroupStatusViewController: UIViewController {
             primaryAction: UIAction { [weak self] _ in self?.presentRules() }
         )
         rulesButton.accessibilityLabel = String(localized: .groupStatusRulesAccessibilityLabel)
-        navigationItem.rightBarButtonItem = rulesButton
+        let optionsButton = UIBarButtonItem(image: IconToken.options.image, menu: makeOptionsMenu())
+        optionsButton.accessibilityLabel = String(localized: .groupStatusMenuAccessibilityLabel)
+        navigationItem.rightBarButtonItems = [optionsButton, rulesButton]
+    }
+
+    private func makeOptionsMenu() -> UIMenu {
+        let delete = UIAction(
+            title: String(localized: .groupStatusMenuDelete),
+            image: IconToken.trash.image,
+            attributes: .destructive
+        ) { [weak self] _ in
+            self?.confirmDelete()
+        }
+        return UIMenu(children: [delete])
     }
 
     private func setTexts() {
@@ -70,7 +83,7 @@ final class GroupStatusViewController: UIViewController {
         case .loading:
             contentUnavailableConfiguration = UIContentUnavailableConfiguration.loading()
         case .loaded:
-            contentUnavailableConfiguration = nil
+            contentUnavailableConfiguration = state.isDeleting ? makeDeletingConfiguration() : nil
             applySnapshot(for: state)
         case .lostAccess:
             contentUnavailableConfiguration = makeLostAccessConfiguration()
@@ -78,10 +91,14 @@ final class GroupStatusViewController: UIViewController {
             contentUnavailableConfiguration = makeErrorConfiguration(for: error)
         }
         shownState = state
-        statusView.setContentHidden(state.phase != .loaded)
-        navigationItem.rightBarButtonItem?.isEnabled = state.phase == .loaded
+        let showsContent = state.phase == .loaded && !state.isDeleting
+        statusView.setContentHidden(!showsContent)
+        navigationItem.rightBarButtonItems?.forEach { $0.isEnabled = showsContent }
         if state.showsStatusUpdateError {
             presentStatusUpdateError()
+        }
+        if let error = state.deletionError {
+            presentDeletionError(error)
         }
     }
 
@@ -235,7 +252,45 @@ final class GroupStatusViewController: UIViewController {
         present(alert, animated: true)
     }
 
+    private func confirmDelete() {
+        let alert = UIAlertController(
+            title: String(localized: .groupStatusDeleteTitle(shownState.groupName)),
+            message: String(localized: .groupStatusDeleteMessage),
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: String(localized: .commonActionCancel), style: .cancel))
+        let confirmTitle = String(localized: .groupStatusDeleteConfirm)
+        let confirm = UIAlertAction(title: confirmTitle, style: .destructive) { [weak self] _ in
+            self?.viewModel.didConfirmDelete()
+        }
+        alert.addAction(confirm)
+        present(alert, animated: true)
+    }
+
+    private func presentDeletionError(_ error: ServiceError) {
+        guard presentedViewController == nil else { return }
+        let title = ErrorMessageMapper.title(for: error) ?? .groupStatusDeleteError
+        let alert = UIAlertController(
+            title: String(localized: title),
+            message: String(localized: ErrorMessageMapper.message(for: error)),
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: String(localized: .commonActionCancel), style: .cancel) { [weak self] _ in
+            self?.viewModel.didDismissDeletionError()
+        })
+        alert.addAction(UIAlertAction(title: String(localized: .commonActionRetry), style: .default) { [weak self] _ in
+            self?.viewModel.didConfirmDelete()
+        })
+        present(alert, animated: true)
+    }
+
     // MARK: - States
+
+    private func makeDeletingConfiguration() -> UIContentUnavailableConfiguration {
+        var configuration = UIContentUnavailableConfiguration.loading()
+        configuration.text = String(localized: .groupStatusDeleteProgress)
+        return configuration
+    }
 
     private func makeLostAccessConfiguration() -> UIContentUnavailableConfiguration {
         var configuration = UIContentUnavailableConfiguration.empty()

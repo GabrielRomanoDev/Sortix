@@ -47,7 +47,13 @@ struct GroupStatusSceneTests {
         _ participants: [OrganizerGroup.Participant],
         rules: GroupRules = GroupRules()
     ) -> OrganizerGroup {
-        OrganizerGroup(id: groupID, name: "Família 2026", rules: rules, participants: participants)
+        OrganizerGroup(
+            id: groupID,
+            name: "Família 2026",
+            rules: rules,
+            participants: participants,
+            recoveryToken: RecoveryToken(rawValue: "recovery")
+        )
     }
 
     /// Gabriel organizes; Ana, Bruno and Carla wait for their links.
@@ -308,5 +314,93 @@ struct GroupStatusSceneTests {
         viewModel.didTapMyDraw()
 
         #expect(openedToken == AccessToken(rawValue: "token-Gabriel"))
+    }
+
+    // MARK: - Deleting
+
+    private func deleteAndWait(_ viewModel: GroupStatusViewModel) async {
+        viewModel.didConfirmDelete()
+        await viewModel.deletionTask?.value
+    }
+
+    @Test func deletionLocksTheScreenThenCloses() async {
+        let groupService = MockGroupService(groupUpdates: [family])
+        let viewModel = makeViewModel(groupService: groupService)
+        await load(viewModel)
+        var didClose = false
+        viewModel.onNavigation = { navigation in
+            if case .close = navigation {
+                didClose = true
+            }
+        }
+
+        viewModel.didConfirmDelete()
+
+        #expect(viewModel.state.isDeleting)
+        await viewModel.deletionTask?.value
+        #expect(groupService.deletedGroupIDs == [groupID])
+        #expect(didClose)
+    }
+
+    @Test func networkFailureOffersRetryAndTheRetryDeletesAgain() async {
+        let groupService = MockGroupService(groupUpdates: [family], deleteResults: [.failure(.network), .success(())])
+        let viewModel = makeViewModel(groupService: groupService)
+        await load(viewModel)
+        var didClose = false
+        viewModel.onNavigation = { navigation in
+            if case .close = navigation {
+                didClose = true
+            }
+        }
+
+        await deleteAndWait(viewModel)
+
+        #expect(viewModel.state.deletionError == .network)
+        #expect(!viewModel.state.isDeleting)
+        #expect(!didClose)
+
+        await deleteAndWait(viewModel)
+
+        #expect(groupService.deletedGroupIDs == [groupID, groupID])
+        #expect(viewModel.state.deletionError == nil)
+        #expect(didClose)
+    }
+
+    @Test func dismissingTheDeletionErrorListensAgain() async {
+        let groupService = MockGroupService(groupUpdates: [family], deleteResults: [.failure(.network)])
+        let viewModel = makeViewModel(groupService: groupService)
+        await load(viewModel)
+        await deleteAndWait(viewModel)
+
+        viewModel.didDismissDeletionError()
+        await viewModel.observationTask?.value
+
+        #expect(viewModel.state.deletionError == nil)
+        #expect(viewModel.state.phase == .loaded)
+    }
+
+    @Test func deletionByAnotherOrganizerShowsLostAccess() async {
+        let groupService = MockGroupService(groupUpdates: [family], deleteResults: [.failure(.notOrganizer)])
+        let viewModel = makeViewModel(groupService: groupService)
+        await load(viewModel)
+
+        await deleteAndWait(viewModel)
+
+        #expect(viewModel.state.phase == .lostAccess)
+        #expect(viewModel.state.deletionError == nil)
+    }
+
+    @Test func unexpectedDeletionFailureIsReported() async {
+        let crashReporter = MockCrashReporter()
+        let viewModel = makeViewModel(
+            groupService: MockGroupService(groupUpdates: [family], deleteResults: [.failure(.unknown)]),
+            crashReporter: crashReporter
+        )
+        await load(viewModel)
+
+        await deleteAndWait(viewModel)
+
+        #expect(viewModel.state.deletionError == .unknown)
+        #expect(crashReporter.records.first?.context["operation"] == "deleteGroup")
     }
 }

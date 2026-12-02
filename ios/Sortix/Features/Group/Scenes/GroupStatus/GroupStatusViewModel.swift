@@ -23,6 +23,8 @@ final class GroupStatusViewModel {
     private(set) var observationTask: Task<Void, Never>?
     /// Records each completed send, by participant. Tests await them.
     private(set) var markTasks: [ParticipantID: Task<Void, Never>] = [:]
+    /// The deletion. Tests await it.
+    private(set) var deletionTask: Task<Void, Never>?
 
     private let groupID: GroupID
     private let groupService: any GroupServiceProtocol
@@ -55,6 +57,7 @@ final class GroupStatusViewModel {
     deinit {
         observationTask?.cancel()
         markTasks.values.forEach { $0.cancel() }
+        deletionTask?.cancel()
     }
 
     func viewDidLoad() {
@@ -96,6 +99,55 @@ final class GroupStatusViewModel {
     /// "OK" in the alert about a send that could not be recorded.
     func didDismissError() {
         state.showsStatusUpdateError = false
+        updateState(state)
+    }
+
+    /// "Excluir" in the confirmation alert, and "Tentar novamente" after a failure.
+    func didConfirmDelete() {
+        guard let group, !state.isDeleting else { return }
+        // The listeners would report each deleted document and then the group going away; the
+        // screen closes instead.
+        observationTask?.cancel()
+        state.isDeleting = true
+        state.deletionError = nil
+        updateState(state)
+        deletionTask = Task { [weak self, groupService] in
+            do {
+                try await groupService.deleteGroup(group)
+                self?.onNavigation?(.close)
+            } catch {
+                self?.didFailToDelete(ServiceError(error))
+            }
+        }
+    }
+
+    /// "Cancelar" in the deletion error alert. The group is followed again from the server.
+    func didDismissDeletionError() {
+        state.deletionError = nil
+        updateState(state)
+        startObserving()
+    }
+
+    // MARK: - Deleting
+
+    private func didFailToDelete(_ error: ServiceError) {
+        state.isDeleting = false
+        switch error {
+        case .groupNotFound:
+            onNavigation?(.close)
+            return
+        case .notOrganizer:
+            state.phase = .lostAccess
+        case .network:
+            state.deletionError = error
+        default:
+            crashReporter.recordNonFatal(error, context: [
+                "operation": ServiceOperation.deleteGroup.rawValue,
+                "reason": error.reason.rawValue,
+                "screen": "groupStatus"
+            ])
+            state.deletionError = error
+        }
         updateState(state)
     }
 

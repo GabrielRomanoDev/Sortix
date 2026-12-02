@@ -971,6 +971,66 @@
         }
       }
     },
+    "groupStatus.delete.confirm": {
+      "comment": "Destructive button of the alert that confirms deleting a group.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluir"
+          }
+        }
+      }
+    },
+    "groupStatus.delete.error": {
+      "comment": "Title of the alert shown when deleting the group failed for a reason other than the connection.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível excluir o grupo."
+          }
+        }
+      }
+    },
+    "groupStatus.delete.message": {
+      "comment": "Message of the alert that confirms deleting a group.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os links enviados deixarão de funcionar. Essa ação não pode ser desfeita."
+          }
+        }
+      }
+    },
+    "groupStatus.delete.progress": {
+      "comment": "Shown with a spinner while the group is being deleted.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluindo grupo…"
+          }
+        }
+      }
+    },
+    "groupStatus.delete.title": {
+      "comment": "Title of the alert that confirms deleting a group. %@ is the group name.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluir “%@”?"
+          }
+        }
+      }
+    },
     "groupStatus.error.lostAccess": {
       "comment": "Shown when another iPhone recovered the group and this device is no longer its organizer.",
       "extractionState": "manual",
@@ -1039,6 +1099,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voltar para os grupos"
+          }
+        }
+      }
+    },
+    "groupStatus.menu.accessibilityLabel": {
+      "comment": "Accessibility label of the button that opens the group options menu on the status screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opções do grupo"
+          }
+        }
+      }
+    },
+    "groupStatus.menu.delete": {
+      "comment": "Destructive item of the group options menu.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluir grupo"
           }
         }
       }

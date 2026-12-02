@@ -29,6 +29,10 @@ struct GroupStatusState: Equatable {
     var participants: [GroupStatusItem] = []
     /// Shown as an alert until the person closes it (flow 4.4).
     var showsStatusUpdateError = false
+    /// The group is being deleted: the screen is locked (flow 4.11).
+    var isDeleting = false
+    /// Shown as an alert with "Tentar novamente" until the person closes it (flow 4.11).
+    var deletionError: ServiceError?
 
     /// Links already sent. The organizer is left out: their link needs no sending.
     var sentCount: Int {

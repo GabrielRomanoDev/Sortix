@@ -19,6 +19,7 @@ enum IconToken: String, CaseIterable {
     case locked = "lock"
     case draw = "shuffle"
     case about = "info.circle"
+    case options = "ellipsis.circle"
     case share = "square.and.arrow.up"
     case externalLink = "arrow.up.right"
     case networkError = "wifi.exclamationmark"
