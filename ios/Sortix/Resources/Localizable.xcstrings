@@ -517,6 +517,160 @@
         }
       }
     },
+    "groupAccess.myWishes": {
+      "comment": "Button at the bottom of the access screen that opens the person's own gift suggestions.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minhas sugestões de presente"
+          }
+        }
+      }
+    },
+    "groupAccess.organizerBlocked.message": {
+      "comment": "Message shown when the organizer's iPhone opens another participant's link.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este link é de outro participante. Como você organiza este grupo, ele não abre neste iPhone para manter o sorteio secreto."
+          }
+        }
+      }
+    },
+    "groupAccess.organizerBlocked.title": {
+      "comment": "Title shown when the organizer's iPhone opens another participant's link.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link de outra pessoa"
+          }
+        }
+      }
+    },
+    "groupAccess.ownerNotice": {
+      "comment": "Notice at the top of the access screen. %@ is the name of the person the link belongs to.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este link é de %@. Não é você? Não revele: o sorteio é secreto."
+          }
+        }
+      }
+    },
+    "groupAccess.reveal.message": {
+      "comment": "Message below the reveal card title, before the first reveal.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veja o nome e as sugestões de presente"
+          }
+        }
+      }
+    },
+    "groupAccess.reveal.title": {
+      "comment": "Title of the card that opens the reveal, before the first reveal.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revelar quem você tirou"
+          }
+        }
+      }
+    },
+    "groupAccess.reveal.titleAgain": {
+      "comment": "Title of the card that opens the reveal, after the first reveal.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver quem você tirou"
+          }
+        }
+      }
+    },
+    "groupAccess.revealedAt": {
+      "comment": "Message below the reveal card title after the first reveal. %1$@ is the date, such as \"12 de dezembro\"; %2$@ is the time, such as \"20:14\".",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revelado pela primeira vez em %1$@ às %2$@."
+          }
+        }
+      }
+    },
+    "groupAccess.rules.empty": {
+      "comment": "Shown in the rules card when the group has no rules.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O organizador não definiu regras."
+          }
+        }
+      }
+    },
+    "groupAccess.section.rules": {
+      "comment": "Header of the rules card on the access screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regras do grupo"
+          }
+        }
+      }
+    },
+    "groupAccess.subtitle": {
+      "comment": "Subtitle below the group name on the access screen. The argument is the number of participants.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@participants@"
+          },
+          "substitutions": {
+            "participants": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg participante"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg participantes"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "groupList.backButton": {
       "comment": "Back button title on screens opened from the group list.",
       "extractionState": "manual",

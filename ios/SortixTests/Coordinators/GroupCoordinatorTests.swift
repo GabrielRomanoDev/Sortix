@@ -22,6 +22,20 @@ struct GroupCoordinatorTests {
         #expect(router.pushedViewControllers.first is GroupStatusViewController)
     }
 
+    @Test func participantModePushesTheAccessScreen() {
+        let router = MockNavigationRouter()
+        let coordinator = GroupCoordinator(
+            mode: .participant(AccessToken(rawValue: "token")),
+            router: router,
+            dependencies: .mock(),
+            animatesStart: true
+        )
+
+        coordinator.start()
+
+        #expect(router.pushedViewControllers.first is GroupAccessViewController)
+    }
+
     @Test func goingBackFromTheStatusScreenFinishes() throws {
         let router = MockNavigationRouter()
         let coordinator = makeCoordinator(router: router)

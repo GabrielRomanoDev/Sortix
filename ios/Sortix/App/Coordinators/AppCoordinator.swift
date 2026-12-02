@@ -51,9 +51,8 @@ final class AppCoordinator: Coordinator {
             presentSafari(for: page)
         case .openOrganizedGroup(let groupID):
             startGroupFlow(mode: .organizer(groupID), animated: true)
-        case .openJoinedGroup:
-            // TODO(group-access): start the GroupCoordinator in participant mode with the token (stage 22).
-            break
+        case .openJoinedGroup(let token):
+            startGroupFlow(mode: .participant(token), animated: true)
         }
     }
 

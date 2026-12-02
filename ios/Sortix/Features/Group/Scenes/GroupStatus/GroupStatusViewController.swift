@@ -230,7 +230,7 @@ final class GroupStatusViewController: UIViewController {
         present(alert, animated: true)
     }
 
-    private func label(for kind: GroupStatusState.RuleItem.Kind) -> String {
+    private func label(for kind: GroupRuleItem.Kind) -> String {
         switch kind {
         case .maxGiftValue: String(localized: .groupRulesMaxValue)
         case .eventDate: String(localized: .groupRulesEventDate)

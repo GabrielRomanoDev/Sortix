@@ -8,6 +8,9 @@ final class PrimaryButton: UIButton {
         case filled
         /// Red text on a card background, such as "Remover participante".
         case destructive
+        /// Accent text and border on a card background, for a secondary action such as
+        /// "Minhas sugestões de presente".
+        case outlined
     }
 
     /// Shows a spinner in place of the title and ignores taps while an operation runs.
@@ -56,6 +59,11 @@ final class PrimaryButton: UIButton {
         case .destructive:
             configuration.baseBackgroundColor = ColorToken.surface
             configuration.baseForegroundColor = ColorToken.destructive
+        case .outlined:
+            configuration.baseBackgroundColor = ColorToken.surface
+            configuration.baseForegroundColor = ColorToken.accent
+            configuration.background.strokeColor = ColorToken.accent
+            configuration.background.strokeWidth = SizeToken.outlineWidth
         }
         configuration.cornerStyle = .fixed
         configuration.background.cornerRadius = RadiusToken.button

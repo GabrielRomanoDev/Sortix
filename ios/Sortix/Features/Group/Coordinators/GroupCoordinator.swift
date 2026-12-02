@@ -28,6 +28,10 @@ final class GroupCoordinator: Coordinator {
             router.push(makeGroupStatusScene(for: groupID), animated: animatesStart) { [weak self] in
                 self?.onFinish?()
             }
+        case .participant(let token):
+            router.push(makeGroupAccessScene(for: token), animated: animatesStart) { [weak self] in
+                self?.onFinish?()
+            }
         }
     }
 
@@ -48,17 +52,41 @@ final class GroupCoordinator: Coordinator {
         return GroupStatusViewController(viewModel: viewModel)
     }
 
+    private func makeGroupAccessScene(for token: AccessToken) -> UIViewController {
+        let viewModel = GroupAccessViewModel(
+            token: token,
+            accessService: dependencies.accessService,
+            crashReporter: dependencies.crashReporter,
+            calendar: .autoupdatingCurrent,
+            locale: dependencies.locale
+        )
+        viewModel.onNavigation = { [weak self] navigation in
+            self?.handle(navigation)
+        }
+        return GroupAccessViewController(viewModel: viewModel)
+    }
+
     // MARK: - Navigation
 
     private func handle(_ navigation: GroupStatusViewModel.Navigation) {
         switch navigation {
         case .shareLink(let message, let onCompleted):
             presentShareSheet(with: message, onCompleted: onCompleted)
-        case .openMyDraw:
-            // TODO(group-access): push the access screen with the organizer's token (stage 22).
-            break
+        case .openMyDraw(let token):
+            router.push(makeGroupAccessScene(for: token), animated: true, onPop: nil)
         case .close:
             router.pop(animated: true)
+        }
+    }
+
+    private func handle(_ navigation: GroupAccessViewModel.Navigation) {
+        switch navigation {
+        case .reveal:
+            // TODO(reveal): push the reveal screen with the token (stage 23).
+            break
+        case .myWishes:
+            // TODO(my-wishes): push the suggestions screen with the token (stage 24).
+            break
         }
     }
 

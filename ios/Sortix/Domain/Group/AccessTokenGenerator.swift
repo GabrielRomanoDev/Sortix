@@ -7,6 +7,17 @@ import Foundation
 /// secure. Tests pass a seeded generator.
 enum AccessTokenGenerator {
     static let byteCount = 32
+    /// 32 bytes in base64url without padding.
+    static let tokenLength = 43
+
+    /// Whether `token` has the shape of a generated token: 43 base64url characters. Checked before
+    /// any request, so a mistyped link never reaches the server (flow 4.5).
+    static func isWellFormed(_ token: String) -> Bool {
+        token.count == tokenLength && token.unicodeScalars.allSatisfy { scalar in
+            ("a"..."z").contains(scalar) || ("A"..."Z").contains(scalar) || ("0"..."9").contains(scalar)
+                || scalar == "-" || scalar == "_"
+        }
+    }
 
     static func makeToken(using generator: inout some RandomNumberGenerator) -> String {
         var bytes: [UInt8] = []

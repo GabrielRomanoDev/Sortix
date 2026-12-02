@@ -1,0 +1,163 @@
+import Foundation
+import Testing
+@testable import Sortix
+import UIKit
+
+@MainActor
+struct GroupAccessSceneTests {
+    private let token = AccessToken(rawValue: "rwObu2GdEBsa046FfMyoaKA1lU6Q8Qh9Wt4P86hynNE")
+
+    private var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "America/Sao_Paulo") ?? .gmt
+        return calendar
+    }
+
+    private func makeViewModel(
+        accessService: MockAccessService = MockAccessService(),
+        crashReporter: MockCrashReporter = MockCrashReporter()
+    ) -> GroupAccessViewModel {
+        GroupAccessViewModel(
+            token: token,
+            accessService: accessService,
+            crashReporter: crashReporter,
+            calendar: calendar,
+            locale: Locale(identifier: "pt_BR")
+        )
+    }
+
+    private func makeViewModel(
+        result: Result<GroupAccess, ServiceError>,
+        crashReporter: MockCrashReporter = MockCrashReporter()
+    ) -> GroupAccessViewModel {
+        makeViewModel(accessService: MockAccessService(result: result), crashReporter: crashReporter)
+    }
+
+    private func access(revealedAt: Date? = nil, rules: GroupRules = GroupRules()) -> GroupAccess {
+        GroupAccess(
+            groupID: GroupID(rawValue: "group"),
+            participantID: ParticipantID(rawValue: "bruno"),
+            groupName: "Família 2026",
+            rules: rules,
+            participantName: "Bruno",
+            isOrganizer: false,
+            participantCount: 5,
+            revealedAt: revealedAt
+        )
+    }
+
+    private func load(_ viewModel: GroupAccessViewModel) async {
+        viewModel.viewDidLoad()
+        await viewModel.loadingTask?.value
+    }
+
+    @Test func sceneIsReleased() {
+        expectDeallocation {
+            let viewModel = makeViewModel()
+            let viewController = GroupAccessViewController(viewModel: viewModel)
+            viewController.loadViewIfNeeded()
+            return [viewController, viewModel]
+        }
+    }
+
+    @Test func showsWhoseLinkItIsAndTheGroup() async {
+        let accessService = MockAccessService(result: .success(access()))
+        let viewModel = makeViewModel(accessService: accessService)
+        var phases: [GroupAccessState.Phase] = []
+        viewModel.onStateChange = { phases.append($0.phase) }
+
+        await load(viewModel)
+
+        #expect(phases.first == .loading)
+        #expect(viewModel.state.phase == .loaded)
+        #expect(viewModel.state.ownerName == "Bruno")
+        #expect(viewModel.state.groupName == "Família 2026")
+        #expect(viewModel.state.participantCount == 5)
+        #expect(viewModel.state.firstReveal == nil)
+        #expect(accessService.openedTokens == [token])
+    }
+
+    @Test func rulesAreFormattedWithTheScreenLocale() async {
+        let rules = GroupRules(eventDate: CalendarDate(year: 2026, month: 12, day: 20), location: "Casa da vó")
+        let viewModel = makeViewModel(accessService: MockAccessService(result: .success(access(rules: rules))))
+
+        await load(viewModel)
+
+        #expect(viewModel.state.ruleItems.map(\.value) == ["20/12/2026", "Casa da vó"])
+        #expect(viewModel.state.notes == nil)
+    }
+
+    @Test func firstRevealIsFormattedInTheCalendarTimeZone() async {
+        // 2026-12-12 20:14 in São Paulo.
+        let revealedAt = Date(timeIntervalSince1970: 1_797_117_240)
+        let viewModel = makeViewModel(result: .success(access(revealedAt: revealedAt)))
+
+        await load(viewModel)
+
+        #expect(viewModel.state.firstReveal == GroupAccessState.FirstReveal(date: "12 de dezembro", time: "20:14"))
+    }
+
+    @Test(arguments: [ServiceError.invalidToken, .linkNotFound])
+    func brokenLinkShowsTheInvalidLinkState(error: ServiceError) async {
+        let crashReporter = MockCrashReporter()
+        let viewModel = makeViewModel(result: .failure(error), crashReporter: crashReporter)
+
+        await load(viewModel)
+
+        #expect(viewModel.state.phase == .invalidLink)
+        #expect(crashReporter.records.isEmpty)
+    }
+
+    @Test func organizerOpeningSomeoneElsesLinkIsBlocked() async {
+        let viewModel = makeViewModel(accessService: MockAccessService(result: .failure(.organizerLinkBlocked)))
+
+        await load(viewModel)
+
+        #expect(viewModel.state.phase == .organizerBlocked)
+    }
+
+    @Test func networkErrorOffersRetryWithoutReporting() async {
+        let crashReporter = MockCrashReporter()
+        let viewModel = makeViewModel(result: .failure(.network), crashReporter: crashReporter)
+
+        await load(viewModel)
+
+        #expect(viewModel.state.phase == .failed(.network))
+        #expect(crashReporter.records.isEmpty)
+    }
+
+    @Test func unexpectedErrorIsReported() async {
+        let crashReporter = MockCrashReporter()
+        let viewModel = makeViewModel(result: .failure(.unknown), crashReporter: crashReporter)
+
+        await load(viewModel)
+
+        #expect(crashReporter.records.first?.context["operation"] == "openLink")
+    }
+
+    @Test func revealOpensWithTheToken() async {
+        let viewModel = makeViewModel(accessService: MockAccessService(result: .success(access())))
+        await load(viewModel)
+        var revealedToken: AccessToken?
+        viewModel.onNavigation = { navigation in
+            if case .reveal(let token) = navigation {
+                revealedToken = token
+            }
+        }
+
+        viewModel.didTapReveal()
+
+        #expect(revealedToken == token)
+    }
+
+    @Test func actionsWaitForTheLink() {
+        let viewModel = makeViewModel()
+        var navigationCount = 0
+        viewModel.onNavigation = { _ in navigationCount += 1 }
+
+        viewModel.didTapReveal()
+        viewModel.didTapMyWishes()
+
+        #expect(navigationCount == 0)
+    }
+}

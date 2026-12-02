@@ -1,0 +1,29 @@
+/// Everything the access screen shows (section 5.7).
+struct GroupAccessState: Equatable {
+    enum Phase: Equatable {
+        case loading
+        case loaded
+        /// Mistyped link, or a deleted or expired group (BR-52).
+        case invalidLink
+        /// The organizer's device opened someone else's link (edge case 24).
+        case organizerBlocked
+        case failed(ServiceError)
+    }
+
+    /// When the owner first revealed, formatted with the screen's locale.
+    struct FirstReveal: Equatable {
+        /// Such as "12 de dezembro".
+        let date: String
+        /// Such as "20:14".
+        let time: String
+    }
+
+    var phase: Phase = .loading
+    var groupName = ""
+    var ownerName = ""
+    var participantCount = 0
+    var ruleItems: [GroupRuleItem] = []
+    var notes: String?
+    /// `nil` while the owner has not revealed.
+    var firstReveal: FirstReveal?
+}

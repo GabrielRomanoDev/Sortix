@@ -858,15 +858,13 @@ There is no loading: the screen does not access the network.
 
 **Goal:** confirm whose link it is, show the rules and lead to the reveal and to the person's own suggestions. It does not show the drawn person or their suggestions.
 
-**Components**
+**Components** (`FormScrollView`, as the content is fixed)
 
-- Title: group name.
-- `UICollectionView` as an `insetGrouped` list:
-  - Header: "Este link é de Bruno." highlighted, the warning "Não é você? Não revele." and the personal link warning.
-  - If already revealed: "Revelado pela primeira vez em 12 de dezembro às 20:14."
-  - "Regras do grupo": only the filled-in ones, or "O organizador não definiu regras."
-  - "Minhas sugestões" row with `.disclosureIndicator()`.
-- Pinned `PrimaryButton`: "Revelar quem eu tirei" or, if already revealed, "Ver quem eu tirei".
+- Header: the group name as the title and "5 participantes" below it.
+- Amber notice with the `eye.slash` symbol: "Este link é de Bruno. Não é você? Não revele: o sorteio é secreto." (BR-32).
+- Reveal card (`warningSoft`, the whole card is one button): gift symbol, "Revelar quem você tirou" and "Veja o nome e as sugestões de presente". After the first reveal: "Ver quem você tirou" and "Revelado pela primeira vez em 12 de dezembro às 20:14." (BR-34).
+- "Regras do grupo" card: only the filled-in rules (label and value), the notes as a paragraph, or "O organizador não definiu regras."
+- Pinned outlined `PrimaryButton`: "Minhas sugestões de presente".
 
 **States**
 
@@ -882,25 +880,25 @@ There is no loading: the screen does not access the network.
 
 | Key | pt-BR text |
 |---|---|
-| `groupAccess.organizerBlocked.title` | Link de outra pessoa |
-| `groupAccess.organizerBlocked.message` | Este link é de outro participante. Como você organiza este grupo, ele não abre neste iPhone para manter o sorteio secreto. |
-| `groupAccess.owner` | Este link é de %@. |
-| `groupAccess.ownerWarning` | Não é você? Não revele: o sorteio é secreto. |
-| `groupAccess.personalLink` | Este link é pessoal. Não encaminhe para ninguém. |
+| `groupAccess.subtitle` | %lld participante(s) (plural variation) |
+| `groupAccess.ownerNotice` | Este link é de %@. Não é você? Não revele: o sorteio é secreto. |
+| `groupAccess.reveal.title` | Revelar quem você tirou |
+| `groupAccess.reveal.titleAgain` | Ver quem você tirou |
+| `groupAccess.reveal.message` | Veja o nome e as sugestões de presente |
 | `groupAccess.revealedAt` | Revelado pela primeira vez em %1$@ às %2$@. |
 | `groupAccess.section.rules` | Regras do grupo |
 | `groupAccess.rules.empty` | O organizador não definiu regras. |
-| `groupAccess.myWishes` | Minhas sugestões |
-| `groupAccess.button.reveal` | Revelar quem eu tirei |
-| `groupAccess.button.revealAgain` | Ver quem eu tirei |
+| `groupAccess.myWishes` | Minhas sugestões de presente |
+| `groupAccess.organizerBlocked.title` | Link de outra pessoa |
+| `groupAccess.organizerBlocked.message` | Este link é de outro participante. Como você organiza este grupo, ele não abre neste iPhone para manter o sorteio secreto. |
 
 **Navigation**
 
-- Primary button → screen 7.
-- "Minhas sugestões" → screen 8.
+- Reveal card → screen 7.
+- "Minhas sugestões de presente" → screen 8.
 - Back → previous screen (list or status).
 
-**Accessibility:** the link owner header with the `.header` trait; the warnings read right after it; after reloading with a new state, `.layoutChanged` on the header.
+**Accessibility:** the title with the `.header` trait; the owner notice reads right after it; the reveal card is one button labeled with its title, with the message as its value; after loading, `.layoutChanged` on the header.
 
 ### 5.8 Screen 7 — Reveal
 
@@ -2751,7 +2749,8 @@ Tokens are 32 bytes from a cryptographically secure generator (`SystemRandomNumb
 
 1. Validate the token format (`INVALID_TOKEN`).
 2. `get tokens/{token}`. Missing or expired: `LINK_NOT_FOUND`. `permission-denied`: `ORGANIZER_LINK_BLOCKED`.
-3. App only: if `users/{uid}/memberships/{groupId}` does not exist, create it with `role: participant`. An existing membership (organizer, or another link of the same group on this device) is not changed.
+3. App only: if `users/{uid}/memberships/{groupId}` does not exist, create it with `role: participant`. An existing membership (organizer, or another link of the same group on this device) is not changed. The new membership is not awaited: offline, Firestore sends it later, and the screen does not wait for it.
+4. App only, on `LINK_NOT_FOUND`: memberships of this device with `participantToken == token` are deleted (no wait; failures are left to the cleanup job).
 - **Output** (`GroupAccess`): `groupId`, `participantId`, `groupName`, `rules`, `participantName`, `isOrganizer`, `participantCount`, `revealedAt`.
 
 #### 13.3.3 Reveal (app and website, only when "Revelar" is tapped)

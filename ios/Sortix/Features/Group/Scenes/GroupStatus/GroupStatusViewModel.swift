@@ -175,7 +175,7 @@ final class GroupStatusViewModel {
         pendingSharedIDs.subtract(group.participants.filter { $0.linkSharedAt != nil }.map(\.id))
         state.phase = .loaded
         state.groupName = group.name
-        state.ruleItems = ruleItems(for: group.rules)
+        state.ruleItems = GroupRuleItem.items(for: group.rules, locale: locale, calendar: calendar)
         state.notes = group.rules.notes
         state.participants = makeItems(for: group)
         updateState(state)
@@ -259,23 +259,6 @@ final class GroupStatusViewModel {
             return .shared
         }
         return .notShared
-    }
-
-    private func ruleItems(for rules: GroupRules) -> [GroupStatusState.RuleItem] {
-        var items: [GroupStatusState.RuleItem] = []
-        if let value = rules.maxGiftValue {
-            let formatted = value.amount.formatted(.currency(code: value.currencyCode).locale(locale))
-            items.append(GroupStatusState.RuleItem(kind: .maxGiftValue, value: formatted))
-        }
-        if let date = rules.eventDate?.date(in: calendar) {
-            let style = Date.FormatStyle(date: .numeric, time: .omitted, locale: locale, calendar: calendar,
-                                         timeZone: calendar.timeZone)
-            items.append(GroupStatusState.RuleItem(kind: .eventDate, value: date.formatted(style)))
-        }
-        if let location = rules.location {
-            items.append(GroupStatusState.RuleItem(kind: .location, value: location))
-        }
-        return items
     }
 
     private func updateState(_ newState: GroupStatusState) {

@@ -8,6 +8,7 @@ struct AppDependencies {
     let authService: any AuthServiceProtocol
     let membershipService: any MembershipServiceProtocol
     let groupService: any GroupServiceProtocol
+    let accessService: any AccessServiceProtocol
     let drawService: any DrawServiceProtocol
     let settingsStore: any LocalSettingsStoreProtocol
     let crashReporter: any CrashReporterProtocol

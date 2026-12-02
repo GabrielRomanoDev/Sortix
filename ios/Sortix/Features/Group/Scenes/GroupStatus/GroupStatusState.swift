@@ -8,22 +8,10 @@ struct GroupStatusState: Equatable {
         case failed(ServiceError)
     }
 
-    /// A filled-in rule, shown by the info button. The ViewController picks the label from the kind.
-    struct RuleItem: Equatable {
-        enum Kind: Equatable {
-            case maxGiftValue
-            case eventDate
-            case location
-        }
-
-        let kind: Kind
-        /// Already formatted with the screen's locale, such as "R$ 100,00" or "24/12/2026".
-        let value: String
-    }
-
     var phase: Phase = .loading
     var groupName = ""
-    var ruleItems: [RuleItem] = []
+    /// Shown by the info button.
+    var ruleItems: [GroupRuleItem] = []
     var notes: String?
     /// The organizer first, then the others in alphabetical order.
     var participants: [GroupStatusItem] = []

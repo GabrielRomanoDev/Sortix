@@ -1,0 +1,126 @@
+import Foundation
+
+/// Drives the access screen of a personal link (flow 4.5): whose link it is, the rules and the way
+/// to the reveal. Opening the link never counts as a reveal (BR-33).
+@MainActor
+final class GroupAccessViewModel {
+    enum Navigation {
+        /// The reveal screen.
+        case reveal(AccessToken)
+        /// The owner's own suggestions.
+        case myWishes(AccessToken)
+    }
+
+    var onStateChange: ((GroupAccessState) -> Void)?
+    var onNavigation: ((Navigation) -> Void)?
+
+    private(set) var state = GroupAccessState()
+    /// Opening the link. Tests await it.
+    private(set) var loadingTask: Task<Void, Never>?
+
+    private let token: AccessToken
+    private let accessService: any AccessServiceProtocol
+    private let crashReporter: any CrashReporterProtocol
+    private let calendar: Calendar
+    private let locale: Locale
+
+    init(
+        token: AccessToken,
+        accessService: any AccessServiceProtocol,
+        crashReporter: any CrashReporterProtocol,
+        calendar: Calendar,
+        locale: Locale
+    ) {
+        self.token = token
+        self.accessService = accessService
+        self.crashReporter = crashReporter
+        self.calendar = calendar
+        self.locale = locale
+    }
+
+    deinit {
+        loadingTask?.cancel()
+    }
+
+    func viewDidLoad() {
+        load()
+    }
+
+    // MARK: - Actions
+
+    func didTapRetry() {
+        load()
+    }
+
+    func didTapReveal() {
+        guard state.phase == .loaded else { return }
+        onNavigation?(.reveal(token))
+    }
+
+    func didTapMyWishes() {
+        guard state.phase == .loaded else { return }
+        onNavigation?(.myWishes(token))
+    }
+
+    // MARK: - Loading
+
+    private func load() {
+        loadingTask?.cancel()
+        state.phase = .loading
+        updateState(state)
+        loadingTask = Task { [weak self, accessService, token] in
+            do {
+                let access = try await accessService.groupAccess(token: token)
+                self?.didLoad(access)
+            } catch {
+                guard !Task.isCancelled else { return }
+                self?.handleError(ServiceError(error))
+            }
+        }
+    }
+
+    private func didLoad(_ access: GroupAccess) {
+        state.phase = .loaded
+        state.groupName = access.groupName
+        state.ownerName = access.participantName
+        state.participantCount = access.participantCount
+        state.ruleItems = GroupRuleItem.items(for: access.rules, locale: locale, calendar: calendar)
+        state.notes = access.rules.notes
+        state.firstReveal = access.revealedAt.map(firstReveal(at:))
+        updateState(state)
+    }
+
+    private func handleError(_ error: ServiceError) {
+        switch error {
+        case .invalidToken, .linkNotFound:
+            state.phase = .invalidLink
+        case .organizerLinkBlocked:
+            state.phase = .organizerBlocked
+        case .network:
+            state.phase = .failed(error)
+        default:
+            crashReporter.recordNonFatal(error, context: [
+                "operation": ServiceOperation.openLink.rawValue,
+                "reason": error.reason.rawValue,
+                "screen": "groupAccess"
+            ])
+            state.phase = .failed(error)
+        }
+        updateState(state)
+    }
+
+    private func firstReveal(at date: Date) -> GroupAccessState.FirstReveal {
+        let dateStyle = Date.FormatStyle(locale: locale, calendar: calendar, timeZone: calendar.timeZone)
+            .day()
+            .month(.wide)
+        let timeStyle = Date.FormatStyle(locale: locale, calendar: calendar, timeZone: calendar.timeZone)
+            .hour()
+            .minute()
+        return GroupAccessState.FirstReveal(date: date.formatted(dateStyle), time: date.formatted(timeStyle))
+    }
+
+    private func updateState(_ newState: GroupAccessState) {
+        state = newState
+        onStateChange?(newState)
+    }
+}
