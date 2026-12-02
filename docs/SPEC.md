@@ -389,7 +389,7 @@ sequenceDiagram
 
 1. On the access screen, the participant taps "Revelar quem eu tirei".
 2. The `GroupCoordinator` pushes the reveal screen.
-3. The `RevealViewModel` calls `reveal(token:)` (section 13.3.3): a transaction writes `revealedAt` on the link document and on the participant if it is still empty; then the app reads the assignment (drawn name) and that person's wish list.
+3. The `RevealViewModel` calls `reveal(token:)` (section 13.3.3): a batch writes `revealedAt` on the link document and on the participant if it is still empty; then the app reads the assignment (drawn name) and that person's wish list.
 4. The screen shows "Você tirou" with the name highlighted and the suggestions in cards, or the default message if there are no suggestions yet.
 5. Pull to refresh reads the wish list again, without changing `revealedAt`.
 6. Back on the access screen, the text "Revelado pela primeira vez em…" appears and the button becomes "Ver quem eu tirei".
@@ -908,11 +908,11 @@ There is no loading: the screen does not access the network.
 
 **Components**
 
-- `UICollectionView` as an `insetGrouped` list:
-  - Highlight header: "Você tirou" (`TypographyToken.subheadline`) and the name (`TypographyToken.revealName`, 48 pt heavy scaled with the `largeTitle` metrics, in `ColorToken.onAccent` over an `accent` header with `RadiusToken.revealHeader` bottom corners). Both are grouped into one accessibility element.
-  - "Sugestões de <nome>": one card per suggestion. Description in bold; below it, only the filled-in lines ("Tamanho: 40", "Cor: Azul", notes); last, a line with the link's domain and the `arrow.up.right.square` symbol, which opens the `SFSafariViewController`.
-  - No suggestions: default message.
-- `UIRefreshControl` to reload the suggestions.
+- Green header (`accent`, `RadiusToken.revealHeader` bottom corners) running under a clear navigation bar with light buttons: "VOCÊ TIROU" (`TypographyToken.sectionHeader`), the name (`TypographyToken.revealName`, 48 pt heavy scaled with the `largeTitle` metrics, in `ColorToken.onAccent`) and the rules line ("Até R$ 100,00 · troca em 20/12", only with the filled-in rules). The header is one accessibility element ("Você tirou Carla"), the first on the screen.
+- Below it, a scroll view with pull to refresh (`UIRefreshControl`):
+  - "SUGESTÕES DE CARLA" with "3 de 5" on the trailing side.
+  - One `WishCardView` per suggestion: description in bold; size and color as pills ("Tamanho: M", "Cor: Azul"); notes; the link's site ("amazon.com.br" with the `arrow.up.right` symbol), which opens the `SFSafariViewController`.
+  - No suggestions: a card with the default message.
 
 **States**
 
@@ -920,26 +920,30 @@ There is no loading: the screen does not access the network.
 |---|---|
 | Loading | `UIContentUnavailableConfiguration.loading()` |
 | No suggestions | Highlighted name and default message |
-| Error | Message and "Tentar novamente" (nothing is recorded unless the write is confirmed) |
+| Error | Message and "Tentar novamente" (a failed refresh keeps the content on screen) |
 | Invalid link | Same as screen 6 |
+| Organizer's device, someone else's link | Same as screen 6 |
 | Success | Name and cards |
 
 **Localization keys**
 
 | Key | pt-BR text |
 |---|---|
-| `reveal.title` | Seu amigo secreto |
 | `reveal.youDrew` | Você tirou |
 | `reveal.accessibilitySummary` | Você tirou %@ |
+| `reveal.rulesSummary.maxValue` | Até %@ |
+| `reveal.rulesSummary.eventDate` | Troca em %@ |
+| `reveal.rulesSummary.both` | Até %1$@ · troca em %2$@ |
 | `reveal.section.wishes` | Sugestões de %@ |
+| `reveal.section.count` | %1$lld de %2$lld |
 | `reveal.wishes.empty` | %@ ainda não adicionou sugestões. Volte mais tarde para conferir. |
 | `wish.size` | Tamanho: %@ |
 | `wish.color` | Cor: %@ |
 | `wish.link.accessibilityHint` | Abre o link da sugestão |
 
-**Navigation:** suggestion link → `SFSafariViewController`; Back → screen 6.
+**Navigation:** suggestion link → `SFSafariViewController`; Back → screen 6, which reads the link again so "Revelado pela primeira vez em…" shows.
 
-**Accessibility:** "Você tirou Bruno" read as a single element, the first on the screen; each card grouped with a label built from a format key; the link line with the `.link` trait and the hint above.
+**Accessibility:** "Você tirou Carla" read as a single element, the first on the screen, with the rules line as its value; the card texts are read in order; the link line with the `.link` trait and the hint above.
 
 ### 5.9 Screen 8 — My suggestions
 
@@ -2755,10 +2759,10 @@ Tokens are 32 bytes from a cryptographically secure generator (`SystemRandomNumb
 
 #### 13.3.3 Reveal (app and website, only when "Revelar" is tapped)
 
-1. In a transaction: read `tokens/{token}`; if `revealedAt` is empty, set `revealedAt = serverTimestamp()` on it and on `groups/{g}/participants/{p}`.
+1. `get tokens/{token}` from the server (`source: .server`), so an offline reveal fails at once instead of waiting. If `revealedAt` is empty, one batch sets `revealedAt = serverTimestamp()` on it and on `groups/{g}/participants/{p}`. The rules accept it only while `revealedAt` is empty, so a refusal because another device revealed first is ignored and the first reveal stays.
 2. `get assignments/{token}` for `receiverId` and `receiverName`.
 3. `get groups/{g}/wishLists/{receiverId}` (missing document: no suggestions yet).
-- **Output** (`RevealResult`): `receiverName`, `wishes` sorted by `createdAt`, `revealedAt` (the first one, never overwritten).
+- **Output** (`RevealResult`): `receiverName`, the group `rules` (from the link document) and `wishes` sorted by `createdAt`. The access screen reads the link again to show the first reveal.
 - **Errors:** `LINK_NOT_FOUND`, `ORGANIZER_LINK_BLOCKED`, `NETWORK`.
 
 #### 13.3.4 Load own suggestions (app and website)

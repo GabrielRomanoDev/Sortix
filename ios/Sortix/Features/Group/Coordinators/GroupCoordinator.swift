@@ -1,3 +1,4 @@
+import SafariServices
 import UIKit
 
 /// The flow of one group, pushed on top of the group list so Back always leads to the list
@@ -66,6 +67,20 @@ final class GroupCoordinator: Coordinator {
         return GroupAccessViewController(viewModel: viewModel)
     }
 
+    private func makeRevealScene(for token: AccessToken) -> UIViewController {
+        let viewModel = RevealViewModel(
+            token: token,
+            accessService: dependencies.accessService,
+            crashReporter: dependencies.crashReporter,
+            calendar: .autoupdatingCurrent,
+            locale: dependencies.locale
+        )
+        viewModel.onNavigation = { [weak self] navigation in
+            self?.handle(navigation)
+        }
+        return RevealViewController(viewModel: viewModel)
+    }
+
     // MARK: - Navigation
 
     private func handle(_ navigation: GroupStatusViewModel.Navigation) {
@@ -81,12 +96,20 @@ final class GroupCoordinator: Coordinator {
 
     private func handle(_ navigation: GroupAccessViewModel.Navigation) {
         switch navigation {
-        case .reveal:
-            // TODO(reveal): push the reveal screen with the token (stage 23).
-            break
+        case .reveal(let token):
+            router.push(makeRevealScene(for: token), animated: true, onPop: nil)
         case .myWishes:
             // TODO(my-wishes): push the suggestions screen with the token (stage 24).
             break
+        }
+    }
+
+    private func handle(_ navigation: RevealViewModel.Navigation) {
+        switch navigation {
+        case .openLink(let url):
+            let safari = SFSafariViewController(url: url)
+            safari.preferredControlTintColor = ColorToken.accent
+            router.present(safari, animated: true)
         }
     }
 

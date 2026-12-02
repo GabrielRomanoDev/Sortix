@@ -43,13 +43,20 @@ final class GroupAccessViewModel {
     }
 
     func viewDidLoad() {
-        load()
+        load(showsLoading: true)
     }
 
     // MARK: - Actions
 
     func didTapRetry() {
-        load()
+        load(showsLoading: true)
+    }
+
+    /// Back from the reveal: reads the link again so "Revelado pela primeira vez" shows (flow 4.7,
+    /// step 6). The content stays on screen meanwhile.
+    func didReturnToScreen() {
+        guard state.phase == .loaded else { return }
+        load(showsLoading: false)
     }
 
     func didTapReveal() {
@@ -64,10 +71,12 @@ final class GroupAccessViewModel {
 
     // MARK: - Loading
 
-    private func load() {
+    private func load(showsLoading: Bool) {
         loadingTask?.cancel()
-        state.phase = .loading
-        updateState(state)
+        if showsLoading {
+            state.phase = .loading
+            updateState(state)
+        }
         loadingTask = Task { [weak self, accessService, token] in
             do {
                 let access = try await accessService.groupAccess(token: token)

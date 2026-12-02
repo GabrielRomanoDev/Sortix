@@ -2,6 +2,8 @@ import UIKit
 
 final class GroupAccessViewController: UIViewController {
     private let viewModel: GroupAccessViewModel
+    /// Set after the first appearance, so coming back from another screen reloads the link.
+    private var hasAppeared = false
     private lazy var accessView = GroupAccessView(onMyWishes: { [weak self] in
         self?.viewModel.didTapMyWishes()
     })
@@ -32,6 +34,14 @@ final class GroupAccessViewController: UIViewController {
         }
         render(viewModel.state)
         viewModel.viewDidLoad()
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        if hasAppeared {
+            viewModel.didReturnToScreen()
+        }
+        hasAppeared = true
     }
 
     private func setTexts() {

@@ -40,6 +40,62 @@ final class FirebaseAccessService: AccessServiceProtocol, @unchecked Sendable {
         }
     }
 
+    func reveal(token: AccessToken) async throws -> RevealResult {
+        guard AccessTokenGenerator.isWellFormed(token.rawValue) else {
+            throw ServiceError.invalidToken
+        }
+        do {
+            _ = try await authService.ensureSignedIn()
+            // From the server: offline, the write below would wait forever instead of failing.
+            let linkSnapshot = try await firestore.document(FirestorePaths.token(token)).getDocument(source: .server)
+            guard let link = try? linkSnapshot.data(as: TokenDTO.self), link.expiresAt > .now else {
+                throw ServiceError.linkNotFound
+            }
+            if link.revealedAt == nil {
+                try await recordFirstReveal(of: link, token: token)
+            }
+            let assignment = try await firestore.document(FirestorePaths.assignment(token))
+                .getDocument()
+                .data(as: AssignmentDTO.self)
+            return RevealResult(
+                receiverName: assignment.receiverName,
+                rules: link.rules.rules,
+                wishes: try await wishes(of: ParticipantID(rawValue: assignment.receiverId), in: link)
+            )
+        } catch {
+            throw FirebaseErrorMapper.serviceError(from: error, operation: .reveal)
+        }
+    }
+
+    /// Writes `revealedAt` on the link and on the participant together, as the rules require. The
+    /// rules accept it only while `revealedAt` is empty, so if another device revealed in the
+    /// meantime the refusal is ignored: the first reveal stays (BR-34).
+    private func recordFirstReveal(of link: TokenDTO, token: AccessToken) async throws {
+        let batch = firestore.batch()
+        let now = FieldValue.serverTimestamp()
+        batch.updateData(["revealedAt": now], forDocument: firestore.document(FirestorePaths.token(token)))
+        let participantPath = FirestorePaths.participant(
+            ParticipantID(rawValue: link.participantId),
+            of: GroupID(rawValue: link.groupId)
+        )
+        batch.updateData(["revealedAt": now], forDocument: firestore.document(participantPath))
+        do {
+            try await batch.commit()
+        } catch {
+            let nsError = error as NSError
+            guard nsError.domain == FirestoreErrorDomain,
+                  nsError.code == FirestoreErrorCode.Code.permissionDenied.rawValue else { throw error }
+        }
+    }
+
+    /// A list that does not exist yet means no suggestions (section 13.3.3).
+    private func wishes(of receiverID: ParticipantID, in link: TokenDTO) async throws -> [Wish] {
+        let path = FirestorePaths.wishList(of: receiverID, in: GroupID(rawValue: link.groupId))
+        let snapshot = try await firestore.document(path).getDocument()
+        guard snapshot.exists, let list = try? snapshot.data(as: WishListDTO.self) else { return [] }
+        return list.sortedWishes
+    }
+
     /// An existing entry (the organizer's, or another link of the same group) is kept as it is.
     /// The new entry is not awaited: offline, Firestore keeps it and sends it later, and the
     /// screen should not wait for it (BR-36).

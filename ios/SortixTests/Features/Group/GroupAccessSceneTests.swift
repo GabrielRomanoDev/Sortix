@@ -160,4 +160,18 @@ struct GroupAccessSceneTests {
 
         #expect(navigationCount == 0)
     }
+
+    @Test func returningToTheScreenReadsTheLinkAgain() async {
+        let accessService = MockAccessService(result: .success(access()))
+        let viewModel = makeViewModel(accessService: accessService)
+        await load(viewModel)
+        var phases: [GroupAccessState.Phase] = []
+        viewModel.onStateChange = { phases.append($0.phase) }
+
+        viewModel.didReturnToScreen()
+        await viewModel.loadingTask?.value
+
+        #expect(accessService.openedTokens.count == 2)
+        #expect(!phases.contains(.loading))
+    }
 }

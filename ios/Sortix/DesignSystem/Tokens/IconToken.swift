@@ -12,6 +12,7 @@ enum IconToken: String, CaseIterable {
     case person = "person"
     case participating = "person.2"
     case disclosure = "chevron.right"
+    case back = "chevron.backward"
     case contacts = "person.crop.circle"
     case addContact = "person.crop.circle.badge.plus"
     case remove = "xmark"

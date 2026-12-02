@@ -1941,6 +1941,102 @@
         }
       }
     },
+    "reveal.accessibilitySummary": {
+      "comment": "VoiceOver label of the reveal header. %@ is the drawn person's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você tirou %@"
+          }
+        }
+      }
+    },
+    "reveal.rulesSummary.both": {
+      "comment": "Rules line below the drawn name. %1$@ is the formatted maximum value; %2$@ is the event date, such as \"20/12\".",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Até %1$@ · troca em %2$@"
+          }
+        }
+      }
+    },
+    "reveal.rulesSummary.eventDate": {
+      "comment": "Rules line below the drawn name when only the event date is set. %@ is the date, such as \"20/12\".",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Troca em %@"
+          }
+        }
+      }
+    },
+    "reveal.rulesSummary.maxValue": {
+      "comment": "Rules line below the drawn name when only the maximum value is set. %@ is the formatted amount, such as \"R$ 100,00\".",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Até %@"
+          }
+        }
+      }
+    },
+    "reveal.section.count": {
+      "comment": "Trailing text of the suggestions title. %1$lld is how many suggestions there are; %2$lld is the maximum allowed.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld de %2$lld"
+          }
+        }
+      }
+    },
+    "reveal.section.wishes": {
+      "comment": "Title above the drawn person's suggestions. %@ is the drawn person's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugestões de %@"
+          }
+        }
+      }
+    },
+    "reveal.wishes.empty": {
+      "comment": "Shown when the drawn person has no suggestions yet. %@ is their name.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ainda não adicionou sugestões. Volte mais tarde para conferir."
+          }
+        }
+      }
+    },
+    "reveal.youDrew": {
+      "comment": "Small text above the drawn person's name on the reveal screen. Displayed in uppercase.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você tirou"
+          }
+        }
+      }
+    },
     "validation.tooLong": {
       "comment": "Error below a text field whose text is too long. Argument: the maximum number of characters.",
       "extractionState": "manual",
@@ -1961,6 +2057,42 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "wish.color": {
+      "comment": "Color pill of a gift suggestion. %@ is the color, such as \"Azul\".",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cor: %@"
+          }
+        }
+      }
+    },
+    "wish.link.accessibilityHint": {
+      "comment": "VoiceOver hint of the link line of a gift suggestion.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre o link da sugestão"
+          }
+        }
+      }
+    },
+    "wish.size": {
+      "comment": "Size pill of a gift suggestion. %@ is the size, such as \"M\".",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamanho: %@"
           }
         }
       }
