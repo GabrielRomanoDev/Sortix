@@ -5,6 +5,7 @@ protocol LocalSettingsStoreProtocol: AnyObject {
     var lastOrganizerName: String? { get set }
     /// Whether the person confirmed the popup that teaches how to add restrictions.
     var hasSeenRestrictionsTip: Bool { get set }
-    func isRecoveryLinkSaved(for groupID: GroupID) -> Bool
-    func markRecoveryLinkSaved(for groupID: GroupID)
+    /// Whether the organizer already opened the recovery link explanation of the group (BR-46).
+    func hasSeenRecoveryLink(for groupID: GroupID) -> Bool
+    func markRecoveryLinkSeen(for groupID: GroupID)
 }

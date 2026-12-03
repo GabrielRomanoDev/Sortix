@@ -15,13 +15,15 @@ struct GroupStatusSceneTests {
 
     private func makeViewModel(
         groupService: MockGroupService = MockGroupService(),
-        crashReporter: MockCrashReporter = MockCrashReporter()
+        crashReporter: MockCrashReporter = MockCrashReporter(),
+        settingsStore: MockSettingsStore = MockSettingsStore()
     ) -> GroupStatusViewModel {
         GroupStatusViewModel(
             groupID: groupID,
             groupService: groupService,
             linkBuilder: LinkBuilder(domain: "sortixamigosecreto.com.br"),
             crashReporter: crashReporter,
+            settingsStore: settingsStore,
             calendar: calendar,
             locale: Locale(identifier: "pt_BR")
         )
@@ -106,6 +108,33 @@ struct GroupStatusSceneTests {
 
         #expect(message?.contains("https://sortixamigosecreto.com.br/r/recovery") == true)
         #expect(message?.contains("Família 2026") == true)
+    }
+
+    @Test func recoveryLinkIsHighlightedUntilTheFirstTap() async {
+        let settingsStore = MockSettingsStore()
+        let viewModel = makeViewModel(
+            groupService: MockGroupService(groupUpdates: [family]),
+            settingsStore: settingsStore
+        )
+        await load(viewModel)
+        #expect(viewModel.state.highlightsRecoveryLink)
+
+        viewModel.didTapRecoveryLink()
+
+        #expect(viewModel.state.highlightsRecoveryLink == false)
+        #expect(settingsStore.hasSeenRecoveryLink(for: groupID))
+    }
+
+    @Test func recoveryLinkIsNotHighlightedOnceSeen() async {
+        let settingsStore = MockSettingsStore()
+        settingsStore.markRecoveryLinkSeen(for: groupID)
+        let viewModel = makeViewModel(
+            groupService: MockGroupService(groupUpdates: [family]),
+            settingsStore: settingsStore
+        )
+        await load(viewModel)
+
+        #expect(viewModel.state.highlightsRecoveryLink == false)
     }
 
     @Test func sceneIsReleased() {

@@ -5,13 +5,13 @@
 final class MockSettingsStore: LocalSettingsStoreProtocol {
     var lastOrganizerName: String?
     var hasSeenRestrictionsTip = false
-    private(set) var savedRecoveryLinkGroupIDs: Set<GroupID> = []
+    private(set) var seenRecoveryLinkGroupIDs: Set<GroupID> = []
 
-    func isRecoveryLinkSaved(for groupID: GroupID) -> Bool {
-        savedRecoveryLinkGroupIDs.contains(groupID)
+    func hasSeenRecoveryLink(for groupID: GroupID) -> Bool {
+        seenRecoveryLinkGroupIDs.contains(groupID)
     }
 
-    func markRecoveryLinkSaved(for groupID: GroupID) {
-        savedRecoveryLinkGroupIDs.insert(groupID)
+    func markRecoveryLinkSeen(for groupID: GroupID) {
+        seenRecoveryLinkGroupIDs.insert(groupID)
     }
 }

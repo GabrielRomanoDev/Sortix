@@ -50,6 +50,7 @@ final class GroupCoordinator: Coordinator {
             groupService: dependencies.groupService,
             linkBuilder: dependencies.linkBuilder,
             crashReporter: dependencies.crashReporter,
+            settingsStore: dependencies.settingsStore,
             calendar: .autoupdatingCurrent,
             locale: dependencies.locale
         )

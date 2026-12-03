@@ -27,11 +27,11 @@ final class UserDefaultsSettingsStore: LocalSettingsStoreProtocol {
         set { defaults.set(newValue, forKey: Key.hasSeenRestrictionsTip) }
     }
 
-    func isRecoveryLinkSaved(for groupID: GroupID) -> Bool {
+    func hasSeenRecoveryLink(for groupID: GroupID) -> Bool {
         savedRecoveryLinkGroupIDs().contains(groupID.rawValue)
     }
 
-    func markRecoveryLinkSaved(for groupID: GroupID) {
+    func markRecoveryLinkSeen(for groupID: GroupID) {
         var groupIDs = savedRecoveryLinkGroupIDs()
         guard !groupIDs.contains(groupID.rawValue) else { return }
         groupIDs.append(groupID.rawValue)

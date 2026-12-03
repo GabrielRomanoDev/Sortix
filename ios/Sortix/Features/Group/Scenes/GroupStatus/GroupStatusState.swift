@@ -21,6 +21,8 @@ struct GroupStatusState: Equatable {
     var isDeleting = false
     /// Shown as an alert with "Tentar novamente" until the person closes it (flow 4.11).
     var deletionError: ServiceError?
+    /// The key button is painted in the warning color until its first tap on this device (BR-46).
+    var highlightsRecoveryLink = false
 
     /// Links already sent. The organizer is left out: their link needs no sending.
     var sentCount: Int {

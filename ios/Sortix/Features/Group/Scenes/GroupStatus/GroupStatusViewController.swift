@@ -11,6 +11,10 @@ final class GroupStatusViewController: UIViewController {
     private let viewModel: GroupStatusViewModel
     private lazy var statusView = GroupStatusView(layout: makeLayout())
     private lazy var dataSource = makeDataSource()
+    private lazy var recoveryButton = UIBarButtonItem(
+        image: IconToken.recoveryLink.image,
+        primaryAction: UIAction { [weak self] _ in self?.didTapRecoveryButton() }
+    )
     /// The state on screen. Cells and the header read their content from it.
     private var shownState = GroupStatusState()
 
@@ -49,10 +53,6 @@ final class GroupStatusViewController: UIViewController {
             primaryAction: UIAction { [weak self] _ in self?.presentRules() }
         )
         rulesButton.accessibilityLabel = String(localized: .groupStatusRulesAccessibilityLabel)
-        let recoveryButton = UIBarButtonItem(
-            image: IconToken.recoveryLink.image,
-            primaryAction: UIAction { [weak self] _ in self?.presentRecoveryInfo() }
-        )
         recoveryButton.accessibilityLabel = String(localized: .groupStatusMenuRecoveryLink)
         let optionsButton = UIBarButtonItem(image: IconToken.options.image, menu: makeOptionsMenu())
         optionsButton.accessibilityLabel = String(localized: .groupStatusMenuAccessibilityLabel)
@@ -99,6 +99,7 @@ final class GroupStatusViewController: UIViewController {
         let showsContent = state.phase == .loaded && !state.isDeleting
         statusView.setContentHidden(!showsContent)
         navigationItem.rightBarButtonItems?.forEach { $0.isEnabled = showsContent }
+        recoveryButton.tintColor = state.highlightsRecoveryLink ? ColorToken.warning : nil
         if state.showsStatusUpdateError {
             presentStatusUpdateError()
         }
@@ -236,6 +237,11 @@ final class GroupStatusViewController: UIViewController {
     }
 
     /// The key button next to the rules: explains the recovery link and offers to share it (BR-46).
+    private func didTapRecoveryButton() {
+        viewModel.didTapRecoveryLink()
+        presentRecoveryInfo()
+    }
+
     private func presentRecoveryInfo() {
         let alert = UIAlertController(
             title: String(localized: .groupStatusRecoveryCardTitle),

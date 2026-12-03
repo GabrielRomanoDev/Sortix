@@ -32,11 +32,11 @@ struct UserDefaultsSettingsStoreTests {
         let store = try makeStore()
         let group = GroupID(rawValue: "g1")
 
-        #expect(store.isRecoveryLinkSaved(for: group) == false)
-        store.markRecoveryLinkSaved(for: group)
-        store.markRecoveryLinkSaved(for: group)
+        #expect(store.hasSeenRecoveryLink(for: group) == false)
+        store.markRecoveryLinkSeen(for: group)
+        store.markRecoveryLinkSeen(for: group)
 
-        #expect(store.isRecoveryLinkSaved(for: group))
-        #expect(store.isRecoveryLinkSaved(for: GroupID(rawValue: "g2")) == false)
+        #expect(store.hasSeenRecoveryLink(for: group))
+        #expect(store.hasSeenRecoveryLink(for: GroupID(rawValue: "g2")) == false)
     }
 }

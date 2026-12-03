@@ -30,6 +30,7 @@ final class GroupStatusViewModel {
     private let groupService: any GroupServiceProtocol
     private let linkBuilder: LinkBuilder
     private let crashReporter: any CrashReporterProtocol
+    private let settingsStore: any LocalSettingsStoreProtocol
     private let calendar: Calendar
     private let locale: Locale
     /// The group on screen, used to build the links.
@@ -43,6 +44,7 @@ final class GroupStatusViewModel {
         groupService: any GroupServiceProtocol,
         linkBuilder: LinkBuilder,
         crashReporter: any CrashReporterProtocol,
+        settingsStore: any LocalSettingsStoreProtocol,
         calendar: Calendar,
         locale: Locale
     ) {
@@ -50,6 +52,7 @@ final class GroupStatusViewModel {
         self.groupService = groupService
         self.linkBuilder = linkBuilder
         self.crashReporter = crashReporter
+        self.settingsStore = settingsStore
         self.calendar = calendar
         self.locale = locale
     }
@@ -61,6 +64,7 @@ final class GroupStatusViewModel {
     }
 
     func viewDidLoad() {
+        state.highlightsRecoveryLink = !settingsStore.hasSeenRecoveryLink(for: groupID)
         startObserving()
     }
 
@@ -94,6 +98,13 @@ final class GroupStatusViewModel {
         onNavigation?(.shareLink(message: message, onCompleted: { [weak self] in
             self?.didCompleteShare(of: participantID)
         }))
+    }
+
+    /// The key button: from now on it keeps the regular color (BR-46).
+    func didTapRecoveryLink() {
+        settingsStore.markRecoveryLinkSeen(for: groupID)
+        state.highlightsRecoveryLink = false
+        updateState(state)
     }
 
     /// "Guardar link" in the recovery link explanation, opened by the key button (BR-46).

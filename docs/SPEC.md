@@ -217,7 +217,7 @@ Size limits are centralized in `FieldLimits` (app) and `web/js/limits.js` (websi
 ### 3.7 Organizer and recovery
 
 - **BR-45** At the draw, the organizer's iPhone generates a recovery link exclusive to the organizer: `https://sortixamigosecreto.com.br/r/<token>`.
-- **BR-46** The status screen has a key button in the navigation bar. It explains "Guarde seu link de recuperação" in an alert with "Guardar link", which shares the link. It is always available.
+- **BR-46** The status screen has a key button in the navigation bar. It explains "Guarde seu link de recuperação" in an alert with "Guardar link", which shares the link. It is always available. Until its first tap on the device it is painted in the `warning` color; after that it keeps the regular tint.
 - **BR-47** Opening the recovery link in the app asks for confirmation with the group name. Once confirmed, this device becomes the organizer and the previous one loses access.
 - **BR-48** Opened on the website, the recovery link only explains that it must be opened on the iPhone with the app installed.
 - **BR-49** If the organizer did not save the link and lost the device or the anonymous account, there is no recovery in v1. Participants are not affected.
@@ -340,7 +340,7 @@ sequenceDiagram
 
 **Recovery link**
 
-1. The key button next to the rules button opens the "Guarde seu link de recuperação" alert.
+1. The key button next to the rules button opens the "Guarde seu link de recuperação" alert. It is yellow (`warning`) until its first tap on the device (`LocalSettingsStore`).
 2. "Guardar link" opens the share sheet with the recovery text.
 3. The button stays in the bar, so the link can be shared again at any time.
 
@@ -1382,8 +1382,8 @@ protocol DrawServiceProtocol: Sendable {
 protocol LocalSettingsStoreProtocol: AnyObject {
     var lastOrganizerName: String? { get set }
     var hasSeenRestrictionsTip: Bool { get set }
-    func isRecoveryLinkSaved(for groupID: GroupID) -> Bool
-    func markRecoveryLinkSaved(for groupID: GroupID)
+    func hasSeenRecoveryLink(for groupID: GroupID) -> Bool
+    func markRecoveryLinkSeen(for groupID: GroupID)
 }
 
 protocol CrashReporterProtocol: Sendable {
