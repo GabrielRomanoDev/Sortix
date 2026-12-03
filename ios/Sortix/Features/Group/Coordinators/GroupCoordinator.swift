@@ -13,6 +13,8 @@ final class GroupCoordinator: Coordinator {
     private let router: any NavigationRouting
     private let dependencies: AppDependencies
     private let animatesStart: Bool
+    /// The suggestions screen, told when the form saves or finds the list changed.
+    private weak var myWishesViewModel: MyWishesViewModel?
 
     /// - Parameter animatesStart: `false` right after a draw: the status screen is pushed behind
     ///   the creation modal while it goes away, so the person never sees the list in between.
@@ -81,6 +83,36 @@ final class GroupCoordinator: Coordinator {
         return RevealViewController(viewModel: viewModel)
     }
 
+    private func makeMyWishesScene(for token: AccessToken) -> UIViewController {
+        let viewModel = MyWishesViewModel(
+            token: token,
+            wishService: dependencies.wishService,
+            crashReporter: dependencies.crashReporter
+        )
+        viewModel.onNavigation = { [weak self] navigation in
+            self?.handle(navigation, token: token)
+        }
+        myWishesViewModel = viewModel
+        return MyWishesViewController(viewModel: viewModel)
+    }
+
+    /// The form gets its own navigation inside a large sheet (section 5.9).
+    private func makeWishFormScene(mode: WishFormViewModel.Mode, token: AccessToken) -> UIViewController {
+        let viewModel = WishFormViewModel(
+            mode: mode,
+            token: token,
+            wishService: dependencies.wishService,
+            crashReporter: dependencies.crashReporter
+        )
+        viewModel.onNavigation = { [weak self] navigation in
+            self?.handle(navigation)
+        }
+        let formViewController = WishFormViewController(viewModel: viewModel)
+        let navigationController = UINavigationController(rootViewController: formViewController)
+        navigationController.sheetPresentationController?.detents = [.large()]
+        return navigationController
+    }
+
     // MARK: - Navigation
 
     private func handle(_ navigation: GroupStatusViewModel.Navigation) {
@@ -98,19 +130,45 @@ final class GroupCoordinator: Coordinator {
         switch navigation {
         case .reveal(let token):
             router.push(makeRevealScene(for: token), animated: true, onPop: nil)
-        case .myWishes:
-            // TODO(my-wishes): push the suggestions screen with the token (stage 24).
-            break
+        case .myWishes(let token):
+            router.push(makeMyWishesScene(for: token), animated: true, onPop: nil)
         }
     }
 
     private func handle(_ navigation: RevealViewModel.Navigation) {
         switch navigation {
         case .openLink(let url):
-            let safari = SFSafariViewController(url: url)
-            safari.preferredControlTintColor = ColorToken.accent
-            router.present(safari, animated: true)
+            presentSafari(for: url)
         }
+    }
+
+    private func handle(_ navigation: MyWishesViewModel.Navigation, token: AccessToken) {
+        switch navigation {
+        case .addWish:
+            router.present(makeWishFormScene(mode: .add, token: token), animated: true)
+        case .editWish(let wish):
+            router.present(makeWishFormScene(mode: .edit(wish), token: token), animated: true)
+        case .openLink(let url):
+            presentSafari(for: url)
+        }
+    }
+
+    private func handle(_ navigation: WishFormViewModel.Navigation) {
+        router.dismiss(animated: true, completion: nil)
+        switch navigation {
+        case .saved(let wish):
+            myWishesViewModel?.didSaveWish(wish)
+        case .close:
+            break
+        case .listChanged:
+            myWishesViewModel?.didChangeElsewhere()
+        }
+    }
+
+    private func presentSafari(for url: URL) {
+        let safari = SFSafariViewController(url: url)
+        safari.preferredControlTintColor = ColorToken.accent
+        router.present(safari, animated: true)
     }
 
     /// A single text item that already contains the link (flow 4.4). iOS does not confirm delivery,

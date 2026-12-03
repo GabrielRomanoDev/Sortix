@@ -9,7 +9,8 @@ struct ErrorMessageMapperTests {
         (.linkNotFound, "common.invalidLink.message"),
         (.notOrganizer, "groupStatus.error.lostAccess"),
         (.groupNotFound, "groupStatus.error.notFound"),
-        (.wishLimitReached, "common.error.generic.message"),
+        (.wishLimitReached, "myWishes.limitReached"),
+        (.wishNotFound, "wishForm.error.notFound"),
         (.quotaExceeded, "common.error.generic.message"),
         (.unknown, "common.error.generic.message")
     ])

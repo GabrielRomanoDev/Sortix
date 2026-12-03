@@ -954,16 +954,17 @@ There is no loading: the screen does not access the network.
 **Components**
 
 - `UICollectionView` as an `insetGrouped` list:
-  - Intro text: "Quem tirar você verá estas sugestões."
-  - Section with one card per suggestion (same layout as screen 7). Tapping edits. Swiping shows "Editar" and "Remover" (`trailingSwipeActionsConfigurationProvider`).
-  - Footer: "Adicionar sugestão" button or, with 5 suggestions, the limit message.
+  - Intro text as the header of the first card: "Quem tirar você verá estas sugestões."
+  - One section per suggestion, each with its card (same layout as screen 7). Tapping edits; the link line opens the link in Safari. Swiping shows "Editar" and "Remover" (`trailingSwipeActionsConfigurationProvider`).
+- Pinned at the bottom: "Adicionar sugestão" button or, with 5 suggestions, the limit message.
 
 **States**
 
 | State | What shows |
 |---|---|
 | Loading | `UIContentUnavailableConfiguration.loading()` |
-| Empty | Text "Você ainda não adicionou sugestões." and "Adicionar sugestão" button |
+| Empty | Gift symbol, "Você ainda não adicionou sugestões.", the intro text and the "Adicionar sugestão" button |
+| Invalid link / someone else's link | Same as screen 6 |
 | Limit reached | Cards and the limit message instead of the button |
 | Error | Message and "Tentar novamente" |
 | Success | Cards and button |
@@ -996,7 +997,7 @@ There is no loading: the screen does not access the network.
 
 **Components**
 
-- Own navigation in the sheet: "Cancelar" on the left and "Salvar" on the right (disabled until the description is valid; progress indicator while sending).
+- Own navigation in the sheet: "Cancelar" on the left and "Salvar" on the right (disabled until the description is valid and, in edit mode, until something changes; progress indicator while sending).
 - `FormScrollView` with `TextFieldRow` for description, size, color and link (`keyboardType = .URL`, `autocapitalizationType = .none`, `autocorrectionType = .no`) and `TextViewRow` for notes.
 - Errors below each field.
 
@@ -1008,6 +1009,7 @@ There is no loading: the screen does not access the network.
 | Saving | "Salvar" with an indicator; fields disabled |
 | Validation error | Message on the field |
 | Write error | Alert with the reason message; the typed data is kept |
+| List changed elsewhere | `WISH_LIMIT_REACHED`, `WISH_NOT_FOUND` or `LINK_NOT_FOUND`: after the alert, the sheet closes and screen 8 reads the list again |
 
 **Localization keys**
 
@@ -1331,6 +1333,7 @@ struct AppDependencies {
     let settingsStore: any LocalSettingsStoreProtocol
     let crashReporter: any CrashReporterProtocol
     let linkBuilder: LinkBuilder
+    let deepLinkParser: DeepLinkParser
     let locale: Locale
 }
 ```
@@ -1368,7 +1371,7 @@ protocol AccessServiceProtocol: Sendable {
 protocol WishServiceProtocol: Sendable {
     func myWishes(token: AccessToken) async throws -> [Wish]
     func addWish(_ draft: WishDraft, token: AccessToken) async throws -> Wish
-    func updateWish(_ wishID: WishID, with draft: WishDraft, token: AccessToken) async throws -> Wish
+    func updateWish(_ wish: Wish, with draft: WishDraft, token: AccessToken) async throws -> Wish
     func removeWish(_ wishID: WishID, token: AccessToken) async throws
 }
 
@@ -2781,7 +2784,8 @@ All three use one transaction:
 2. Change the `wishes` map: **add** creates an entry with a new UUID, `createdAt` and `updatedAt` (fails with `WISH_LIMIT_REACHED` if there are already 5); **edit** replaces every field of the entry and sets `updatedAt` (fails with `WISH_NOT_FOUND` if it is gone); **remove** deletes the entry (nothing to do if it is gone, which counts as success).
 3. Write the list with `updatedAt = serverTimestamp()` and `expiresAt` copied from the link document, and set `tokens/{token}.wishesUpdatedAt = serverTimestamp()` (token proof).
 - Inputs are validated first with the same rules as the app (BR-38, BR-39): trimmed fields, empty optional fields dropped, link normalized and restricted to `http` and `https`.
-- **Output:** the updated list.
+- App: before the transaction, `tokens/{token}` is read from the server (`source: .server`), so an offline change fails at once. `expiresAt` is copied as the stored `Timestamp`, never through `Date`, so it matches the link exactly as the rules require. The transaction edits the raw `wishes` map, so the other entries keep their stored values.
+- **Output:** the updated list on the website. The app returns the saved suggestion and updates its own list (screen 8), reading it again only after `WISH_LIMIT_REACHED` or `WISH_NOT_FOUND`.
 - **Errors:** `WISH_LIMIT_REACHED`, `WISH_NOT_FOUND`, `LINK_NOT_FOUND`, `NETWORK`.
 
 #### 13.3.6 Mark a link as sent (app, organizer)

@@ -1449,6 +1449,138 @@
         }
       }
     },
+    "myWishes.action.edit": {
+      "comment": "Swipe action and VoiceOver action that edits a suggestion.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar"
+          }
+        }
+      }
+    },
+    "myWishes.action.remove": {
+      "comment": "Swipe action and VoiceOver action that removes a suggestion.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover"
+          }
+        }
+      }
+    },
+    "myWishes.announcement.removed": {
+      "comment": "VoiceOver announcement after a suggestion is removed.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugestão removida"
+          }
+        }
+      }
+    },
+    "myWishes.announcement.saved": {
+      "comment": "VoiceOver announcement after a suggestion is saved.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugestão salva"
+          }
+        }
+      }
+    },
+    "myWishes.button.add": {
+      "comment": "Button that opens the form to add a gift suggestion.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar sugestão"
+          }
+        }
+      }
+    },
+    "myWishes.empty": {
+      "comment": "Message shown when the person has no suggestions yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você ainda não adicionou sugestões."
+          }
+        }
+      }
+    },
+    "myWishes.intro": {
+      "comment": "Text at the top of the person's own suggestions.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quem tirar você verá estas sugestões."
+          }
+        }
+      }
+    },
+    "myWishes.limitReached": {
+      "comment": "Shown instead of the add button when the limit is reached. Argument: the maximum number of suggestions.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você já tem %lld sugestões. Para incluir outra, edite ou remova uma."
+          }
+        }
+      }
+    },
+    "myWishes.remove.message": {
+      "comment": "Message of the remove confirmation. Argument: the suggestion's description.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” deixará de aparecer para quem tirou você."
+          }
+        }
+      }
+    },
+    "myWishes.remove.title": {
+      "comment": "Title of the confirmation before removing a suggestion.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover sugestão?"
+          }
+        }
+      }
+    },
+    "myWishes.title": {
+      "comment": "Title of the screen with the person's own gift suggestions.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minhas sugestões"
+          }
+        }
+      }
+    },
     "participantDetail.done": {
       "comment": "Button that closes the participant detail.",
       "extractionState": "manual",
@@ -2093,6 +2225,198 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tamanho: %@"
+          }
+        }
+      }
+    },
+    "wishForm.color.label": {
+      "comment": "Label of the optional color field.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cor"
+          }
+        }
+      }
+    },
+    "wishForm.color.placeholder": {
+      "comment": "Example shown in the empty color field.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ex.: Azul"
+          }
+        }
+      }
+    },
+    "wishForm.description.accessibilityLabel": {
+      "comment": "VoiceOver label of the required description field.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descrição, obrigatória"
+          }
+        }
+      }
+    },
+    "wishForm.description.error.empty": {
+      "comment": "Error below the description field when it is empty.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informe uma descrição."
+          }
+        }
+      }
+    },
+    "wishForm.description.label": {
+      "comment": "Label of the required description field.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descrição"
+          }
+        }
+      }
+    },
+    "wishForm.description.placeholder": {
+      "comment": "Example shown in the empty description field.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ex.: Livro de receitas"
+          }
+        }
+      }
+    },
+    "wishForm.error.notFound": {
+      "comment": "Error when the suggestion being edited was removed meanwhile.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta sugestão não existe mais."
+          }
+        }
+      }
+    },
+    "wishForm.link.error.invalid": {
+      "comment": "Error below the link field when it is not a web address.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use um link de site, como loja.com/produto."
+          }
+        }
+      }
+    },
+    "wishForm.link.label": {
+      "comment": "Label of the optional link field.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link"
+          }
+        }
+      }
+    },
+    "wishForm.link.placeholder": {
+      "comment": "Example shown in the empty link field.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ex.: loja.com/produto"
+          }
+        }
+      }
+    },
+    "wishForm.notes.label": {
+      "comment": "Label of the optional notes field.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Observações"
+          }
+        }
+      }
+    },
+    "wishForm.notes.placeholder": {
+      "comment": "Example shown in the empty notes field.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ex.: Prefiro capa dura"
+          }
+        }
+      }
+    },
+    "wishForm.size.label": {
+      "comment": "Label of the optional size field.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamanho"
+          }
+        }
+      }
+    },
+    "wishForm.size.placeholder": {
+      "comment": "Example shown in the empty size field.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ex.: M, 40"
+          }
+        }
+      }
+    },
+    "wishForm.title.add": {
+      "comment": "Title of the suggestion form when adding.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nova sugestão"
+          }
+        }
+      }
+    },
+    "wishForm.title.edit": {
+      "comment": "Title of the suggestion form when editing.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar sugestão"
           }
         }
       }

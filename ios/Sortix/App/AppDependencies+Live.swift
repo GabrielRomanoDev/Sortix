@@ -16,6 +16,7 @@ extension AppDependencies {
             membershipService: FirebaseMembershipService(firestore: firestore),
             groupService: FirebaseGroupService(firestore: firestore, authService: authService),
             accessService: FirebaseAccessService(firestore: firestore, authService: authService),
+            wishService: FirebaseWishService(firestore: firestore, authService: authService),
             drawService: DrawService(engine: DrawEngine()),
             settingsStore: UserDefaultsSettingsStore(defaults: .standard),
             crashReporter: CrashlyticsReporter(crashlytics: Crashlytics.crashlytics()),
