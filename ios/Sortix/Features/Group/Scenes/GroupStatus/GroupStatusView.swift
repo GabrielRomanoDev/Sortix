@@ -35,8 +35,10 @@ final class GroupStatusView: UIView {
 
     // MARK: - Setup
 
+    /// Rows do nothing on tap: only their "Enviar", "Reenviar" and "Meu sorteio" buttons act.
     private func setUpCollectionView() {
         collectionView.backgroundColor = ColorToken.background
+        collectionView.allowsSelection = false
     }
 
     private func setUpPrivacyNote() {
