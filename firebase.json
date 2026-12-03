@@ -5,6 +5,7 @@
   },
   "hosting": {
     "public": "web",
+    "ignore": ["firebase.json", "**/node_modules/**", "package.json", "package-lock.json", "tests/**"],
     "cleanUrls": true,
     "trailingSlash": false,
     "headers": [

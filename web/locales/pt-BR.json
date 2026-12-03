@@ -1,0 +1,147 @@
+{
+  "page": {
+    "title": "Amigo secreto · Sortix",
+    "loading": "Carregando…"
+  },
+  "common": {
+    "action": {
+      "back": "Voltar",
+      "cancel": "Cancelar",
+      "retry": "Tentar novamente",
+      "save": "Salvar"
+    },
+    "error": {
+      "network": {
+        "title": "Sem conexão",
+        "message": "Verifique sua internet e tente de novo."
+      },
+      "generic": {
+        "title": "Algo deu errado",
+        "message": "Algo deu errado. Tente de novo em instantes."
+      }
+    },
+    "invalidLink": {
+      "title": "Link inválido",
+      "message": "Este link não é mais válido. Ele pode ter sido digitado errado ou o grupo foi excluído pelo organizador."
+    }
+  },
+  "groupAccess": {
+    "subtitle": {
+      "one": "{count} participante",
+      "other": "{count} participantes"
+    },
+    "ownerNotice": "Este link é de {name}. Não é você? Não revele: o sorteio é secreto.",
+    "reveal": {
+      "title": "Revelar quem você tirou",
+      "titleAgain": "Ver quem você tirou",
+      "message": "Veja o nome e as sugestões de presente"
+    },
+    "revealedAt": "Revelado pela primeira vez em {date} às {time}.",
+    "section": {
+      "rules": "Regras do grupo"
+    },
+    "rules": {
+      "empty": "O organizador não definiu regras."
+    },
+    "organizerBlocked": {
+      "title": "Link de outra pessoa",
+      "message": "Este link é de outro participante. Como você organiza este grupo, ele não abre aqui para manter o sorteio secreto."
+    }
+  },
+  "groupRules": {
+    "maxValue": {
+      "label": "Valor máximo"
+    },
+    "eventDate": {
+      "label": "Data"
+    },
+    "location": {
+      "label": "Local"
+    }
+  },
+  "reveal": {
+    "youDrew": "Você tirou",
+    "rulesSummary": {
+      "maxValue": "Até {value}",
+      "eventDate": "Troca em {date}",
+      "both": "Até {value} · troca em {date}"
+    },
+    "section": {
+      "wishes": "Sugestões de {name}",
+      "count": "{count} de {max}"
+    },
+    "wishes": {
+      "empty": "{name} ainda não adicionou sugestões. Volte mais tarde para conferir."
+    }
+  },
+  "wish": {
+    "size": "Tamanho: {value}",
+    "color": "Cor: {value}",
+    "link": {
+      "accessibilityLabel": "Abrir o link da sugestão em {site}"
+    }
+  },
+  "myWishes": {
+    "title": "Minhas sugestões",
+    "intro": "Quem tirar você verá estas sugestões.",
+    "empty": "Você ainda não adicionou sugestões.",
+    "limitReached": {
+      "one": "Você já tem {count} sugestão. Para incluir outra, edite ou remova uma.",
+      "other": "Você já tem {count} sugestões. Para incluir outra, edite ou remova uma."
+    },
+    "action": {
+      "edit": "Editar",
+      "remove": "Remover"
+    },
+    "remove": {
+      "title": "Remover sugestão?",
+      "message": "“{description}” deixará de aparecer para quem tirou você."
+    },
+    "announcement": {
+      "saved": "Sugestão salva",
+      "removed": "Sugestão removida"
+    }
+  },
+  "wishForm": {
+    "title": {
+      "add": "Nova sugestão",
+      "edit": "Editar sugestão"
+    },
+    "description": {
+      "label": "Descrição",
+      "required": "(obrigatória)",
+      "placeholder": "Ex.: Livro de receitas",
+      "error": {
+        "empty": "Informe uma descrição."
+      }
+    },
+    "size": {
+      "label": "Tamanho",
+      "placeholder": "Ex.: M, 40"
+    },
+    "color": {
+      "label": "Cor",
+      "placeholder": "Ex.: Azul"
+    },
+    "notes": {
+      "label": "Observações",
+      "placeholder": "Ex.: Prefiro capa dura"
+    },
+    "link": {
+      "label": "Link",
+      "placeholder": "Ex.: loja.com/produto",
+      "error": {
+        "invalid": "Use um link de site, como loja.com/produto."
+      }
+    },
+    "error": {
+      "notFound": "Esta sugestão não existe mais."
+    }
+  },
+  "validation": {
+    "tooLong": {
+      "one": "Use no máximo {count} caractere.",
+      "other": "Use no máximo {count} caracteres."
+    }
+  }
+}

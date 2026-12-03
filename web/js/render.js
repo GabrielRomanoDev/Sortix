@@ -1,0 +1,80 @@
+import { t } from "./i18n.js";
+
+// DOM helpers. Text always goes in through `textContent` (section 8.10).
+
+/** Creates an element with a class and text. */
+export function element(tag, { className, text } = {}) {
+  const node = document.createElement(tag);
+  if (className) {
+    node.className = className;
+  }
+  if (text !== undefined) {
+    node.textContent = text;
+  }
+  return node;
+}
+
+export function byId(id) {
+  return document.getElementById(id);
+}
+
+/** Fills every element marked with `data-i18n` (text) or `data-i18n-placeholder`. */
+export function applyStaticTexts(root = document) {
+  root.querySelectorAll("[data-i18n]").forEach((node) => {
+    node.textContent = t(node.dataset.i18n);
+  });
+  root.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
+    node.placeholder = t(node.dataset.i18nPlaceholder);
+  });
+}
+
+/** The host shown on a suggestion link, without "www.". */
+function siteName(link) {
+  try {
+    return new URL(link).hostname.replace(/^www\./, "");
+  } catch {
+    return link;
+  }
+}
+
+/** A suggestion card, the same layout on the reveal and on "Minhas sugestões". */
+export function wishCard(wish) {
+  const card = element("article", { className: "wish-card" });
+  card.append(element("p", { className: "wish-title", text: wish.description }));
+
+  const pills = [];
+  if (wish.size) {
+    pills.push(t("wish.size", { value: wish.size }));
+  }
+  if (wish.color) {
+    pills.push(t("wish.color", { value: wish.color }));
+  }
+  if (pills.length > 0) {
+    const row = element("p", { className: "pills" });
+    pills.forEach((text) => row.append(element("span", { className: "pill", text })));
+    card.append(row);
+  }
+  if (wish.notes) {
+    card.append(element("p", { className: "wish-notes", text: wish.notes }));
+  }
+  if (wish.link) {
+    const site = siteName(wish.link);
+    const anchor = element("a", { className: "wish-link", text: site });
+    anchor.href = wish.link;
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+    anchor.setAttribute("aria-label", t("wish.link.accessibilityLabel", { site }));
+    anchor.append(element("span", { className: "wish-link-arrow", text: " ↗" }));
+    card.append(anchor);
+  }
+  return card;
+}
+
+/** Makes a screen reader read the text once. */
+export function announce(text) {
+  const announcer = byId("announcer");
+  announcer.textContent = "";
+  window.setTimeout(() => {
+    announcer.textContent = text;
+  }, 100);
+}

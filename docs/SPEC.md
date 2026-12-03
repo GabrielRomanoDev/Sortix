@@ -373,7 +373,7 @@ sequenceDiagram
 1. The participant taps the link and the browser opens `https://sortixamigosecreto.com.br/g/<token>`.
 2. Firebase Hosting rewrites the route to `access.html`.
 3. The JavaScript reads the token from the path and validates its format. It loads the language file, signs in anonymously with the Firebase JS SDK and reads `tokens/{token}` (section 13.3.2).
-4. The page shows the link owner, the warnings, the filled-in rules, the previous reveal (if any), the "Revelar quem eu tirei" button and the "Minhas sugestões" section.
+4. The page shows the link owner, the warnings, the filled-in rules, the previous reveal (if any), the "Revelar quem você tirou" button and the "Minhas sugestões" section.
 5. In Safari on iPhone, the Smart App Banner offers to download or open the app.
 
 **Error paths**
@@ -386,17 +386,18 @@ sequenceDiagram
 
 **In the app**
 
-1. On the access screen, the participant taps "Revelar quem eu tirei".
+1. On the access screen, the participant taps "Revelar quem você tirou".
 2. The `GroupCoordinator` pushes the reveal screen.
 3. The `RevealViewModel` calls `reveal(token:)` (section 13.3.3): a batch writes `revealedAt` on the link document and on the participant if it is still empty; then the app reads the assignment (drawn name) and that person's wish list.
 4. The screen shows "Você tirou" with the name highlighted and the suggestions in cards, or the default message if there are no suggestions yet.
 5. Pull to refresh reads the wish list again, without changing `revealedAt`.
-6. Back on the access screen, the text "Revelado pela primeira vez em…" appears and the button becomes "Ver quem eu tirei".
+6. Back on the access screen, the text "Revelado pela primeira vez em…" appears and the button becomes "Ver quem você tirou".
 
 **On the website**
 
-1. The "Revelar quem eu tirei" button runs the same reveal operation (section 13.3.3).
+1. The "Revelar quem você tirou" button runs the same reveal operation (section 13.3.3).
 2. The access section is replaced by the reveal section and focus moves to the heading with the drawn name.
+3. "Voltar" reads the link again, so "Revelado pela primeira vez em…" shows.
 
 **Error paths**
 
@@ -1859,8 +1860,8 @@ Messages with several names use `ListFormatStyle`: `names.formatted(.list(type: 
     "ownerWarning": "Não é você? Não revele: o sorteio é secreto.",
     "revealedAt": "Revelado pela primeira vez em {date} às {time}.",
     "button": {
-      "reveal": "Revelar quem eu tirei",
-      "revealAgain": "Ver quem eu tirei"
+      "reveal": "Revelar quem você tirou",
+      "revealAgain": "Ver quem você tirou"
     }
   },
   "myWishes": {
@@ -1880,7 +1881,7 @@ Messages with several names use `ListFormatStyle`: `names.formatted(.list(type: 
 | `t(key, params)` | Looks up the key and replaces `{param}` |
 | `tPlural(key, count, params)` | Picks the category with `Intl.PluralRules` and replaces `{count}` |
 | `formatDate("2026-12-24")` | Builds `Date.UTC(year, month - 1, day)` and formats it with `Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" })`, so it does not shift days |
-| `formatDateTime(iso)` | Date and time in the browser's time zone |
+| `formatDateTime(date)` | `{ date, time }` in the browser's time zone, for "Revelado pela primeira vez em {date} às {time}" |
 | `formatMoney({ amountMinor, currencyCode })` | `Intl.NumberFormat(locale, { style: "currency", currency })`, with the currency's decimal places taken from `resolvedOptions().maximumFractionDigits` |
 | `formatList(names)` | `Intl.ListFormat(locale, { type: "conjunction" })` |
 
@@ -2910,6 +2911,7 @@ Published at `https://sortixamigosecreto.com.br/.well-known/apple-app-site-assoc
   },
   "hosting": {
     "public": "web",
+    "ignore": ["firebase.json", "**/node_modules/**", "package.json", "package-lock.json", "tests/**"],
     "cleanUrls": true,
     "trailingSlash": false,
     "headers": [
@@ -2947,6 +2949,7 @@ Published at `https://sortixamigosecreto.com.br/.well-known/apple-app-site-assoc
 - The custom domain is connected to Hosting in the Firebase console (DNS records at Registro.br). The HTTPS certificate is issued automatically.
 - `Referrer-Policy: no-referrer` keeps the token from reaching stores when someone opens a suggestion link.
 - `X-Robots-Tag` keeps search engines from indexing pages with a token.
+- `ignore` keeps the website test tooling out of Hosting. It has no `**/.*` entry, so `.well-known/` is deployed.
 
 ### 14.5 Xcode configuration
 
