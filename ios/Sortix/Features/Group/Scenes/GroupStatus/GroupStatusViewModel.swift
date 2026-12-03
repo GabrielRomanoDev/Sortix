@@ -13,6 +13,8 @@ final class GroupStatusViewModel {
         case openMyDraw(AccessToken)
         /// Back to the group list.
         case close
+        /// The editor of the text sent with each link.
+        case editShareMessage
     }
 
     var onStateChange: ((GroupStatusState) -> Void)?
@@ -93,11 +95,17 @@ final class GroupStatusViewModel {
             name: participant.name,
             groupName: group.name,
             link: linkBuilder.participantLink(for: participant.token),
+            template: settingsStore.shareMessageTemplate,
             locale: locale
         )
         onNavigation?(.shareLink(message: message, onCompleted: { [weak self] in
             self?.didCompleteShare(of: participantID)
         }))
+    }
+
+    /// "Mensagem de envio" in the group options menu.
+    func didTapEditShareMessage() {
+        onNavigation?(.editShareMessage)
     }
 
     /// The key button: from now on it keeps the regular color (BR-46).

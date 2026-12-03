@@ -1329,6 +1329,18 @@
         }
       }
     },
+    "groupStatus.menu.shareMessage": {
+      "comment": "Item of the group options menu that opens the share message editor.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensagem de envio"
+          }
+        }
+      }
+    },
     "groupStatus.organizer.myDraw": {
       "comment": "Button on the organizer's own row that opens their own draw.",
       "extractionState": "manual",
@@ -2261,6 +2273,102 @@
           "stringUnit": {
             "state": "translated",
             "value": "Você tirou"
+          }
+        }
+      }
+    },
+    "shareTemplate.footer": {
+      "comment": "Footer below the share message text. %1$@, %2$@ and %3$@ are the name, group and link tokens, such as {nome}.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use %1$@ para o nome da pessoa, %2$@ para o nome do grupo e %3$@ para o link. O texto fica salvo só neste iPhone."
+          }
+        }
+      }
+    },
+    "shareTemplate.linkMissing": {
+      "comment": "Notice when the share message has no link token. %@ is the link token, such as {link}.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem %@ no texto, o link vai no final da mensagem."
+          }
+        }
+      }
+    },
+    "shareTemplate.restoreDefault": {
+      "comment": "Button that puts the default share message back in the editor.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar texto padrão"
+          }
+        }
+      }
+    },
+    "shareTemplate.section": {
+      "comment": "Header above the share message text.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto enviado com cada link"
+          }
+        }
+      }
+    },
+    "shareTemplate.title": {
+      "comment": "Title of the share message editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensagem de envio"
+          }
+        }
+      }
+    },
+    "shareTemplate.token.group": {
+      "comment": "Token replaced by the group name in the share message. Keep the braces.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{grupo}"
+          }
+        }
+      }
+    },
+    "shareTemplate.token.link": {
+      "comment": "Token replaced by the personal link in the share message. Keep the braces.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{link}"
+          }
+        }
+      }
+    },
+    "shareTemplate.token.name": {
+      "comment": "Token replaced by the participant's name in the share message. Keep the braces.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{nome}"
           }
         }
       }

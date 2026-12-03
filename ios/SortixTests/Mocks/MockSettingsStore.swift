@@ -5,6 +5,7 @@
 final class MockSettingsStore: LocalSettingsStoreProtocol {
     var lastOrganizerName: String?
     var hasSeenRestrictionsTip = false
+    var shareMessageTemplate: String?
     private(set) var seenRecoveryLinkGroupIDs: Set<GroupID> = []
 
     func hasSeenRecoveryLink(for groupID: GroupID) -> Bool {

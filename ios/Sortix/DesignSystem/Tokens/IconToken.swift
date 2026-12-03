@@ -29,6 +29,7 @@ enum IconToken: String, CaseIterable {
     case privacy = "eye.slash"
     case invalidLink = "xmark.circle"
     case recoveryLink = "key"
+    case shareMessage = "text.bubble"
 
     /// The symbol image, or `nil` if the symbol does not exist on the running iOS version.
     var image: UIImage? {

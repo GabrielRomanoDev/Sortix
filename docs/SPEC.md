@@ -196,6 +196,7 @@ Size limits are centralized in `FieldLimits` (app) and `web/js/limits.js` (websi
 - **BR-28** Tokens do not expire with time. They stop working when the group is deleted or expires (BR-51).
 - **BR-29** The organizer sends each participant's link through the iOS share sheet. The button stays available after the first send, labeled "Reenviar", until the person reveals.
 - **BR-30** The "Link enviado" status is recorded when the share sheet completes. iOS does not confirm message delivery.
+- **BR-59** The organizer can change the text sent with each link ("Mensagem de envio", section 5.6a). It uses the tokens `{nome}`, `{grupo}` and `{link}`, replaced when sending. A text without `{link}` still gets the link at the end. The text stays only on the organizer's device, applies to all their groups, and the default text is stored as nothing, so a later change to it reaches the device.
 - **BR-31** The organizer's row on the status screen shows "(você)" after the name and the "Meu sorteio" button, without a send button.
 - **BR-32** The access screen shows whose link it is ("Este link é de Bruno. Não é você? Não revele.") and warns that the link is personal.
 - **BR-33** Opening the link never records a reveal. Only tapping "Revelar" does. This prevents WhatsApp link previews or bots from marking "Já revelou".
@@ -785,7 +786,7 @@ There is no loading: the screen does not access the network.
 
 **Components**
 
-- Navigation bar: Back ("Grupos") and, on the right, an `info.circle` button labeled "Ver regras do grupo" that shows the filled-in rules and notes in an alert. Next to it, a `key` button labeled "Link de recuperação" opens an alert with the recovery card texts, "Cancelar" and "Guardar link" (share sheet with the recovery text). An `ellipsis.circle` button labeled "Opções do grupo" opens a `UIMenu` with "Excluir grupo" (`.destructive` attribute).
+- Navigation bar: Back ("Grupos") and, on the right, an `info.circle` button labeled "Ver regras do grupo" that shows the filled-in rules and notes in an alert. Next to it, a `key` button labeled "Link de recuperação" opens an alert with the recovery card texts, "Cancelar" and "Guardar link" (share sheet with the recovery text). An `ellipsis.circle` button labeled "Opções do grupo" opens a `UIMenu` with "Mensagem de envio" (`text.bubble`, screen 5.6a) and "Excluir grupo" (`.destructive` attribute).
 - `UICollectionView` as an `insetGrouped` list with a single section:
   - Header: gift symbol in an `accentSoft` circle, "Sorteio feito!", the message "Envie o link de cada pessoa. Só ela vai ver quem tirou." and the list title: the group name in uppercase with "2 de 4 enviados" on the trailing side (sent links over everyone except the organizer).
   - Rows: organizer first, then the others in alphabetical order (compared with `localizedStandardCompare`). Each row has the avatar with the initial, the name and the status as secondary text.
@@ -833,6 +834,7 @@ There is no loading: the screen does not access the network.
 | `groupStatus.privacyNote` | Como organizador, você vê só o status. O resultado de cada pessoa fica escondido, inclusive de você. |
 | `groupStatus.menu.accessibilityLabel` | Opções do grupo |
 | `groupStatus.menu.recoveryLink` | Link de recuperação (accessibility label of the key button) |
+| `groupStatus.menu.shareMessage` | Mensagem de envio |
 | `groupStatus.menu.delete` | Excluir grupo |
 | `groupStatus.delete.title` | Excluir “%@”? |
 | `groupStatus.delete.message` | Os links enviados deixarão de funcionar. Essa ação não pode ser desfeita. |
@@ -848,11 +850,41 @@ There is no loading: the screen does not access the network.
 
 **Navigation**
 
+- "Mensagem de envio" → screen 5.6a in a large sheet.
 - "Meu sorteio" → screen 6 with the organizer's token (read from the organizer's participant document).
 - "Excluir grupo" → confirmation → group deletion (section 13.3.8) → back to the list.
 - Back, or "Voltar para os grupos" after losing access → group list.
 
 **Accessibility:** each row grouped into one element labeled "Ana, Link enviado"; the button inside the row is no longer reachable, so the action is recreated in `accessibilityCustomActions` ("Enviar link para Ana", "Reenviar link para Ana" or "Meu sorteio"); the status does not depend only on the avatar or the button (it is in the text); the capsule is drawn smaller than the button, which keeps a 44 pt touch target; the rules button labeled "Ver regras do grupo".
+
+### 5.6a Screen 5a — Share message
+
+**Scene:** `ShareTemplate`
+
+**Goal:** let the organizer choose the text sent with each personal link (BR-59).
+
+**Components**
+
+- Large sheet with its own navigation bar: "Cancelar" on the left, the title "Mensagem de envio" and "Salvar" on the right (enabled when the text changed, is not blank and has at most 1,000 characters).
+- Form section "Texto enviado com cada link" with a multiline text view, starting with the saved text or the default text with tokens. Footer explaining the tokens and that the text stays on this iPhone.
+- Warning banner, shown only when the text has no `{link}`: "Sem {link} no texto, o link vai no final da mensagem."
+- Outlined "Restaurar texto padrão" button, disabled when the text already is the default.
+- Leaving with changes (Cancel or swipe down) asks to discard them, as in screen 8b.
+
+**Localization keys**
+
+| Key | pt-BR text |
+|---|---|
+| `shareTemplate.title` | Mensagem de envio |
+| `shareTemplate.section` | Texto enviado com cada link |
+| `shareTemplate.footer` | Use %1$@ para o nome da pessoa, %2$@ para o nome do grupo e %3$@ para o link. O texto fica salvo só neste iPhone. |
+| `shareTemplate.linkMissing` | Sem %@ no texto, o link vai no final da mensagem. |
+| `shareTemplate.restoreDefault` | Restaurar texto padrão |
+| `shareTemplate.token.name` | {nome} |
+| `shareTemplate.token.group` | {grupo} |
+| `shareTemplate.token.link` | {link} |
+
+**Navigation:** "Salvar" stores the text in `LocalSettingsStore.shareMessageTemplate` and closes the sheet; "Cancelar" closes it without saving.
 
 ### 5.7 Screen 6 — Group access
 
@@ -1402,6 +1434,7 @@ protocol DrawServiceProtocol: Sendable {
 protocol LocalSettingsStoreProtocol: AnyObject {
     var lastOrganizerName: String? { get set }
     var hasSeenRestrictionsTip: Bool { get set }
+    var shareMessageTemplate: String? { get set }
     func hasSeenRecoveryLink(for groupID: GroupID) -> Bool
     func markRecoveryLinkSeen(for groupID: GroupID)
 }

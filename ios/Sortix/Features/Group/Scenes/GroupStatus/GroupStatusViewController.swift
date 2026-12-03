@@ -67,7 +67,13 @@ final class GroupStatusViewController: UIViewController {
         ) { [weak self] _ in
             self?.confirmDelete()
         }
-        return UIMenu(children: [delete])
+        let shareMessage = UIAction(
+            title: String(localized: .groupStatusMenuShareMessage),
+            image: IconToken.shareMessage.image
+        ) { [weak self] _ in
+            self?.viewModel.didTapEditShareMessage()
+        }
+        return UIMenu(children: [shareMessage, delete])
     }
 
     private func setTexts() {

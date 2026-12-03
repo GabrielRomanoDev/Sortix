@@ -281,6 +281,53 @@ struct GroupStatusSceneTests {
         #expect(shared?.message.contains("Ana") == true)
     }
 
+    @Test func shareUsesTheOrganizersTemplate() async {
+        let settingsStore = MockSettingsStore()
+        settingsStore.shareMessageTemplate = "{nome}, abra {link} ({grupo})"
+        let viewModel = makeViewModel(
+            groupService: MockGroupService(groupUpdates: [family]),
+            settingsStore: settingsStore
+        )
+        await load(viewModel)
+
+        let shared = share("Ana", with: viewModel)
+
+        #expect(shared?.message == "Ana, abra https://sortixamigosecreto.com.br/g/token-Ana (Família 2026)")
+    }
+
+    @Test func templateWithoutTheLinkTokenGetsTheLinkAtTheEnd() {
+        let message = ShareMessageBuilder.participantMessage(
+            name: "Ana",
+            groupName: "Família 2026",
+            link: LinkBuilder(domain: "sortixamigosecreto.com.br").participantLink(for: AccessToken(rawValue: "abc")),
+            template: "Oi, {nome}!",
+            locale: Locale(identifier: "pt_BR")
+        )
+
+        #expect(message == "Oi, Ana!\n\nhttps://sortixamigosecreto.com.br/g/abc")
+    }
+
+    @Test func defaultTemplateHasTheTokens() {
+        let template = ShareMessageBuilder.defaultTemplate(locale: Locale(identifier: "pt_BR"))
+
+        #expect(template.hasPrefix("Oi, {nome}! Você está no amigo secreto “{grupo}”."))
+        #expect(template.hasSuffix(": {link}"))
+    }
+
+    @Test func shareMessageMenuOpensTheEditor() {
+        let viewModel = makeViewModel()
+        var didOpen = false
+        viewModel.onNavigation = { navigation in
+            if case .editShareMessage = navigation {
+                didOpen = true
+            }
+        }
+
+        viewModel.didTapEditShareMessage()
+
+        #expect(didOpen)
+    }
+
     @Test func cancelledShareChangesNothing() async {
         let groupService = MockGroupService(groupUpdates: [family])
         let viewModel = makeViewModel(groupService: groupService)

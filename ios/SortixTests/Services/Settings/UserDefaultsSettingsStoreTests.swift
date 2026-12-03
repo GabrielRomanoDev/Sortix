@@ -28,6 +28,16 @@ struct UserDefaultsSettingsStoreTests {
         #expect(store.hasSeenRestrictionsTip)
     }
 
+    @Test func remembersTheShareMessageTemplate() throws {
+        let store = try makeStore()
+
+        #expect(store.shareMessageTemplate == nil)
+        store.shareMessageTemplate = "Oi, {nome}! {link}"
+        #expect(store.shareMessageTemplate == "Oi, {nome}! {link}")
+        store.shareMessageTemplate = nil
+        #expect(store.shareMessageTemplate == nil)
+    }
+
     @Test func remembersSavedRecoveryLinksPerGroup() throws {
         let store = try makeStore()
         let group = GroupID(rawValue: "g1")

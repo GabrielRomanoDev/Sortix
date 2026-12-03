@@ -143,6 +143,18 @@ final class GroupCoordinator: Coordinator {
         return navigationController
     }
 
+    /// The editor of the share message, in a large sheet like the wish form (section 5.6a).
+    private func makeShareTemplateScene() -> UIViewController {
+        let viewModel = ShareTemplateViewModel(settingsStore: dependencies.settingsStore, locale: dependencies.locale)
+        viewModel.onNavigation = { [weak self] _ in
+            self?.router.dismiss(animated: true, completion: nil)
+        }
+        let templateViewController = ShareTemplateViewController(viewModel: viewModel)
+        let navigationController = UINavigationController(rootViewController: templateViewController)
+        navigationController.sheetPresentationController?.detents = [.large()]
+        return navigationController
+    }
+
     // MARK: - Navigation
 
     private func handle(_ navigation: GroupStatusViewModel.Navigation) {
@@ -151,6 +163,8 @@ final class GroupCoordinator: Coordinator {
             presentShareSheet(with: message, onCompleted: onCompleted)
         case .openMyDraw(let token):
             router.push(makeGroupAccessScene(for: token), animated: true, onPop: nil)
+        case .editShareMessage:
+            router.present(makeShareTemplateScene(), animated: true)
         case .close:
             router.pop(animated: true)
         }

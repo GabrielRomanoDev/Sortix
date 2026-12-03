@@ -2,13 +2,15 @@ import Foundation
 
 /// Stores the local preferences in `UserDefaults`.
 ///
-/// Only the organizer's own name, group IDs and seen tips are kept here, never tokens (BR-55).
+/// Only the organizer's own name, the share text template, group IDs and seen tips are kept here,
+/// never tokens (BR-55).
 @MainActor
 final class UserDefaultsSettingsStore: LocalSettingsStoreProtocol {
     private enum Key {
         static let lastOrganizerName = "lastOrganizerName"
         static let savedRecoveryLinkGroupIDs = "savedRecoveryLinkGroupIDs"
         static let hasSeenRestrictionsTip = "hasSeenRestrictionsTip"
+        static let shareMessageTemplate = "shareMessageTemplate"
     }
 
     private let defaults: UserDefaults
@@ -25,6 +27,12 @@ final class UserDefaultsSettingsStore: LocalSettingsStoreProtocol {
     var hasSeenRestrictionsTip: Bool {
         get { defaults.bool(forKey: Key.hasSeenRestrictionsTip) }
         set { defaults.set(newValue, forKey: Key.hasSeenRestrictionsTip) }
+    }
+
+    /// Holds tokens such as `{link}`, never a real link (BR-55).
+    var shareMessageTemplate: String? {
+        get { defaults.string(forKey: Key.shareMessageTemplate) }
+        set { defaults.set(newValue, forKey: Key.shareMessageTemplate) }
     }
 
     func hasSeenRecoveryLink(for groupID: GroupID) -> Bool {

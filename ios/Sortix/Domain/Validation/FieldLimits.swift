@@ -20,4 +20,7 @@ enum FieldLimits {
     static let wishNotes = 280
     static let wishLink = 2_000
     static let maxWishes = 5
+
+    /// The organizer's share text template. Only in the app: it never leaves the device.
+    static let shareMessageTemplate = 1_000
 }
