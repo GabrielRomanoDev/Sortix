@@ -5,6 +5,8 @@ import UIKit
 protocol NavigationRouting: AnyObject {
     /// The controller to install as the window root or to present modally.
     var rootViewController: UIViewController { get }
+    /// Whether a screen is presented modally on top of the navigation.
+    var isPresenting: Bool { get }
 
     func setRoot(_ viewController: UIViewController, animated: Bool)
     /// `onPop` runs when the screen leaves the stack through the Back button or the swipe gesture.

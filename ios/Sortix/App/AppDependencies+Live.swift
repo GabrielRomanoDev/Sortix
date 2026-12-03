@@ -10,6 +10,7 @@ extension AppDependencies {
     static func live() -> AppDependencies {
         let authService = FirebaseAuthService(auth: Auth.auth())
         let firestore = Firestore.firestore()
+        let domain = "sortixamigosecreto.com.br"
         return AppDependencies(
             authService: authService,
             membershipService: FirebaseMembershipService(firestore: firestore),
@@ -18,7 +19,8 @@ extension AppDependencies {
             drawService: DrawService(engine: DrawEngine()),
             settingsStore: UserDefaultsSettingsStore(defaults: .standard),
             crashReporter: CrashlyticsReporter(crashlytics: Crashlytics.crashlytics()),
-            linkBuilder: LinkBuilder(domain: "sortixamigosecreto.com.br"),
+            linkBuilder: LinkBuilder(domain: domain),
+            deepLinkParser: DeepLinkParser(host: domain),
             locale: .autoupdatingCurrent
         )
     }

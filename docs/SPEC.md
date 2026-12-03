@@ -356,7 +356,7 @@ sequenceDiagram
 1. The participant taps the link in WhatsApp and iOS opens the app.
 2. The `SceneDelegate` hands the `NSUserActivity` to the `AppCoordinator`, both on cold launch and with the app already open.
 3. The `DeepLinkParser` turns the URL into `DeepLink.participantAccess(token)`, validating the token format.
-4. The `AppCoordinator` waits for anonymous authentication to finish. If the creation flow is open with no data, it dismisses the modal; if it has data, it holds the link and opens it when the flow ends.
+4. If the creation flow is open with no data, the `AppCoordinator` dismisses the modal; if it has data, it holds the link and opens it when the flow ends. There is no wait for anonymous authentication: every service signs in before its first request.
 5. The `AppCoordinator` starts the `GroupCoordinator` in participant mode, which pushes the access screen.
 6. The `AccessViewModel` asks the `AccessService` to open the link (section 13.3.2): it reads `tokens/{token}` and creates the `participant` membership if it does not exist yet.
 7. The screen shows the link owner, the warnings, the rules and the buttons.
@@ -1601,16 +1601,20 @@ sortix/
 │   │   │   │       ├── RestrictionsTip/
 │   │   │   │       ├── ParticipantDetail/
 │   │   │   │       └── DrawReview/
-│   │   │   └── Group/
-│   │   │       ├── Coordinators/
-│   │   │       │   ├── GroupCoordinator.swift
-│   │   │       │   └── GroupFlowMode.swift
+│   │   │   ├── Group/
+│   │   │   │   ├── Coordinators/
+│   │   │   │   │   ├── GroupCoordinator.swift
+│   │   │   │   │   └── GroupFlowMode.swift
+│   │   │   │   └── Scenes/
+│   │   │   │       ├── GroupStatus/
+│   │   │   │       ├── GroupAccess/
+│   │   │   │       ├── Reveal/
+│   │   │   │       ├── MyWishes/
+│   │   │   │       └── WishForm/
+│   │   │   └── DeepLinks/
 │   │   │       └── Scenes/
-│   │   │           ├── GroupStatus/
-│   │   │           ├── GroupAccess/
-│   │   │           ├── Reveal/
-│   │   │           ├── MyWishes/
-│   │   │           └── WishForm/
+│   │   │           └── InvalidLink/
+│   │   │               └── InvalidLinkViewController.swift
 │   │   ├── DesignSystem/
 │   │   │   ├── Tokens/
 │   │   │   │   ├── ColorToken.swift
@@ -2943,8 +2947,8 @@ Published at `https://sortixamigosecreto.com.br/.well-known/apple-app-site-assoc
 ### 14.5 Xcode configuration
 
 1. `Sortix` target → Signing & Capabilities → "+ Capability" → Associated Domains.
-2. Add `applinks:sortixamigosecreto.com.br`.
-3. During development, use `applinks:sortixamigosecreto.com.br?mode=developer` and enable, on the test iPhone, Settings → Developer → Associated Domains Development. This way iOS fetches the AASA directly from the domain, without waiting for Apple's CDN.
+2. Add `applinks:sortixamigosecreto.com.br` (in `Resources/Sortix.entitlements`).
+3. The same file also lists `applinks:sortixamigosecreto.com.br?mode=developer`, which only development-signed builds use. On the test iPhone, enable Settings → Developer → Associated Domains Development. This way iOS fetches the AASA directly from the domain, without waiting for Apple's CDN.
 4. The Associated Domains capability requires the paid Apple Developer Program account.
 
 ### 14.6 Routing in the app
@@ -3009,6 +3013,7 @@ struct DeepLinkParser: Sendable {
 | `https://sortixamigosecreto.com.br/g/` or `/g/<token>/extra` | `.invalid` |
 | `http://sortixamigosecreto.com.br/g/<valid token>` | `nil` (HTTPS only) |
 | `https://other.com/g/<valid token>` | `nil` |
+| `https://sortixamigosecreto.com.br/suporte` (any path other than `/g` and `/r`) | `nil` |
 
 **`AppCoordinator`**
 
@@ -3019,16 +3024,20 @@ handle(url):
     pendingLink ← deepLink
     routeIfReady()
 
-routeIfReady():               // also called when authentication and the creation flow finish
-    if not authenticated or pendingLink is nil: return
-    if the creation flow is open with data: return       // retried when it finishes
+routeIfReady():               // also called when the creation flow finishes
+    if pendingLink is nil: return
+    if the creation flow is open:
+        if it has no data: close it                       // its onFinish calls routeIfReady again
+        return                                            // with data: retried when it finishes
     link ← pendingLink; pendingLink ← nil
-    dismiss the creation modal, if open; finish the current GroupCoordinator, if any; go back to the list
+    dismiss any presented screen; finish the current GroupCoordinator, if any; go back to the list
     switch link:
         .participantAccess(token) → start GroupCoordinator(.participant(token))
         .organizerRecovery(token) → start GroupCoordinator(.recovery(token))
-        .invalid                  → push the invalid link screen
+        .invalid                  → push the invalid link screen (InvalidLinkViewController)
 ```
+
+There is no wait for anonymous authentication: every service calls `ensureSignedIn()` before its first request.
 
 ### 14.7 Smart App Banner
 

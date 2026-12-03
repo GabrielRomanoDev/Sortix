@@ -11,6 +11,7 @@ final class NavigationRouter: NSObject, NavigationRouting {
     private var popHandlers: [ObjectIdentifier: () -> Void] = [:]
 
     var rootViewController: UIViewController { navigationController }
+    var isPresenting: Bool { navigationController.presentedViewController != nil }
 
     init(navigationController: UINavigationController) {
         self.navigationController = navigationController

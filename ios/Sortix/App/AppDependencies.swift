@@ -13,5 +13,6 @@ struct AppDependencies {
     let settingsStore: any LocalSettingsStoreProtocol
     let crashReporter: any CrashReporterProtocol
     let linkBuilder: LinkBuilder
+    let deepLinkParser: DeepLinkParser
     let locale: Locale
 }

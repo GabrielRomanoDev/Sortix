@@ -24,5 +24,22 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         self.window = window
         appCoordinator = coordinator
+
+        // Cold launch from a Universal Link (flow 4.5, step 2).
+        let launchURL = connectionOptions.userActivities
+            .first { $0.activityType == NSUserActivityTypeBrowsingWeb }?
+            .webpageURL
+        if let launchURL {
+            coordinator.handle(url: launchURL)
+        }
+    }
+
+    /// A Universal Link tapped with the app already running.
+    func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
+        guard
+            userActivity.activityType == NSUserActivityTypeBrowsingWeb,
+            let url = userActivity.webpageURL
+        else { return }
+        appCoordinator?.handle(url: url)
     }
 }

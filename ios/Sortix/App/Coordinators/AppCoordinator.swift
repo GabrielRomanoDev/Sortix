@@ -1,14 +1,16 @@
 import SafariServices
 import UIKit
 
-/// Root coordinator. Lives as long as the scene, owns the main navigation and starts the creation
-/// and group flows as children.
+/// Root coordinator. Lives as long as the scene, owns the main navigation, starts the creation
+/// and group flows as children and opens Universal Links (section 14.6).
 @MainActor
 final class AppCoordinator: Coordinator {
     var childCoordinators: [any Coordinator] = []
 
     private let router: any NavigationRouting
     private let dependencies: AppDependencies
+    /// A link waiting for the creation flow to end. Holds a token: never log it (BR-55).
+    private var pendingLink: DeepLink?
 
     init(router: any NavigationRouting, dependencies: AppDependencies) {
         self.router = router
@@ -17,6 +19,52 @@ final class AppCoordinator: Coordinator {
 
     func start() {
         router.setRoot(makeGroupListScene(), animated: false)
+    }
+
+    /// Opens a Universal Link, on cold launch or with the app already open. URLs that are not the
+    /// app's are ignored.
+    func handle(url: URL) {
+        guard let link = dependencies.deepLinkParser.parse(url) else { return }
+        pendingLink = link
+        routeIfReady()
+    }
+
+    // MARK: - Deep links
+
+    /// Opens the pending link, unless the creation flow is on screen: an empty flow is closed and
+    /// calls back here from its `onFinish`; a flow with data keeps the link until it ends.
+    ///
+    /// There is no wait for anonymous sign-in: every service signs in before its first request.
+    private func routeIfReady() {
+        guard let link = pendingLink else { return }
+        if let createGroupFlow = childCoordinators.lazy.compactMap({ $0 as? CreateGroupCoordinator }).first {
+            if !createGroupFlow.hasData {
+                createGroupFlow.close()
+            }
+            return
+        }
+        pendingLink = nil
+        open(link)
+    }
+
+    /// Leaves whatever group is open, goes back to the list and opens the link from there.
+    private func open(_ link: DeepLink) {
+        if router.isPresenting {
+            router.dismiss(animated: false, completion: nil)
+        }
+        let groupFlows = childCoordinators.filter { $0 is GroupCoordinator }
+        groupFlows.forEach { removeChild($0) }
+        router.popToRoot(animated: false)
+
+        switch link {
+        case .participantAccess(let token):
+            startGroupFlow(mode: .participant(token), animated: true)
+        case .organizerRecovery:
+            // TODO(recovery): start GroupCoordinator(.recovery(token)) with the recovery stage.
+            break
+        case .invalid:
+            router.push(InvalidLinkViewController(), animated: true, onPop: nil)
+        }
     }
 
     // MARK: - Scenes
@@ -65,11 +113,16 @@ final class AppCoordinator: Coordinator {
         coordinator.onFinish = { [weak self, weak coordinator] result in
             guard let self, let coordinator else { return }
             removeChild(coordinator)
-            if case .created(let groupID) = result {
+            switch result {
+            case .cancelled:
+                routeIfReady()
+            case .created(let groupID):
                 // The status screen goes in behind the modal, so its Back button leads to the list,
                 // never back to the review (section 6.2).
                 startGroupFlow(mode: .organizer(groupID), animated: false)
-                router.dismiss(animated: true, completion: nil)
+                router.dismiss(animated: true) { [weak self] in
+                    self?.routeIfReady()
+                }
             }
         }
         addChild(coordinator)

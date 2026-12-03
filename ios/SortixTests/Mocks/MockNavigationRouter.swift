@@ -11,6 +11,8 @@ final class MockNavigationRouter: NavigationRouting {
     private(set) var presentedViewControllers: [UIViewController] = []
     private var popHandlers: [ObjectIdentifier: () -> Void] = [:]
 
+    var isPresenting: Bool { !presentedViewControllers.isEmpty }
+
     func setRoot(_ viewController: UIViewController, animated: Bool) {
         root = viewController
         pushedViewControllers = []

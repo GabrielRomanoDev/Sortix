@@ -33,6 +33,9 @@ final class CreateGroupCoordinator: NSObject, Coordinator {
         self.dependencies = dependencies
     }
 
+    /// Whether the person filled in anything. A link that arrives meanwhile waits for the flow to end.
+    var hasData: Bool { draftStore.hasData }
+
     func start() {
         router.setRoot(makeGroupRulesScene(), animated: false)
         router.rootViewController.presentationController?.delegate = self
@@ -155,6 +158,12 @@ final class CreateGroupCoordinator: NSObject, Coordinator {
     }
 
     // MARK: - Leaving the flow
+
+    /// Dismisses the modal without asking, for a link that arrives while the flow is empty
+    /// (flow 4.5, step 4). `onFinish` reports `.cancelled` once the modal is gone.
+    func close() {
+        dismissAndFinish()
+    }
 
     private func cancel() {
         if draftStore.hasData {
