@@ -47,6 +47,18 @@ final class FirebaseWishService: WishServiceProtocol, @unchecked Sendable {
         }
     }
 
+    func memberWishes(of participantID: ParticipantID, in groupID: GroupID) async throws -> [Wish] {
+        do {
+            _ = try await authService.ensureSignedIn()
+            let path = FirestorePaths.wishList(of: participantID, in: groupID)
+            let list = try await firestore.document(path).getDocument()
+            guard list.exists, let dto = try? list.data(as: WishListDTO.self) else { return [] }
+            return dto.sortedWishes
+        } catch {
+            throw FirebaseErrorMapper.serviceError(from: error, operation: .loadWishes)
+        }
+    }
+
     func addWish(_ draft: WishDraft, token: AccessToken) async throws -> Wish {
         let fields = try normalizedFields(of: draft)
         let wishID = WishID(rawValue: UUID().uuidString)

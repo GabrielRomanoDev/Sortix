@@ -4,6 +4,10 @@ protocol WishServiceProtocol: Sendable {
     /// The suggestions of the link's owner, oldest first. Empty when there are none yet.
     func myWishes(token: AccessToken) async throws -> [Wish]
 
+    /// The suggestions of anyone in the group, oldest first, read only (BR-57). Empty when there
+    /// are none yet.
+    func memberWishes(of participantID: ParticipantID, in groupID: GroupID) async throws -> [Wish]
+
     /// Validated and normalized first (BR-38, BR-39). Fails with `.wishLimitReached` when there are
     /// already 5 suggestions.
     func addWish(_ draft: WishDraft, token: AccessToken) async throws -> Wish

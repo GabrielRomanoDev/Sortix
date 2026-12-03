@@ -26,4 +26,6 @@ struct GroupAccessState: Equatable {
     var notes: String?
     /// `nil` while the owner has not revealed.
     var firstReveal: FirstReveal?
+    /// Everyone else in the group, by name, each opening their suggestions (BR-57).
+    var members: [GroupAccess.Member] = []
 }

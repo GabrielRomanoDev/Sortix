@@ -9,6 +9,8 @@ final class GroupAccessViewModel {
         case reveal(AccessToken)
         /// The owner's own suggestions.
         case myWishes(AccessToken)
+        /// Someone else's suggestions, read only (BR-57).
+        case memberWishes(GroupAccess.Member, groupID: GroupID)
     }
 
     var onStateChange: ((GroupAccessState) -> Void)?
@@ -19,6 +21,8 @@ final class GroupAccessViewModel {
     private(set) var loadingTask: Task<Void, Never>?
 
     private let token: AccessToken
+    /// Known once the link is open.
+    private var groupID: GroupID?
     private let accessService: any AccessServiceProtocol
     private let crashReporter: any CrashReporterProtocol
     private let calendar: Calendar
@@ -69,6 +73,15 @@ final class GroupAccessViewModel {
         onNavigation?(.myWishes(token))
     }
 
+    func didTapMember(_ participantID: ParticipantID) {
+        guard
+            state.phase == .loaded,
+            let groupID,
+            let member = state.members.first(where: { $0.id == participantID })
+        else { return }
+        onNavigation?(.memberWishes(member, groupID: groupID))
+    }
+
     // MARK: - Loading
 
     private func load(showsLoading: Bool) {
@@ -89,6 +102,7 @@ final class GroupAccessViewModel {
     }
 
     private func didLoad(_ access: GroupAccess) {
+        groupID = access.groupID
         state.phase = .loaded
         state.groupName = access.groupName
         state.ownerName = access.participantName
@@ -96,6 +110,9 @@ final class GroupAccessViewModel {
         state.ruleItems = GroupRuleItem.items(for: access.rules, locale: locale, calendar: calendar)
         state.notes = access.rules.notes
         state.firstReveal = access.revealedAt.map(firstReveal(at:))
+        state.members = access.members
+            .filter { $0.id != access.participantID }
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
         updateState(state)
     }
 

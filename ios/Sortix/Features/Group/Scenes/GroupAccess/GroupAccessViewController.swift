@@ -86,6 +86,7 @@ final class GroupAccessViewController: UIViewController {
         )
         configureRevealCard(with: state.firstReveal)
         accessView.setRules(makeRulesSection(with: state))
+        accessView.setMembers(makeMembersSection(with: state.members))
         UIAccessibility.post(notification: .layoutChanged, argument: accessView.headerView)
     }
 
@@ -138,6 +139,38 @@ final class GroupAccessViewController: UIViewController {
         configuration.textProperties.color = ColorToken.textPrimary
         configuration.directionalLayoutMargins = rowMargins
         return UIListContentView(configuration: configuration)
+    }
+
+    // MARK: - Members
+
+    /// One row per member, opening their suggestions (BR-57). Hidden on groups without the list.
+    private func makeMembersSection(with members: [GroupAccess.Member]) -> FormSectionView? {
+        guard !members.isEmpty else { return nil }
+        let section = FormSectionView(
+            header: String(localized: .groupAccessSectionMemberWishes),
+            footer: String(localized: .groupAccessMemberWishesFooter)
+        )
+        members.forEach { section.addRow(makeMemberRow($0)) }
+        return section
+    }
+
+    private func makeMemberRow(_ member: GroupAccess.Member) -> UIView {
+        var configuration = UIButton.Configuration.plain()
+        configuration.title = member.name
+        configuration.image = IconToken.disclosure.image
+        configuration.imagePlacement = .trailing
+        configuration.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(textStyle: .footnote)
+        configuration.baseForegroundColor = ColorToken.textPrimary
+        let chevronColor = ColorToken.textTertiary
+        configuration.imageColorTransformer = UIConfigurationColorTransformer { _ in chevronColor }
+        configuration.contentInsets = rowMargins
+        configuration.titleTextAttributesTransformer = TypographyToken.titleTransformer { TypographyToken.body }
+        let button = UIButton(configuration: configuration, primaryAction: UIAction { [weak self] _ in
+            self?.viewModel.didTapMember(member.id)
+        })
+        button.contentHorizontalAlignment = .fill
+        button.accessibilityHint = String(localized: .groupAccessMemberAccessibilityHint)
+        return button
     }
 
     private var rowMargins: NSDirectionalEdgeInsets {

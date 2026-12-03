@@ -429,3 +429,53 @@ textarea:focus-visible {
   justify-content: flex-end;
   gap: 12px;
 }
+
+/* Group suggestions */
+
+.member-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member {
+  border-bottom: 1px solid var(--separator);
+}
+
+.member:last-child {
+  border-bottom: 0;
+}
+
+.member-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.member-button::after {
+  content: "›";
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  transition: transform 0.2s;
+}
+
+.member-button[aria-expanded="true"]::after {
+  transform: rotate(90deg);
+}
+
+.member-panel {
+  padding-bottom: 12px;
+}
+
+.member-panel .wish-card {
+  background: var(--background);
+}

@@ -33,7 +33,11 @@ struct GroupAccessSceneTests {
         makeViewModel(accessService: MockAccessService(result: result), crashReporter: crashReporter)
     }
 
-    private func access(revealedAt: Date? = nil, rules: GroupRules = GroupRules()) -> GroupAccess {
+    private func access(
+        revealedAt: Date? = nil,
+        rules: GroupRules = GroupRules(),
+        members: [GroupAccess.Member] = []
+    ) -> GroupAccess {
         GroupAccess(
             groupID: GroupID(rawValue: "group"),
             participantID: ParticipantID(rawValue: "bruno"),
@@ -42,8 +46,13 @@ struct GroupAccessSceneTests {
             participantName: "Bruno",
             isOrganizer: false,
             participantCount: 5,
-            revealedAt: revealedAt
+            revealedAt: revealedAt,
+            members: members
         )
+    }
+
+    private func member(_ name: String) -> GroupAccess.Member {
+        GroupAccess.Member(id: ParticipantID(rawValue: name.lowercased()), name: name)
     }
 
     private func load(_ viewModel: GroupAccessViewModel) async {
@@ -173,5 +182,40 @@ struct GroupAccessSceneTests {
 
         #expect(accessService.openedTokens.count == 2)
         #expect(!phases.contains(.loading))
+    }
+
+    // MARK: - Group suggestions
+
+    @Test func membersLeaveOutTheOwnerAndAreSortedByName() async {
+        let members = [member("Carla"), member("Bruno"), member("Ana")]
+        let viewModel = makeViewModel(result: .success(access(members: members)))
+
+        await load(viewModel)
+
+        #expect(viewModel.state.members.map(\.name) == ["Ana", "Carla"])
+    }
+
+    @Test func tappingAMemberOpensTheirSuggestions() async {
+        let viewModel = makeViewModel(result: .success(access(members: [member("Ana"), member("Bruno")])))
+        await load(viewModel)
+        var opened: (GroupAccess.Member, GroupID)?
+        viewModel.onNavigation = { navigation in
+            if case .memberWishes(let member, let groupID) = navigation {
+                opened = (member, groupID)
+            }
+        }
+
+        viewModel.didTapMember(ParticipantID(rawValue: "ana"))
+
+        #expect(opened?.0 == member("Ana"))
+        #expect(opened?.1 == GroupID(rawValue: "group"))
+    }
+
+    @Test func linksWithoutTheMemberListShowNoMembers() async {
+        let viewModel = makeViewModel(result: .success(access()))
+
+        await load(viewModel)
+
+        #expect(viewModel.state.members.isEmpty)
     }
 }

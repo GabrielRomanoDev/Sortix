@@ -65,6 +65,8 @@ function toLink(snapshot) {
     rules: data.rules ?? {},
     participantCount: data.participantCount,
     revealedAt: data.revealedAt?.toDate() ?? null,
+    // Missing on links created before the list existed.
+    members: (data.members ?? []).map(({ id, name }) => ({ id, name })),
   };
 }
 
@@ -127,6 +129,14 @@ export function loadMyWishes(token) {
     const list = await getDoc(doc(db, paths.wishList(link.groupId, link.participantId)));
     return sortWishes(list.data()?.wishes);
   }, { deniedMeansBlocked: true });
+}
+
+/** Anyone's suggestions in the group, read only (BR-57). */
+export function loadMemberWishes(token, groupId, participantId) {
+  return run(token, async () => {
+    const list = await getDoc(doc(db, paths.wishList(groupId, participantId)));
+    return sortWishes(list.data()?.wishes);
+  });
 }
 
 // 13.3.5: add, edit and remove share one transaction and return the updated list.

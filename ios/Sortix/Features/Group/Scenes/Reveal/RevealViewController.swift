@@ -103,7 +103,7 @@ final class RevealViewController: UIViewController {
                 : String(localized: .revealSectionCount(state.wishes.count, FieldLimits.maxWishes))
         )
         if state.wishes.isEmpty {
-            revealView.setCards([makeEmptyCard(name: state.receiverName)])
+            revealView.setCards([MessageCardView(message: String(localized: .revealWishesEmpty(state.receiverName)))])
         } else {
             revealView.setCards(state.wishes.map(makeCard(for:)))
         }
@@ -123,40 +123,7 @@ final class RevealViewController: UIViewController {
 
     private func makeCard(for wish: WishItem) -> UIView {
         let card = WishCardView()
-        let pills = [
-            wish.size.map { String(localized: .wishSize($0)) },
-            wish.color.map { String(localized: .wishColor($0)) }
-        ].compactMap { $0 }
-        card.configure(
-            description: wish.description,
-            pills: pills,
-            notes: wish.notes,
-            linkDomain: wish.linkDomain,
-            linkAccessibilityHint: String(localized: .wishLinkAccessibilityHint),
-            onOpenLink: { [weak self] in self?.viewModel.didTapLink(of: wish.id) }
-        )
-        return card
-    }
-
-    private func makeEmptyCard(name: String) -> UIView {
-        let label = UILabel()
-        label.text = String(localized: .revealWishesEmpty(name))
-        label.font = TypographyToken.subheadline
-        label.textColor = ColorToken.textSecondary
-        label.adjustsFontForContentSizeCategory = true
-        label.numberOfLines = 0
-        let card = UIView()
-        card.backgroundColor = ColorToken.surface
-        card.layer.cornerRadius = RadiusToken.card
-        card.layer.cornerCurve = .continuous
-        card.addSubviewsForAutoLayout(label)
-        let insets = NSDirectionalEdgeInsets(
-            top: SpacingToken.medium,
-            leading: SpacingToken.medium,
-            bottom: SpacingToken.medium,
-            trailing: SpacingToken.medium
-        )
-        NSLayoutConstraint.activate(label.constraintsPinningEdges(to: card, insets: insets))
+        card.configure(with: wish, onOpenLink: { [weak self] in self?.viewModel.didTapLink(of: wish.id) })
         return card
     }
 

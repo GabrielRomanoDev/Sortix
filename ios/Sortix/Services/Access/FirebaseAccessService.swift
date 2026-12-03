@@ -33,7 +33,10 @@ final class FirebaseAccessService: AccessServiceProtocol, @unchecked Sendable {
                 participantName: link.participantName,
                 isOrganizer: link.isOrganizer,
                 participantCount: link.participantCount,
-                revealedAt: link.revealedAt
+                revealedAt: link.revealedAt,
+                members: (link.members ?? []).map { member in
+                    GroupAccess.Member(id: ParticipantID(rawValue: member.id), name: member.name)
+                }
             )
         } catch {
             throw FirebaseErrorMapper.serviceError(from: error, operation: .openLink)

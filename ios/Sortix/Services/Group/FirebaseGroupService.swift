@@ -328,6 +328,7 @@ final class FirebaseGroupService: GroupServiceProtocol, @unchecked Sendable {
     private func contentWrites(of request: CreateGroupRequest, userID: UserID) -> [DocumentWrite] {
         let namesByID = Dictionary(uniqueKeysWithValues: request.participants.map { ($0.id, $0.name) })
         let rules = GroupRulesDTO(request.rules)
+        let members = request.participants.map { TokenDTO.Member(id: $0.id.rawValue, name: $0.name) }
         return request.participants.flatMap { participant -> [DocumentWrite] in
             let receiverID = request.assignment.receiverByGiver[participant.id]
             let forbiddenGiverIDs = request.participants.map(\.id).filter(participant.forbiddenGiverIDs.contains)
@@ -349,7 +350,8 @@ final class FirebaseGroupService: GroupServiceProtocol, @unchecked Sendable {
                 rules: rules,
                 participantCount: request.participants.count,
                 creatorUid: userID.rawValue,
-                expiresAt: request.expiresAt
+                expiresAt: request.expiresAt,
+                members: members
             )
             let assignmentDocument = AssignmentDTO(
                 groupId: request.groupID.rawValue,

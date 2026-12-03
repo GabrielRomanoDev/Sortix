@@ -113,6 +113,19 @@ final class GroupCoordinator: Coordinator {
         return MyWishesViewController(viewModel: viewModel)
     }
 
+    private func makeMemberWishesScene(for member: GroupAccess.Member, in groupID: GroupID) -> UIViewController {
+        let viewModel = MemberWishesViewModel(
+            member: member,
+            groupID: groupID,
+            wishService: dependencies.wishService,
+            crashReporter: dependencies.crashReporter
+        )
+        viewModel.onNavigation = { [weak self] navigation in
+            self?.handle(navigation)
+        }
+        return MemberWishesViewController(viewModel: viewModel)
+    }
+
     /// The form gets its own navigation inside a large sheet (section 5.9).
     private func makeWishFormScene(mode: WishFormViewModel.Mode, token: AccessToken) -> UIViewController {
         let viewModel = WishFormViewModel(
@@ -161,6 +174,15 @@ final class GroupCoordinator: Coordinator {
             router.push(makeRevealScene(for: token), animated: true, onPop: nil)
         case .myWishes(let token):
             router.push(makeMyWishesScene(for: token), animated: true, onPop: nil)
+        case .memberWishes(let member, let groupID):
+            router.push(makeMemberWishesScene(for: member, in: groupID), animated: true, onPop: nil)
+        }
+    }
+
+    private func handle(_ navigation: MemberWishesViewModel.Navigation) {
+        switch navigation {
+        case .openLink(let url):
+            presentSafari(for: url)
         }
     }
 

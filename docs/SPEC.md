@@ -200,7 +200,7 @@ Size limits are centralized in `FieldLimits` (app) and `web/js/limits.js` (websi
 - **BR-32** The access screen shows whose link it is ("Este link é de Bruno. Não é você? Não revele.") and warns that the link is personal.
 - **BR-33** Opening the link never records a reveal. Only tapping "Revelar" does. This prevents WhatsApp link previews or bots from marking "Já revelou".
 - **BR-34** The first reveal records date and time. From then on, the access screen shows "Revelado pela primeira vez em <data> às <hora>", in the app and on the website.
-- **BR-35** For each participant, the organizer sees one of these states: "Link não enviado", "Link enviado" or "Já revelou". They never see who drew whom or other people's suggestions.
+- **BR-35** For each participant, the organizer sees one of these states: "Link não enviado", "Link enviado" or "Já revelou". They never see who drew whom. Like everyone in the group, they can see the suggestions through their own link (BR-57).
 - **BR-36** When a participant opens the link in the app, the group starts appearing in their list, in the "Participando" section.
 
 ### 3.6 Gift suggestions
@@ -213,6 +213,8 @@ Size limits are centralized in `FieldLimits` (app) and `web/js/limits.js` (websi
 - **BR-42** With 5 suggestions, the add button is replaced by a message about the limit. There is no "X of 5" counter.
 - **BR-43** While the drawn person has no suggestions, the reveal shows a default message.
 - **BR-44** Each person changes only their own suggestions, identified by the token.
+- **BR-57** Anyone with a link of the group sees everyone's suggestions, read only, in the "Sugestões do grupo" card of the access screen (app and website). This lets someone help a person who cannot buy or choose a gift alone, such as an elderly relative. Suggestions never reveal who drew whom.
+- **BR-58** A participant can open another participant's link (to help them reveal or add suggestions) and everything works normally. Only the organizer's device is blocked from other people's links (P3). In the app, the group list keeps the device's first link of the group.
 
 ### 3.7 Organizer and recovery
 
@@ -864,6 +866,7 @@ There is no loading: the screen does not access the network.
 - Amber notice with the `eye.slash` symbol: "Este link é de Bruno. Não é você? Não revele: o sorteio é secreto." (BR-32).
 - Reveal card (`warningSoft`, the whole card is one button): gift symbol, "Revelar quem você tirou" and "Veja o nome e as sugestões de presente". After the first reveal: "Ver quem você tirou" and "Revelado pela primeira vez em 12 de dezembro às 20:14." (BR-34).
 - "Regras do grupo" card: only the filled-in rules (label and value), the notes as a paragraph, or "O organizador não definiu regras."
+- "Sugestões do grupo" card (BR-57): one row per other member, by name, with a chevron, opening screen 8c. Footer "Veja o que cada pessoa gostaria de ganhar." Hidden when the link has no member list.
 - Pinned outlined `PrimaryButton`: "Minhas sugestões de presente".
 
 **States**
@@ -1036,6 +1039,20 @@ There is no loading: the screen does not access the network.
 
 **Accessibility:** each field labeled like its visible label (description with "obrigatória"); errors announced with `.layoutChanged`.
 
+### 5.10a Screen 8c — Member suggestions
+
+**Scene:** `MemberWishes`
+
+**Goal:** show someone else's suggestions, read only, so a person can help buy a gift (BR-57).
+
+**Components:** the member's name as the navigation title; "SUGESTÕES DE CARLA" with "3 de 5"; one `WishCardView` per suggestion (same layout as screen 7) or the empty card (`reveal.wishes.empty`); pull to refresh.
+
+**States:** loading, empty, error with "Tentar novamente" (a failed refresh keeps the content), success.
+
+**Localization keys:** reuses `reveal.section.wishes`, `reveal.section.count` and `reveal.wishes.empty`. The card on screen 6 uses `groupAccess.section.memberWishes` ("Sugestões do grupo"), `groupAccess.memberWishes.footer` ("Veja o que cada pessoa gostaria de ganhar.") and `groupAccess.member.accessibilityHint` ("Mostra as sugestões de presente").
+
+**Navigation:** suggestion link → `SFSafariViewController`; Back → screen 6.
+
 ### 5.11 Website screens
 
 The website mirrors screens 6, 7, 8 and 8b in a single page (`access.html`) with alternating sections, and has static pages for recovery, privacy and support.
@@ -1043,7 +1060,7 @@ The website mirrors screens 6, 7, 8 and 8b in a single page (`access.html`) with
 | Page | Route | Content |
 |---|---|---|
 | Home | `/` | What Sortix is, App Store button, links to privacy and support |
-| Access | `/g/<token>` → `access.html` | Access section (screen 6), reveal section (screen 7) and "Minhas sugestões" section with the form (screens 8 and 8b) |
+| Access | `/g/<token>` → `access.html` | Access section (screen 6) with the "Sugestões do grupo" card, whose members open their suggestions in place (screen 8c), reveal section (screen 7) and "Minhas sugestões" section with the form (screens 8 and 8b) |
 | Recovery | `/r/<token>` → `recovery.html` | Explains that the link must be opened on the iPhone with the app and shows the App Store button. Reads no data. |
 | Privacy | `/privacidade` | Privacy policy (section 17.4) |
 | Support | `/suporte` | FAQ and contact email |
@@ -1123,6 +1140,7 @@ flowchart TD
     GC --> GA[GroupAccess]
     GC --> RV[Reveal]
     GC --> MW[MyWishes]
+    GC --> MBW[MemberWishes]
     GC -->|sheet| WF[WishForm]
 ```
 
@@ -1370,6 +1388,7 @@ protocol AccessServiceProtocol: Sendable {
 
 protocol WishServiceProtocol: Sendable {
     func myWishes(token: AccessToken) async throws -> [Wish]
+    func memberWishes(of participantID: ParticipantID, in groupID: GroupID) async throws -> [Wish]
     func addWish(_ draft: WishDraft, token: AccessToken) async throws -> Wish
     func updateWish(_ wish: Wish, with draft: WishDraft, token: AccessToken) async throws -> Wish
     func removeWish(_ wishID: WishID, token: AccessToken) async throws
@@ -1614,6 +1633,7 @@ sortix/
 │   │   │   │       ├── Reveal/
 │   │   │   │       ├── Recovery/
 │   │   │   │       ├── MyWishes/
+│   │   │   │       ├── MemberWishes/
 │   │   │   │       └── WishForm/
 │   │   │   └── DeepLinks/
 │   │   │       └── Scenes/
@@ -2308,6 +2328,7 @@ Write: the organizer at creation; any signed-in client that knows the token may 
 | `wishesUpdatedAt` | timestamp or null | Token proof for suggestion writes |
 | `creatorUid` | string | Organizer's UID at creation |
 | `expiresAt` | timestamp | Expiration |
+| `members` | array of `{ id, name }` | Every participant's ID and name, for the "Sugestões do grupo" card (BR-57). Missing on links created before it existed |
 
 ```json
 {
@@ -2776,6 +2797,8 @@ Tokens are 32 bytes from a cryptographically secure generator (`SystemRandomNumb
 #### 13.3.4 Load own suggestions (app and website)
 
 `get groups/{g}/wishLists/{p}`, with `g` and `p` from the link document. Output: `wishes` sorted by `createdAt` (empty if the document does not exist).
+
+A member's suggestions (BR-57) use the same read with `p` taken from the link's `members`: `WishService.memberWishes(of:in:)` in the app and `loadMemberWishes` on the website. The rules already allow `get` on any wish list to anyone signed in.
 
 #### 13.3.5 Add, edit or remove a suggestion (app and website)
 

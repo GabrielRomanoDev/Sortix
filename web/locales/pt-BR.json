@@ -38,7 +38,8 @@
     },
     "revealedAt": "Revelado pela primeira vez em {date} às {time}.",
     "section": {
-      "rules": "Regras do grupo"
+      "rules": "Regras do grupo",
+      "memberWishes": "Sugestões do grupo"
     },
     "rules": {
       "empty": "O organizador não definiu regras."
@@ -46,6 +47,9 @@
     "organizerBlocked": {
       "title": "Link de outra pessoa",
       "message": "Este link é de outro participante. Como você organiza este grupo, ele não abre aqui para manter o sorteio secreto."
+    },
+    "memberWishes": {
+      "footer": "Veja o que cada pessoa gostaria de ganhar."
     }
   },
   "groupRules": {

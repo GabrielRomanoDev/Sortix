@@ -97,18 +97,7 @@ final class MyWishesViewController: UIViewController {
 
     private func configure(_ cell: WishCardCell, for id: WishID) {
         guard let wish = renderedState.wishes.first(where: { $0.id == id }) else { return }
-        let pills = [
-            wish.size.map { String(localized: .wishSize($0)) },
-            wish.color.map { String(localized: .wishColor($0)) }
-        ].compactMap { $0 }
-        cell.cardView.configure(
-            description: wish.description,
-            pills: pills,
-            notes: wish.notes,
-            linkDomain: wish.linkDomain,
-            linkAccessibilityHint: String(localized: .wishLinkAccessibilityHint),
-            onOpenLink: { [weak self] in self?.viewModel.didTapLink(of: id) }
-        )
+        cell.cardView.configure(with: wish, onOpenLink: { [weak self] in self?.viewModel.didTapLink(of: id) })
         cell.accessibilityCustomActions = [
             UIAccessibilityCustomAction(name: String(localized: .myWishesActionEdit)) { [weak self] _ in
                 self?.viewModel.didTapEdit(id)

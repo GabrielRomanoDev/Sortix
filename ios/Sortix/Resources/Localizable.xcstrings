@@ -517,6 +517,30 @@
         }
       }
     },
+    "groupAccess.member.accessibilityHint": {
+      "comment": "Hint of a member row on the access screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra as sugestões de presente"
+          }
+        }
+      }
+    },
+    "groupAccess.memberWishes.footer": {
+      "comment": "Footer of the group suggestions card on the access screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veja o que cada pessoa gostaria de ganhar."
+          }
+        }
+      }
+    },
     "groupAccess.myWishes": {
       "comment": "Button at the bottom of the access screen that opens the person's own gift suggestions.",
       "extractionState": "manual",
@@ -621,6 +645,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "O organizador não definiu regras."
+          }
+        }
+      }
+    },
+    "groupAccess.section.memberWishes": {
+      "comment": "Header of the card listing the other members on the access screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugestões do grupo"
           }
         }
       }

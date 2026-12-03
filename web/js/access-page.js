@@ -1,4 +1,4 @@
-import { addWish, loadMyWishes, removeWish, reveal, resolveLink, updateWish } from "./data.js";
+import { addWish, loadMemberWishes, loadMyWishes, removeWish, reveal, resolveLink, updateWish } from "./data.js";
 import { Reason } from "./errors.js";
 import { formatDate, formatDateTime, formatMoney, loadMessages, t, tPlural } from "./i18n.js";
 import { LIMITS } from "./limits.js";
@@ -81,6 +81,7 @@ function renderAccess(link) {
     revealedAt.textContent = t("groupAccess.revealedAt", formatDateTime(link.revealedAt));
   }
   renderRules(link.rules);
+  renderMembers(link);
 }
 
 function renderRules(rules) {
@@ -107,6 +108,67 @@ function renderRules(rules) {
   notes.textContent = rules.notes ?? "";
   notes.hidden = !rules.notes;
   byId("rules-empty").hidden = items.length > 0 || Boolean(rules.notes);
+}
+
+// MARK: - Group suggestions
+
+/** Everyone else in the group, each opening their suggestions in place (BR-57). */
+function renderMembers(link) {
+  const members = link.members
+    .filter((member) => member.id !== link.participantId)
+    .sort((first, second) => first.name.localeCompare(second.name, document.documentElement.lang));
+  const list = byId("members-list");
+  list.replaceChildren(...members.map((member) => memberItem(member, link.groupId)));
+  byId("members-card").hidden = members.length === 0;
+}
+
+function memberItem(member, groupId) {
+  const item = element("li", { className: "member" });
+  const panelId = `member-${member.id}`;
+  const button = element("button", { className: "member-button", text: member.name });
+  button.type = "button";
+  button.setAttribute("aria-expanded", "false");
+  button.setAttribute("aria-controls", panelId);
+  const panel = element("div", { className: "member-panel" });
+  panel.id = panelId;
+  panel.hidden = true;
+  button.addEventListener("click", () => {
+    const isOpening = panel.hidden;
+    panel.hidden = !isOpening;
+    button.setAttribute("aria-expanded", String(isOpening));
+    if (isOpening) {
+      loadMember(member, groupId, panel);
+    }
+  });
+  item.append(button, panel);
+  return item;
+}
+
+async function loadMember(member, groupId, panel) {
+  panel.replaceChildren(element("p", { className: "secondary", text: t("page.loading") }));
+  try {
+    const memberWishes = await loadMemberWishes(token, groupId, member.id);
+    if (memberWishes.length === 0) {
+      const empty = t("reveal.wishes.empty", { name: member.name });
+      panel.replaceChildren(element("p", { className: "secondary", text: empty }));
+      return;
+    }
+    const list = element("ul", { className: "wish-list" });
+    memberWishes.forEach((wish) => {
+      const item = element("li");
+      item.append(wishCard(wish));
+      list.append(item);
+    });
+    panel.replaceChildren(list);
+  } catch (error) {
+    const message = error.reason === Reason.NETWORK
+      ? `${t("common.error.network.title")}. ${t("common.error.network.message")}`
+      : t("common.error.generic.message");
+    const retry = element("button", { className: "button button-small", text: t("common.action.retry") });
+    retry.type = "button";
+    retry.addEventListener("click", () => loadMember(member, groupId, panel));
+    panel.replaceChildren(element("p", { className: "feedback", text: message }), retry);
+  }
 }
 
 // MARK: - Reveal

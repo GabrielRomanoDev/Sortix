@@ -13,6 +13,7 @@ final class MockWishService: WishServiceProtocol {
         var addedDrafts: [WishDraft] = []
         var updatedWishes: [(wish: Wish, draft: WishDraft)] = []
         var removedIDs: [WishID] = []
+        var requestedMemberIDs: [ParticipantID] = []
     }
 
     // A lock keeps the mock `Sendable`, as the protocol requires, while it stores calls.
@@ -47,6 +48,19 @@ final class MockWishService: WishServiceProtocol {
     func myWishes(token: AccessToken) async throws -> [Wish] {
         let result = lockedState.withLock { state in
             state.loadResults.count > 1 ? state.loadResults.removeFirst() : state.loadResults[0]
+        }
+        return try result.get()
+    }
+
+    var requestedMemberIDs: [ParticipantID] {
+        lockedState.withLock { $0.requestedMemberIDs }
+    }
+
+    /// Uses the same load results as `myWishes(token:)`.
+    func memberWishes(of participantID: ParticipantID, in groupID: GroupID) async throws -> [Wish] {
+        let result = lockedState.withLock { state in
+            state.requestedMemberIDs.append(participantID)
+            return state.loadResults.count > 1 ? state.loadResults.removeFirst() : state.loadResults[0]
         }
         return try result.get()
     }
