@@ -217,7 +217,7 @@ Size limits are centralized in `FieldLimits` (app) and `web/js/limits.js` (websi
 ### 3.7 Organizer and recovery
 
 - **BR-45** At the draw, the organizer's iPhone generates a recovery link exclusive to the organizer: `https://sortixamigosecreto.com.br/r/<token>`.
-- **BR-46** The status screen shows the "Guarde seu link de recuperação" card until the organizer taps "Guardar link". The link is always available in the group menu.
+- **BR-46** The status screen has a key button in the navigation bar. It explains "Guarde seu link de recuperação" in an alert with "Guardar link", which shares the link. It is always available.
 - **BR-47** Opening the recovery link in the app asks for confirmation with the group name. Once confirmed, this device becomes the organizer and the previous one loses access.
 - **BR-48** Opened on the website, the recovery link only explains that it must be opened on the iPhone with the app installed.
 - **BR-49** If the organizer did not save the link and lost the device or the anonymous account, there is no recovery in v1. Participants are not affected.
@@ -340,10 +340,9 @@ sequenceDiagram
 
 **Recovery link**
 
-1. The "Guarde seu link de recuperação" card appears at the top of the status screen until it is saved.
+1. The key button next to the rules button opens the "Guarde seu link de recuperação" alert.
 2. "Guardar link" opens the share sheet with the recovery text.
-3. Once sharing completes, the app marks the card as saved in local preferences (per group) and hides it.
-4. The link stays available under "Opções do grupo" → "Link de recuperação".
+3. The button stays in the bar, so the link can be shared again at any time.
 
 **Error paths**
 
@@ -783,10 +782,9 @@ There is no loading: the screen does not access the network.
 
 **Components**
 
-- Navigation bar: Back ("Grupos") and, on the right, an `info.circle` button labeled "Ver regras do grupo" that shows the filled-in rules and notes in an alert. Next to it, an `ellipsis.circle` button labeled "Opções do grupo" opens a `UIMenu` with "Link de recuperação" (opens the same share sheet as the card) and "Excluir grupo" (`.destructive` attribute).
+- Navigation bar: Back ("Grupos") and, on the right, an `info.circle` button labeled "Ver regras do grupo" that shows the filled-in rules and notes in an alert. Next to it, a `key` button labeled "Link de recuperação" opens an alert with the recovery card texts, "Cancelar" and "Guardar link" (share sheet with the recovery text). An `ellipsis.circle` button labeled "Opções do grupo" opens a `UIMenu` with "Excluir grupo" (`.destructive` attribute).
 - `UICollectionView` as an `insetGrouped` list with a single section:
   - Header: gift symbol in an `accentSoft` circle, "Sorteio feito!", the message "Envie o link de cada pessoa. Só ela vai ver quem tirou." and the list title: the group name in uppercase with "2 de 4 enviados" on the trailing side (sent links over everyone except the organizer).
-  - Recovery card (until saved): `warningSoft` cell with title, text and an outlined "Guardar link" button. A completed share from the card or the menu marks it saved.
   - Rows: organizer first, then the others in alphabetical order (compared with `localizedStandardCompare`). Each row has the avatar with the initial, the name and the status as secondary text.
     - Organizer row: "Gabriel (você)", "Seu link está pronto" and a filled "Meu sorteio" capsule button.
     - Other rows: "Link não enviado" with an outlined "Enviar" button, "Link enviado" with "Reenviar", or "Já revelou" without a button.
@@ -831,7 +829,7 @@ There is no loading: the screen does not access the network.
 | `groupStatus.rules.empty` | Nenhuma regra definida. |
 | `groupStatus.privacyNote` | Como organizador, você vê só o status. O resultado de cada pessoa fica escondido, inclusive de você. |
 | `groupStatus.menu.accessibilityLabel` | Opções do grupo |
-| `groupStatus.menu.recoveryLink` | Link de recuperação |
+| `groupStatus.menu.recoveryLink` | Link de recuperação (accessibility label of the key button) |
 | `groupStatus.menu.delete` | Excluir grupo |
 | `groupStatus.delete.title` | Excluir “%@”? |
 | `groupStatus.delete.message` | Os links enviados deixarão de funcionar. Essa ação não pode ser desfeita. |

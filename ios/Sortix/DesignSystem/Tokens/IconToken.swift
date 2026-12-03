@@ -28,6 +28,7 @@ enum IconToken: String, CaseIterable {
     case impossible = "exclamationmark.triangle.fill"
     case privacy = "eye.slash"
     case invalidLink = "xmark.circle"
+    case recoveryLink = "key"
 
     /// The symbol image, or `nil` if the symbol does not exist on the running iOS version.
     var image: UIImage? {

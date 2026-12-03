@@ -5,13 +5,8 @@ final class GroupStatusViewController: UIViewController {
         case participants
     }
 
-    private enum Item: Hashable {
-        case recoveryCard
-        case participant(ParticipantID)
-    }
-
-    private typealias StatusCellRegistration = UICollectionView.CellRegistration<ParticipantStatusCell, ParticipantID>
-    private typealias RecoveryCellRegistration = UICollectionView.CellRegistration<RecoveryCardCell, Item>
+    private typealias Item = ParticipantID
+    private typealias StatusCellRegistration = UICollectionView.CellRegistration<ParticipantStatusCell, Item>
 
     private let viewModel: GroupStatusViewModel
     private lazy var statusView = GroupStatusView(layout: makeLayout())
@@ -54,18 +49,17 @@ final class GroupStatusViewController: UIViewController {
             primaryAction: UIAction { [weak self] _ in self?.presentRules() }
         )
         rulesButton.accessibilityLabel = String(localized: .groupStatusRulesAccessibilityLabel)
+        let recoveryButton = UIBarButtonItem(
+            image: IconToken.recoveryLink.image,
+            primaryAction: UIAction { [weak self] _ in self?.presentRecoveryInfo() }
+        )
+        recoveryButton.accessibilityLabel = String(localized: .groupStatusMenuRecoveryLink)
         let optionsButton = UIBarButtonItem(image: IconToken.options.image, menu: makeOptionsMenu())
         optionsButton.accessibilityLabel = String(localized: .groupStatusMenuAccessibilityLabel)
-        navigationItem.rightBarButtonItems = [optionsButton, rulesButton]
+        navigationItem.rightBarButtonItems = [optionsButton, rulesButton, recoveryButton]
     }
 
     private func makeOptionsMenu() -> UIMenu {
-        let recoveryLink = UIAction(
-            title: String(localized: .groupStatusMenuRecoveryLink),
-            image: IconToken.share.image
-        ) { [weak self] _ in
-            self?.viewModel.didTapSaveRecoveryLink()
-        }
         let delete = UIAction(
             title: String(localized: .groupStatusMenuDelete),
             image: IconToken.trash.image,
@@ -73,7 +67,7 @@ final class GroupStatusViewController: UIViewController {
         ) { [weak self] _ in
             self?.confirmDelete()
         }
-        return UIMenu(children: [recoveryLink, delete])
+        return UIMenu(children: [delete])
     }
 
     private func setTexts() {
@@ -119,14 +113,11 @@ final class GroupStatusViewController: UIViewController {
 
         var snapshot = NSDiffableDataSourceSnapshot<Section, Item>()
         snapshot.appendSections([.participants])
-        if state.showsRecoveryCard {
-            snapshot.appendItems([.recoveryCard])
-        }
-        snapshot.appendItems(state.participants.map { .participant($0.id) })
-        let changedItems = state.participants
+        snapshot.appendItems(state.participants.map(\.id))
+        let changedIDs = state.participants
             .filter { previousItems[$0.id] != nil && previousItems[$0.id] != $0 }
-            .map { Item.participant($0.id) }
-        snapshot.reconfigureItems(changedItems)
+            .map(\.id)
+        snapshot.reconfigureItems(changedIDs)
         dataSource.apply(snapshot, animatingDifferences: view.window != nil)
         configureVisibleHeader()
     }
@@ -148,23 +139,10 @@ final class GroupStatusViewController: UIViewController {
         let statusCell = StatusCellRegistration { [weak self] cell, _, participantID in
             self?.configure(cell, for: participantID)
         }
-        let recoveryCell = RecoveryCellRegistration { [weak self] cell, _, _ in
-            cell.configure(
-                title: String(localized: .groupStatusRecoveryCardTitle),
-                message: String(localized: .groupStatusRecoveryCardMessage),
-                action: String(localized: .groupStatusRecoveryCardAction),
-                onSave: { [weak self] in self?.viewModel.didTapSaveRecoveryLink() }
-            )
-        }
         let dataSource = UICollectionViewDiffableDataSource<Section, Item>(
             collectionView: statusView.collectionView
-        ) { collectionView, indexPath, item in
-            switch item {
-            case .recoveryCard:
-                collectionView.dequeueConfiguredReusableCell(using: recoveryCell, for: indexPath, item: item)
-            case .participant(let participantID):
-                collectionView.dequeueConfiguredReusableCell(using: statusCell, for: indexPath, item: participantID)
-            }
+        ) { collectionView, indexPath, participantID in
+            collectionView.dequeueConfiguredReusableCell(using: statusCell, for: indexPath, item: participantID)
         }
         let header = UICollectionView.SupplementaryRegistration<GroupStatusHeaderView>(
             elementKind: UICollectionView.elementKindSectionHeader
@@ -254,6 +232,21 @@ final class GroupStatusViewController: UIViewController {
             preferredStyle: .alert
         )
         alert.addAction(UIAlertAction(title: String(localized: .commonActionDone), style: .default))
+        present(alert, animated: true)
+    }
+
+    /// The key button next to the rules: explains the recovery link and offers to share it (BR-46).
+    private func presentRecoveryInfo() {
+        let alert = UIAlertController(
+            title: String(localized: .groupStatusRecoveryCardTitle),
+            message: String(localized: .groupStatusRecoveryCardMessage),
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: String(localized: .commonActionCancel), style: .cancel))
+        let saveTitle = String(localized: .groupStatusRecoveryCardAction)
+        alert.addAction(UIAlertAction(title: saveTitle, style: .default) { [weak self] _ in
+            self?.viewModel.didTapSaveRecoveryLink()
+        })
         present(alert, animated: true)
     }
 

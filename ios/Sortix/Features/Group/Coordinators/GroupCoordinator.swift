@@ -48,7 +48,6 @@ final class GroupCoordinator: Coordinator {
         let viewModel = GroupStatusViewModel(
             groupID: groupID,
             groupService: dependencies.groupService,
-            settingsStore: dependencies.settingsStore,
             linkBuilder: dependencies.linkBuilder,
             crashReporter: dependencies.crashReporter,
             calendar: .autoupdatingCurrent,
