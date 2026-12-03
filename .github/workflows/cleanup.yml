@@ -1,0 +1,43 @@
+name: Cleanup
+
+# Daily cleanup job (SPEC section 11.3): deletes expired documents and orphan memberships.
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    name: Delete expired data
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend/cleanup
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/cleanup/package-lock.json
+
+      # Workload Identity Federation: no service account key is stored in GitHub.
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - run: npm ci
+
+      - run: npm start
+        env:
+          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}

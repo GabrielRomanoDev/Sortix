@@ -2422,7 +2422,7 @@ Firestore's TTL policies need billing enabled, so they are not available on the 
    - runs a collection group query `where("expiresAt", "<=", now)` on `groups`, `participants`, `wishLists`, `tokens`, `assignments`, `recoveryTokens` and `memberships`, and deletes the results with a `BulkWriter`;
    - reads the `memberships` collection group, checks which `groupId` values no longer have a group document, and deletes those memberships (this is what removes a deleted group from participants' lists on other devices).
 
-The workflow authenticates to Google Cloud with Workload Identity Federation (`google-github-actions/auth`), with no service account key stored in GitHub. The service account has only the `roles/datastore.user` role. The job logs only counts, never IDs, tokens or names (BR-55). If a run fails, GitHub emails the repository owner; the next run catches up.
+The workflow authenticates to Google Cloud with Workload Identity Federation (`google-github-actions/auth`), with no service account key stored in GitHub. The service account has only the `roles/datastore.user` role. The workflow reads three repository variables (not secrets, as none of them is sensitive): `GCP_WORKLOAD_IDENTITY_PROVIDER` (full provider resource name), `GCP_SERVICE_ACCOUNT` (the service account email) and `FIREBASE_PROJECT_ID`. The script runs on Node.js 24 directly from TypeScript (type stripping), with no build step. The job logs only counts, never IDs, tokens or names (BR-55). If a run fails, GitHub emails the repository owner; the next run catches up.
 
 ### 11.4 Indexes
 
