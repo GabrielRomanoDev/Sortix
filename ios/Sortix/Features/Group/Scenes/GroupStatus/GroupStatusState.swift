@@ -15,6 +15,8 @@ struct GroupStatusState: Equatable {
     var notes: String?
     /// The organizer first, then the others in alphabetical order.
     var participants: [GroupStatusItem] = []
+    /// "Guarde seu link de recuperação", until the organizer shares it once (BR-46).
+    var showsRecoveryCard = false
     /// Shown as an alert until the person closes it (flow 4.4).
     var showsStatusUpdateError = false
     /// The group is being deleted: the screen is locked (flow 4.11).

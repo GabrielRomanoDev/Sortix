@@ -10,4 +10,11 @@ enum ShareMessageBuilder {
         resource.locale = locale
         return String(localized: resource)
     }
+
+    /// "Link de recuperação do amigo secreto “Família 2026” no Sortix. […]: <link>"
+    static func recoveryMessage(groupName: String, link: URL, locale: Locale) -> String {
+        var resource = LocalizedStringResource.groupStatusRecoveryShareMessage(groupName, link.absoluteString)
+        resource.locale = locale
+        return String(localized: resource)
+    }
 }

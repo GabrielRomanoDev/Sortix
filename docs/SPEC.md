@@ -449,7 +449,7 @@ sequenceDiagram
 1. On the new iPhone, the organizer installs the app and opens the recovery link they saved.
 2. The `DeepLinkParser` returns `DeepLink.organizerRecovery(token)`.
 3. The `GroupCoordinator`, in recovery mode, reads the recovery document (section 13.3.9), which gives the group name and whether this device is already the organizer.
-4. If it already is the organizer, it opens the status screen directly.
+4. If it already is the organizer, it shows "Este grupo já é administrado neste iPhone." and opens the status screen.
 5. If not, it shows the "Recuperar grupo?" alert, with the group name and the warning that the other device will lose access.
 6. On confirmation, it writes the claim batch (section 13.3.10): it transfers administration, creates this device's membership and deletes the previous device's membership.
 7. The app pushes the status screen.
@@ -459,7 +459,8 @@ sequenceDiagram
 **Error paths**
 
 - Nonexistent token: invalid link screen.
-- No internet: connection alert with "Tentar novamente".
+- No internet: connection message with "Tentar novamente" on the recovery step. A retry after a failed claim does not ask for confirmation again.
+- The recovery step is a blank screen behind the alerts. The status screen replaces it in the stack (`NavigationRouting.replaceTop`), so Back leads to the list.
 
 ### 4.11 Group deletion
 
@@ -782,10 +783,10 @@ There is no loading: the screen does not access the network.
 
 **Components**
 
-- Navigation bar: Back ("Grupos") and, on the right, an `info.circle` button labeled "Ver regras do grupo" that shows the filled-in rules and notes in an alert. Next to it, an `ellipsis.circle` button labeled "Opções do grupo" opens a `UIMenu` with "Excluir grupo" (`.destructive` attribute); "Link de recuperação" joins the menu with the recovery flow.
+- Navigation bar: Back ("Grupos") and, on the right, an `info.circle` button labeled "Ver regras do grupo" that shows the filled-in rules and notes in an alert. Next to it, an `ellipsis.circle` button labeled "Opções do grupo" opens a `UIMenu` with "Link de recuperação" (opens the same share sheet as the card) and "Excluir grupo" (`.destructive` attribute).
 - `UICollectionView` as an `insetGrouped` list with a single section:
   - Header: gift symbol in an `accentSoft` circle, "Sorteio feito!", the message "Envie o link de cada pessoa. Só ela vai ver quem tirou." and the list title: the group name in uppercase with "2 de 4 enviados" on the trailing side (sent links over everyone except the organizer).
-  - Recovery card (until saved): cell with title, text and a "Guardar link" button.
+  - Recovery card (until saved): `warningSoft` cell with title, text and an outlined "Guardar link" button. A completed share from the card or the menu marks it saved.
   - Rows: organizer first, then the others in alphabetical order (compared with `localizedStandardCompare`). Each row has the avatar with the initial, the name and the status as secondary text.
     - Organizer row: "Gabriel (você)", "Seu link está pronto" and a filled "Meu sorteio" capsule button.
     - Other rows: "Link não enviado" with an outlined "Enviar" button, "Link enviado" with "Reenviar", or "Já revelou" without a button.
@@ -1612,6 +1613,7 @@ sortix/
 │   │   │   │       ├── GroupStatus/
 │   │   │   │       ├── GroupAccess/
 │   │   │   │       ├── Reveal/
+│   │   │   │       ├── Recovery/
 │   │   │   │       ├── MyWishes/
 │   │   │   │       └── WishForm/
 │   │   │   └── DeepLinks/

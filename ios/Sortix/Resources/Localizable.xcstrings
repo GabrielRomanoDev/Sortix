@@ -1281,6 +1281,18 @@
         }
       }
     },
+    "groupStatus.menu.recoveryLink": {
+      "comment": "Item of the group options menu that shares the recovery link again.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link de recuperação"
+          }
+        }
+      }
+    },
     "groupStatus.organizer.myDraw": {
       "comment": "Button on the organizer's own row that opens their own draw.",
       "extractionState": "manual",
@@ -1313,6 +1325,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Como organizador, você vê só o status. O resultado de cada pessoa fica escondido, inclusive de você."
+          }
+        }
+      }
+    },
+    "groupStatus.recovery.shareMessage": {
+      "comment": "Text shared with the recovery link. %1$@ is the group name; %2$@ is the link.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link de recuperação do amigo secreto “%1$@” no Sortix. Use só se trocar de iPhone e não envie para ninguém: %2$@"
+          }
+        }
+      }
+    },
+    "groupStatus.recoveryCard.action": {
+      "comment": "Button on the recovery card that opens the share sheet with the recovery link.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar link"
+          }
+        }
+      }
+    },
+    "groupStatus.recoveryCard.message": {
+      "comment": "Message of the recovery link card on the status screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se você trocar de iPhone, ele devolve o acesso a este grupo e ao seu sorteio. Não envie para ninguém."
+          }
+        }
+      }
+    },
+    "groupStatus.recoveryCard.title": {
+      "comment": "Title of the card on the status screen that asks the organizer to save the recovery link.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarde seu link de recuperação"
           }
         }
       }

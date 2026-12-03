@@ -253,6 +253,75 @@ final class FirebaseGroupService: GroupServiceProtocol, @unchecked Sendable {
         }
     }
 
+    // MARK: - Recovery
+
+    func previewRecovery(token: RecoveryToken) async throws -> RecoveryPreview {
+        guard AccessTokenGenerator.isWellFormed(token.rawValue) else {
+            throw ServiceError.invalidToken
+        }
+        do {
+            let userID = try await authService.ensureSignedIn()
+            let snapshot = try await firestore.document(FirestorePaths.recoveryToken(token)).getDocument()
+            let recovery = try validRecovery(from: snapshot)
+            return RecoveryPreview(
+                groupID: GroupID(rawValue: recovery.groupId),
+                groupName: recovery.groupName,
+                eventDate: recovery.eventDate.flatMap(CalendarDate.init(isoString:)),
+                isAlreadyOrganizer: recovery.organizerUid == userID.rawValue
+            )
+        } catch {
+            throw FirebaseErrorMapper.serviceError(from: error, operation: .recoveryPreview)
+        }
+    }
+
+    /// One batch, as the rules require: the recovery document and the group change together, this
+    /// device gets the organizer's entry and the previous device loses it (section 13.3.10).
+    func claimGroup(token: RecoveryToken) async throws -> GroupID {
+        guard AccessTokenGenerator.isWellFormed(token.rawValue) else {
+            throw ServiceError.invalidToken
+        }
+        do {
+            let userID = try await authService.ensureSignedIn()
+            // From the server: offline, the batch would wait forever instead of failing.
+            let recoveryReference = firestore.document(FirestorePaths.recoveryToken(token))
+            let recovery = try validRecovery(from: try await recoveryReference.getDocument(source: .server))
+            let groupID = GroupID(rawValue: recovery.groupId)
+            guard recovery.organizerUid != userID.rawValue else { return groupID }
+
+            let membership = MembershipDTO(
+                groupId: recovery.groupId,
+                role: .organizer,
+                groupName: recovery.groupName,
+                eventDate: recovery.eventDate,
+                participantCount: recovery.participantCount,
+                participantToken: recovery.organizerToken,
+                recoveryToken: token.rawValue,
+                expiresAt: recovery.expiresAt
+            )
+            let previousOrganizer = UserID(rawValue: recovery.organizerUid)
+            let groupReference = firestore.document(FirestorePaths.group(groupID))
+            let newMembership = firestore.document(FirestorePaths.membership(of: userID, in: groupID))
+            let oldMembership = firestore.document(FirestorePaths.membership(of: previousOrganizer, in: groupID))
+            let batch = firestore.batch()
+            batch.updateData(["organizerUid": userID.rawValue], forDocument: recoveryReference)
+            batch.updateData(["organizerUid": userID.rawValue], forDocument: groupReference)
+            try batch.setData(from: membership, forDocument: newMembership)
+            batch.deleteDocument(oldMembership)
+            try await batch.commit()
+            return groupID
+        } catch {
+            throw FirebaseErrorMapper.serviceError(from: error, operation: .claimGroup)
+        }
+    }
+
+    /// A missing or expired recovery document is `.linkNotFound` (BR-51).
+    private func validRecovery(from snapshot: DocumentSnapshot) throws -> RecoveryTokenDTO {
+        guard let recovery = try? snapshot.data(as: RecoveryTokenDTO.self), recovery.expiresAt > .now else {
+            throw ServiceError.linkNotFound
+        }
+        return recovery
+    }
+
     // MARK: - Documents
 
     /// Participant, link and draw result of each participant (section 13.3.1, step 3).

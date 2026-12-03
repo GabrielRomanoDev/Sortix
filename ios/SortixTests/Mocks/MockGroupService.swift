@@ -19,10 +19,13 @@ final class MockGroupService: GroupServiceProtocol {
         var requests: [CreateGroupRequest] = []
         var markedLinks: [MarkedLink] = []
         var deletedGroupIDs: [GroupID] = []
+        var claimedTokens: [RecoveryToken] = []
     }
 
     private let groupUpdates: [OrganizerGroup]
     private let observeError: ServiceError?
+    private let previewResult: Result<RecoveryPreview, ServiceError>
+    private let claimResult: Result<GroupID, ServiceError>
     // A lock keeps the mock `Sendable`, as the protocol requires, while it stores calls.
     private let lockedState: OSAllocatedUnfairLock<State>
 
@@ -31,10 +34,14 @@ final class MockGroupService: GroupServiceProtocol {
         groupUpdates: [OrganizerGroup] = [],
         observeError: ServiceError? = nil,
         markResults: [Result<Void, ServiceError>] = [.success(())],
-        deleteResults: [Result<Void, ServiceError>] = [.success(())]
+        deleteResults: [Result<Void, ServiceError>] = [.success(())],
+        previewResult: Result<RecoveryPreview, ServiceError> = .failure(.linkNotFound),
+        claimResult: Result<GroupID, ServiceError> = .failure(.network)
     ) {
         self.groupUpdates = groupUpdates
         self.observeError = observeError
+        self.previewResult = previewResult
+        self.claimResult = claimResult
         lockedState = OSAllocatedUnfairLock(
             initialState: State(results: results, markResults: markResults, deleteResults: deleteResults)
         )
@@ -90,6 +97,20 @@ final class MockGroupService: GroupServiceProtocol {
             return Self.next(from: &state.deleteResults)
         }
         try result.get()
+    }
+
+    /// Every call to `claimGroup`, including the failed ones.
+    var claimedTokens: [RecoveryToken] {
+        lockedState.withLock { $0.claimedTokens }
+    }
+
+    func previewRecovery(token: RecoveryToken) async throws -> RecoveryPreview {
+        try previewResult.get()
+    }
+
+    func claimGroup(token: RecoveryToken) async throws -> GroupID {
+        lockedState.withLock { $0.claimedTokens.append(token) }
+        return try claimResult.get()
     }
 
     private static func next(from results: inout [Result<Void, ServiceError>]) -> Result<Void, ServiceError> {

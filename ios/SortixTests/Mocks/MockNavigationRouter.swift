@@ -28,6 +28,14 @@ final class MockNavigationRouter: NavigationRouting {
         popHandlers.removeValue(forKey: ObjectIdentifier(top))?()
     }
 
+    func replaceTop(with viewController: UIViewController, animated: Bool, onPop: (() -> Void)?) {
+        if let top = pushedViewControllers.popLast() {
+            popHandlers[ObjectIdentifier(top)] = nil
+        }
+        pushedViewControllers.append(viewController)
+        popHandlers[ObjectIdentifier(viewController)] = onPop
+    }
+
     func popToRoot(animated: Bool) {
         pushedViewControllers = []
     }

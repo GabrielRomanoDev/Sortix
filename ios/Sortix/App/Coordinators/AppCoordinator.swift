@@ -59,9 +59,8 @@ final class AppCoordinator: Coordinator {
         switch link {
         case .participantAccess(let token):
             startGroupFlow(mode: .participant(token), animated: true)
-        case .organizerRecovery:
-            // TODO(recovery): start GroupCoordinator(.recovery(token)) with the recovery stage.
-            break
+        case .organizerRecovery(let token):
+            startGroupFlow(mode: .recovery(token), animated: true)
         case .invalid:
             router.push(InvalidLinkViewController(), animated: true, onPop: nil)
         }

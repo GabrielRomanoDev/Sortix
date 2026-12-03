@@ -46,6 +46,16 @@ struct AppCoordinatorTests {
         #expect(coordinator.childCoordinators.isEmpty)
     }
 
+    @Test func recoveryLinkStartsTheRecovery() throws {
+        let router = MockNavigationRouter()
+        let coordinator = makeStartedCoordinator(router: router)
+
+        coordinator.handle(url: try #require(URL(string: "https://sortixamigosecreto.com.br/r/\(token)")))
+
+        #expect(router.pushedViewControllers.first is RecoveryViewController)
+        #expect(coordinator.childCoordinators.count == 1)
+    }
+
     @Test func foreignLinkIsIgnored() throws {
         let router = MockNavigationRouter()
         let coordinator = makeStartedCoordinator(router: router)

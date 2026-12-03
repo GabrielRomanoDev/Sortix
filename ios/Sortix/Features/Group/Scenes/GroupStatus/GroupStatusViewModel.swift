@@ -28,6 +28,7 @@ final class GroupStatusViewModel {
 
     private let groupID: GroupID
     private let groupService: any GroupServiceProtocol
+    private let settingsStore: any LocalSettingsStoreProtocol
     private let linkBuilder: LinkBuilder
     private let crashReporter: any CrashReporterProtocol
     private let calendar: Calendar
@@ -41,6 +42,7 @@ final class GroupStatusViewModel {
     init(
         groupID: GroupID,
         groupService: any GroupServiceProtocol,
+        settingsStore: any LocalSettingsStoreProtocol,
         linkBuilder: LinkBuilder,
         crashReporter: any CrashReporterProtocol,
         calendar: Calendar,
@@ -48,6 +50,7 @@ final class GroupStatusViewModel {
     ) {
         self.groupID = groupID
         self.groupService = groupService
+        self.settingsStore = settingsStore
         self.linkBuilder = linkBuilder
         self.crashReporter = crashReporter
         self.calendar = calendar
@@ -96,6 +99,20 @@ final class GroupStatusViewModel {
         }))
     }
 
+    /// "Guardar link" on the recovery card, or "Link de recuperação" in the menu. A completed share
+    /// counts as saved and hides the card for good (BR-46).
+    func didTapSaveRecoveryLink() {
+        guard let group else { return }
+        let message = ShareMessageBuilder.recoveryMessage(
+            groupName: group.name,
+            link: linkBuilder.recoveryLink(for: group.recoveryToken),
+            locale: locale
+        )
+        onNavigation?(.shareLink(message: message, onCompleted: { [weak self] in
+            self?.didSaveRecoveryLink()
+        }))
+    }
+
     /// "OK" in the alert about a send that could not be recorded.
     func didDismissError() {
         state.showsStatusUpdateError = false
@@ -126,6 +143,12 @@ final class GroupStatusViewModel {
         state.deletionError = nil
         updateState(state)
         startObserving()
+    }
+
+    private func didSaveRecoveryLink() {
+        settingsStore.markRecoveryLinkSaved(for: groupID)
+        state.showsRecoveryCard = false
+        updateState(state)
     }
 
     // MARK: - Deleting
@@ -177,6 +200,7 @@ final class GroupStatusViewModel {
         state.groupName = group.name
         state.ruleItems = GroupRuleItem.items(for: group.rules, locale: locale, calendar: calendar)
         state.notes = group.rules.notes
+        state.showsRecoveryCard = !settingsStore.isRecoveryLinkSaved(for: groupID)
         state.participants = makeItems(for: group)
         updateState(state)
     }

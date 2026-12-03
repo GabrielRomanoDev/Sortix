@@ -13,6 +13,9 @@ protocol NavigationRouting: AnyObject {
     func push(_ viewController: UIViewController, animated: Bool, onPop: (() -> Void)?)
     /// Removes the top screen. Its `onPop` runs, as with the Back button.
     func pop(animated: Bool)
+    /// Swaps the top screen for another one, without running the old screen's `onPop`. Used when a
+    /// flow's first step gives way to its real first screen, such as the recovery opening the status.
+    func replaceTop(with viewController: UIViewController, animated: Bool, onPop: (() -> Void)?)
     func popToRoot(animated: Bool)
     func present(_ viewController: UIViewController, animated: Bool)
     func dismiss(animated: Bool, completion: (() -> Void)?)

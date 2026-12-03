@@ -35,6 +35,10 @@ final class GroupCoordinator: Coordinator {
             router.push(makeGroupAccessScene(for: token), animated: animatesStart) { [weak self] in
                 self?.onFinish?()
             }
+        case .recovery(let token):
+            router.push(makeRecoveryScene(for: token), animated: animatesStart) { [weak self] in
+                self?.onFinish?()
+            }
         }
     }
 
@@ -44,6 +48,7 @@ final class GroupCoordinator: Coordinator {
         let viewModel = GroupStatusViewModel(
             groupID: groupID,
             groupService: dependencies.groupService,
+            settingsStore: dependencies.settingsStore,
             linkBuilder: dependencies.linkBuilder,
             crashReporter: dependencies.crashReporter,
             calendar: .autoupdatingCurrent,
@@ -81,6 +86,18 @@ final class GroupCoordinator: Coordinator {
             self?.handle(navigation)
         }
         return RevealViewController(viewModel: viewModel)
+    }
+
+    private func makeRecoveryScene(for token: RecoveryToken) -> UIViewController {
+        let viewModel = RecoveryViewModel(
+            token: token,
+            groupService: dependencies.groupService,
+            crashReporter: dependencies.crashReporter
+        )
+        viewModel.onNavigation = { [weak self] navigation in
+            self?.handle(navigation)
+        }
+        return RecoveryViewController(viewModel: viewModel)
     }
 
     private func makeMyWishesScene(for token: AccessToken) -> UIViewController {
@@ -122,6 +139,18 @@ final class GroupCoordinator: Coordinator {
         case .openMyDraw(let token):
             router.push(makeGroupAccessScene(for: token), animated: true, onPop: nil)
         case .close:
+            router.pop(animated: true)
+        }
+    }
+
+    private func handle(_ navigation: RecoveryViewModel.Navigation) {
+        switch navigation {
+        case .openStatus(let groupID):
+            // The status takes the recovery step's place, so Back leads to the list.
+            router.replaceTop(with: makeGroupStatusScene(for: groupID), animated: true) { [weak self] in
+                self?.onFinish?()
+            }
+        case .cancel:
             router.pop(animated: true)
         }
     }

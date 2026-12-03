@@ -1,6 +1,4 @@
 /// Writes and reads the organizer's groups.
-///
-/// Recovery joins this protocol with its stage (section 6.5 of the specification).
 protocol GroupServiceProtocol: Sendable {
     /// Writes the group, checking the draw first (BR-23). Calling it again with the same request
     /// after a failure is safe (BR-26).
@@ -17,4 +15,12 @@ protocol GroupServiceProtocol: Sendable {
     /// Deletes the group and everything it owns, including this device's membership (BR-50).
     /// Calling it again after a failure is safe.
     func deleteGroup(_ group: OrganizerGroup) async throws
+
+    /// Reads the recovery link to confirm with the group name (section 13.3.9). Fails with
+    /// `.invalidToken`, `.linkNotFound` or `.network`.
+    func previewRecovery(token: RecoveryToken) async throws -> RecoveryPreview
+
+    /// Makes this device the organizer and removes the previous device's entry (BR-47, section
+    /// 13.3.10). Does nothing when this device already is the organizer.
+    func claimGroup(token: RecoveryToken) async throws -> GroupID
 }

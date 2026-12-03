@@ -48,6 +48,21 @@ struct GroupCoordinatorTests {
         #expect(finishCount == 1)
     }
 
+    @Test func recoveryModePushesTheRecoveryStep() {
+        let router = MockNavigationRouter()
+        let coordinator = GroupCoordinator(
+            mode: .recovery(RecoveryToken(rawValue: "token")),
+            router: router,
+            dependencies: .mock(),
+            animatesStart: true
+        )
+
+        coordinator.start()
+
+        #expect(router.pushedViewControllers.count == 1)
+        #expect(router.pushedViewControllers.first is RecoveryViewController)
+    }
+
     @Test func coordinatorIsReleasedWithItsScenes() {
         expectDeallocation {
             let router = MockNavigationRouter()

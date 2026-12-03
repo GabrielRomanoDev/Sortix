@@ -32,6 +32,15 @@ final class NavigationRouter: NSObject, NavigationRouting {
         navigationController.popViewController(animated: animated)
     }
 
+    func replaceTop(with viewController: UIViewController, animated: Bool, onPop: (() -> Void)?) {
+        var screens = navigationController.viewControllers
+        if let top = screens.popLast() {
+            popHandlers[ObjectIdentifier(top)] = nil
+        }
+        popHandlers[ObjectIdentifier(viewController)] = onPop
+        navigationController.setViewControllers(screens + [viewController], animated: animated)
+    }
+
     func popToRoot(animated: Bool) {
         navigationController.popToRootViewController(animated: animated)
     }

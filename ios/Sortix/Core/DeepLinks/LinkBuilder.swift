@@ -14,4 +14,12 @@ struct LinkBuilder: Sendable {
         }
         return url
     }
+
+    /// `https://<domain>/r/<token>`, the organizer's recovery link (BR-45, flow 4.10).
+    func recoveryLink(for token: RecoveryToken) -> URL {
+        guard let url = URL(string: "https://\(domain)/r/\(token.rawValue)") else {
+            preconditionFailure("Tokens are base64url, so the link is always a valid URL.")
+        }
+        return url
+    }
 }

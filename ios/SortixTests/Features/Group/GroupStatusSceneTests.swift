@@ -15,11 +15,13 @@ struct GroupStatusSceneTests {
 
     private func makeViewModel(
         groupService: MockGroupService = MockGroupService(),
+        settingsStore: MockSettingsStore = MockSettingsStore(),
         crashReporter: MockCrashReporter = MockCrashReporter()
     ) -> GroupStatusViewModel {
         GroupStatusViewModel(
             groupID: groupID,
             groupService: groupService,
+            settingsStore: settingsStore,
             linkBuilder: LinkBuilder(domain: "sortixamigosecreto.com.br"),
             crashReporter: crashReporter,
             calendar: calendar,
@@ -88,6 +90,45 @@ struct GroupStatusSceneTests {
         }
         viewModel.didTapShare(ParticipantID(rawValue: "id-\(name)"))
         return shared
+    }
+
+    // MARK: - Recovery link
+
+    @Test func recoveryCardShowsUntilTheLinkIsSaved() async {
+        let settingsStore = MockSettingsStore()
+        let groupService = MockGroupService(groupUpdates: [family])
+        let viewModel = makeViewModel(groupService: groupService, settingsStore: settingsStore)
+        await load(viewModel)
+        var shared: (message: String, onCompleted: @MainActor () -> Void)?
+        viewModel.onNavigation = { navigation in
+            if case .shareLink(let message, let onCompleted) = navigation {
+                shared = (message, onCompleted)
+            }
+        }
+
+        #expect(viewModel.state.showsRecoveryCard)
+
+        viewModel.didTapSaveRecoveryLink()
+
+        #expect(shared?.message.contains("https://sortixamigosecreto.com.br/r/recovery") == true)
+        #expect(shared?.message.contains("Família 2026") == true)
+        #expect(viewModel.state.showsRecoveryCard)
+
+        shared?.onCompleted()
+
+        #expect(!viewModel.state.showsRecoveryCard)
+        #expect(settingsStore.isRecoveryLinkSaved(for: groupID))
+    }
+
+    @Test func savedRecoveryLinkHidesTheCard() async {
+        let settingsStore = MockSettingsStore()
+        settingsStore.markRecoveryLinkSaved(for: groupID)
+        let groupService = MockGroupService(groupUpdates: [family])
+        let viewModel = makeViewModel(groupService: groupService, settingsStore: settingsStore)
+
+        await load(viewModel)
+
+        #expect(!viewModel.state.showsRecoveryCard)
     }
 
     @Test func sceneIsReleased() {
