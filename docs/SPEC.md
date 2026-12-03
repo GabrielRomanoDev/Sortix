@@ -3324,8 +3324,8 @@ Store-facing values (name, subtitle, keywords) are user-facing texts and stay in
 - [ ] **Privacy policy** at `/privacidade`, covering: what data is collected (typed names, suggestions, anonymous identifier, crash data), purpose (app operation), who processes it (Google Firebase as processor), retention (event date + 60 days or creation + 120 days), deletion by the organizer, absence of tracking and ads, rights under the LGPD (Brazil's data protection law) and contact email. The policy text is user-facing and written in pt-BR.
 - [ ] **Link to the policy inside the app** (the group list's "About" menu), required by guideline 5.1.1.
 - [ ] **Privacy details in App Store Connect**, checked against each Firebase SDK's privacy documentation. Planned conservative declaration: User Content (other content), Identifiers (user ID and device ID) and Diagnostics (crash data), all for app functionality and linked to the user; tracking: no.
-- [ ] **App `PrivacyInfo.xcprivacy`:** `NSPrivacyTracking = false`; `UserDefaults` usage with reason `CA92.1`; collected data types matching the declared ones. The Firebase SDKs ship their own manifests.
-- [ ] **Encryption:** `ITSAppUsesNonExemptEncryption = NO` in Info.plist (standard HTTPS only).
+- [x] **App `PrivacyInfo.xcprivacy`** (`Resources/PrivacyInfo.xcprivacy`): `NSPrivacyTracking = false`; `UserDefaults` usage with reason `CA92.1`; collected data types matching the declared ones. The Firebase SDKs ship their own manifests.
+- [x] **Encryption:** `ITSAppUsesNonExemptEncryption = NO` in Info.plist (standard HTTPS only).
 - [ ] **Account deletion:** does not apply, because the app does not create accounts (guideline 5.1.1(v)). Explain it in the review notes.
 
 ### 17.5 Highest-risk guidelines
