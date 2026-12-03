@@ -168,7 +168,7 @@ Size limits are centralized in `FieldLimits` (app) and `web/js/limits.js` (websi
 - **BR-09** The participant name is required and has 1 to 20 characters.
 - **BR-10** Names cannot repeat within a group. The comparison ignores case, character width and extra spaces, but not accents: "Ana", " ana " and "ANA" are the same name, while "Vó" and "Vô" (or "Ana" and "Aná") are different people.
 - **BR-11** The organizer always takes part. They occupy the first row of the list ("Você"), cannot be removed and must enter their name. The last name used is saved only on the device and comes prefilled in the next group.
-- **BR-12** Participants can come from the contact picker or be typed. Only the contact's name is used; no other data is read or stored.
+- **BR-12** Participants can come from the contact picker or be typed. Only the contact's name and one phone number (the mobile one when there is one, otherwise the first) are used; no other data is read or stored. The phone number follows BR-60.
 - **BR-13** A contact without a name is ignored, with a warning. A contact whose name exceeds 20 characters is added to the list flagged with an error, for the organizer to shorten.
 
 ### 3.3 Restrictions
@@ -197,6 +197,7 @@ Size limits are centralized in `FieldLimits` (app) and `web/js/limits.js` (websi
 - **BR-29** The organizer sends each participant's link through the iOS share sheet. The button stays available after the first send, labeled "Reenviar", until the person reveals.
 - **BR-30** The "Link enviado" status is recorded when the share sheet completes. iOS does not confirm message delivery.
 - **BR-59** The organizer can change the text sent with each link ("Mensagem de envio", section 5.6a). It uses the tokens `{nome}`, `{grupo}` and `{link}`, replaced when sending. A text without `{link}` still gets the link at the end. The text stays only on the organizer's device, applies to all their groups, and the default text is stored as nothing, so a later change to it reaches the device.
+- **BR-60** When a participant came from the contact picker with a number that can be understood, the organizer can send the link straight to that person's WhatsApp. The number becomes the digits `wa.me` expects (country code, area code and number); a number without a country code is understood only on a device set to Brazil, and one that cannot be understood is dropped. Numbers stay only on the organizer's device (`LocalSettingsStore`, by participant ID), are never sent to the server or logged (BR-55), and are removed when the group is deleted. On the status screen, "Enviar" or "Reenviar" for such a person opens the options "WhatsApp" and "Outros apps" (the share sheet). WhatsApp opens through `https://wa.me/<número>?text=<mensagem>`, which shows the WhatsApp page in Safari when the app is not installed; the link counts as sent once it opens, like a completed share sheet (BR-30). Typed participants keep the share sheet only.
 - **BR-31** The organizer's row on the status screen shows "(você)" after the name and the "Meu sorteio" button, without a send button.
 - **BR-32** The access screen shows whose link it is ("Este link é de Bruno. Não é você? Não revele.") and warns that the link is personal.
 - **BR-33** Opening the link never records a reveal. Only tapping "Revelar" does. This prevents WhatsApp link previews or bots from marking "Já revelou".
@@ -627,7 +628,7 @@ There is no loading: the screen does not access the network.
 - Each card has a fixed padding on every side and grows with its content. The first line shows the avatar, the name (or, for the organizer without a name, the hint "Toque para informar seu nome" in the secondary color), "Você" on the right for the organizer and a chevron, all vertically centered. Below, aligned with the name: an error in red, when there is one, and, when there are restrictions, the `nosign` symbol with "Não pode tirar" in `ColorToken.restriction` followed by one `PersonPillView` per person, stacked vertically. Avatar colors follow the position in the group (`avatarColors(at:)`). Tapping anywhere on the card opens that person's detail (screen 3b). Swiping left shows "Remover" (not on the organizer).
 - Bottom: `PrimaryButton` "Revisar e sortear".
 - Restrictions tip (`RestrictionsTipViewController`): the first time the screen appears on the device, a centered white card (30 pt corners) over the dimmed screen, presented by the coordinator with `.overFullScreen` and `.crossDissolve`. It shows an example card (Lucas, "Não pode tirar", Marina and Paulo) with the caption "No sorteio, Lucas nunca vai tirar Marina nem Paulo.", the title "Adicione regras ao sorteio", the text "Toque no nome de um participante para editá-lo e escolher quem ele não pode tirar no sorteio." and the "Entendido" button. "Entendido" closes it and saves `hasSeenRestrictionsTip` in `LocalSettingsStore`, so it does not show again.
-- `CNContactPickerViewController` presented by the coordinator; the ViewController only forwards the chosen name to the ViewModel.
+- `CNContactPickerViewController` presented by the coordinator, which hands the ViewModel the chosen name and phone number (`PickedContact`, BR-12). The ViewModel keeps the number in the draft as `whatsAppNumber` (BR-60); the review saves those numbers on the device once the group is created.
 
 **States**
 
@@ -794,6 +795,7 @@ There is no loading: the screen does not access the network.
     - Other rows: "Link não enviado" with an outlined "Enviar" button, "Link enviado" with "Reenviar", or "Já revelou" without a button.
 - Privacy note pinned to the bottom: lock symbol and "Como organizador, você vê só o status. O resultado de cada pessoa fica escondido, inclusive de você."
 - Real-time updates through a Firestore listener on `groups/{groupId}/participants` (section 13.3.7).
+- Send options for a participant with a WhatsApp number (BR-60): an action sheet titled "Enviar link para Ana" with "WhatsApp", "Outros apps" and "Cancelar".
 - `UIActivityViewController` to send links (a single text item with the link). In `popoverPresentationController`, the source is the navigation view, as a safeguard for iPad compatibility mode.
 
 **States**
@@ -835,6 +837,9 @@ There is no loading: the screen does not access the network.
 | `groupStatus.menu.accessibilityLabel` | Opções do grupo |
 | `groupStatus.menu.recoveryLink` | Link de recuperação (accessibility label of the key button) |
 | `groupStatus.menu.shareMessage` | Mensagem de envio |
+| `groupStatus.sendOptions.title` | Enviar link para %@ |
+| `groupStatus.sendOptions.whatsApp` | WhatsApp |
+| `groupStatus.sendOptions.otherApps` | Outros apps |
 | `groupStatus.menu.delete` | Excluir grupo |
 | `groupStatus.delete.title` | Excluir “%@”? |
 | `groupStatus.delete.message` | Os links enviados deixarão de funcionar. Essa ação não pode ser desfeita. |
@@ -851,6 +856,7 @@ There is no loading: the screen does not access the network.
 **Navigation**
 
 - "Mensagem de envio" → screen 5.6a in a large sheet.
+- "Enviar" or "Reenviar" → share sheet, or the send options when the person has a WhatsApp number (BR-60); "WhatsApp" opens the chat with the message typed.
 - "Meu sorteio" → screen 6 with the organizer's token (read from the organizer's participant document).
 - "Excluir grupo" → confirmation → group deletion (section 13.3.8) → back to the list.
 - Back, or "Voltar para os grupos" after losing access → group list.
@@ -1437,6 +1443,9 @@ protocol LocalSettingsStoreProtocol: AnyObject {
     var shareMessageTemplate: String? { get set }
     func hasSeenRecoveryLink(for groupID: GroupID) -> Bool
     func markRecoveryLinkSeen(for groupID: GroupID)
+    func whatsAppNumber(for participantID: ParticipantID) -> String?
+    func saveWhatsAppNumbers(_ numbers: [ParticipantID: String])
+    func removeWhatsAppNumbers(for participantIDs: [ParticipantID])
 }
 
 protocol CrashReporterProtocol: Sendable {

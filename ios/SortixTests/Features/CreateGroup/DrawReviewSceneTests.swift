@@ -169,6 +169,21 @@ struct DrawReviewSceneTests {
         #expect(!store.isCreatingGroup)
     }
 
+    @Test func drawKeepsTheWhatsAppNumbersOnlyOnTheDevice() async throws {
+        let store = makeStore()
+        store.draft.participants[1].whatsAppNumber = "5511987654321"
+        let groupService = MockGroupService()
+        let settingsStore = MockSettingsStore()
+        let viewModel = makeViewModel(store: store, groupService: groupService, settingsStore: settingsStore)
+
+        await open(viewModel)
+        await draw(viewModel)
+
+        #expect(settingsStore.whatsAppNumbers == [ana: "5511987654321"])
+        let request = try #require(groupService.requests.first)
+        #expect(!String(describing: request).contains("5511987654321"))
+    }
+
     @Test func requestHasUniqueTokensAndTheExpiration() async throws {
         let groupService = MockGroupService()
         let viewModel = makeViewModel(groupService: groupService)

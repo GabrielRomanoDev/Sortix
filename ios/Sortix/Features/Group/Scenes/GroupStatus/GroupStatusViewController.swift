@@ -218,12 +218,35 @@ final class GroupStatusViewController: UIViewController {
     private func didTapAction(on item: GroupStatusItem) {
         if item.status == .organizer {
             viewModel.didTapMyDraw()
+        } else if item.hasWhatsApp {
+            presentSendOptions(for: item)
         } else {
             viewModel.didTapShare(item.id)
         }
     }
 
     // MARK: - Alerts
+
+    /// "WhatsApp" or "Outros apps" for a person picked from the address book (BR-60).
+    private func presentSendOptions(for item: GroupStatusItem) {
+        let sheet = UIAlertController(
+            title: String(localized: .groupStatusSendOptionsTitle(item.name)),
+            message: nil,
+            preferredStyle: .actionSheet
+        )
+        let whatsAppTitle = String(localized: .groupStatusSendOptionsWhatsApp)
+        sheet.addAction(UIAlertAction(title: whatsAppTitle, style: .default) { [weak self] _ in
+            self?.viewModel.didTapShareOnWhatsApp(item.id)
+        })
+        let otherAppsTitle = String(localized: .groupStatusSendOptionsOtherApps)
+        sheet.addAction(UIAlertAction(title: otherAppsTitle, style: .default) { [weak self] _ in
+            self?.viewModel.didTapShare(item.id)
+        })
+        sheet.addAction(UIAlertAction(title: String(localized: .commonActionCancel), style: .cancel))
+        // A safeguard for iPad compatibility mode, like the share sheet.
+        sheet.popoverPresentationController?.sourceView = view
+        present(sheet, animated: true)
+    }
 
     private func presentRules() {
         var lines = shownState.ruleItems.map { rule in

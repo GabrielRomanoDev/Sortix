@@ -14,4 +14,6 @@ struct GroupStatusItem: Equatable {
     let status: Status
     /// Position in the list, used to pick the avatar colors.
     let colorIndex: Int
+    /// Whether the link can go straight to the person's WhatsApp (BR-60).
+    var hasWhatsApp = false
 }

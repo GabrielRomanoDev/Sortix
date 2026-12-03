@@ -7,9 +7,8 @@ import Foundation
 final class ParticipantsViewModel {
     enum Navigation {
         case openParticipant(ParticipantID)
-        /// The coordinator shows the contact picker and calls `onPicked` with the contact's name,
-        /// or with `nil` when the contact has no name.
-        case pickContact(onPicked: @MainActor (String?) -> Void)
+        /// The coordinator shows the contact picker and calls `onPicked` with the contact.
+        case pickContact(onPicked: @MainActor (PickedContact) -> Void)
         /// The coordinator shows the popup that teaches how to add restrictions and calls
         /// `onConfirm` when the person taps "Entendido".
         case showRestrictionsTip(onConfirm: @MainActor () -> Void)
@@ -63,21 +62,25 @@ final class ParticipantsViewModel {
 
     func didTapAddFromContacts() {
         guard canAddMore else { return }
-        onNavigation?(.pickContact(onPicked: { [weak self] name in
-            self?.didPickContact(named: name)
+        onNavigation?(.pickContact(onPicked: { [weak self] contact in
+            self?.didPick(contact)
         }))
     }
 
     /// A contact's name longer than the limit is still added, flagged for the organizer to
-    /// shorten (BR-13).
-    private func didPickContact(named name: String?) {
-        let trimmedName = name?.trimmed ?? ""
+    /// shorten (BR-13). Its phone number becomes the WhatsApp number when it can be understood
+    /// (BR-60).
+    private func didPick(_ contact: PickedContact) {
+        let trimmedName = contact.name?.trimmed ?? ""
         if trimmedName.isEmpty {
             addError = .contactWithoutName
         } else if let error = validateNewName(trimmedName, allowsLongName: true) {
             addError = error
         } else {
-            append(trimmedName)
+            let whatsAppNumber = contact.phoneNumber.flatMap { phoneNumber in
+                WhatsAppNumberNormalizer.normalize(phoneNumber, region: locale.region?.identifier)
+            }
+            append(trimmedName, whatsAppNumber: whatsAppNumber)
         }
         updateState(makeState())
     }
@@ -134,11 +137,12 @@ final class ParticipantsViewModel {
         return isDuplicated ? .duplicate : nil
     }
 
-    private func append(_ name: String) {
+    private func append(_ name: String, whatsAppNumber: String? = nil) {
         let participant = ParticipantDraft(
             id: ParticipantID(rawValue: UUID().uuidString.lowercased()),
             name: name,
-            isOrganizer: false
+            isOrganizer: false,
+            whatsAppNumber: whatsAppNumber
         )
         draftStore.draft.participants.append(participant)
         addError = nil

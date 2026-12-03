@@ -128,11 +128,20 @@ final class DrawReviewViewModel {
         do {
             let createdGroup = try await groupService.createGroup(request)
             settingsStore.lastOrganizerName = request.organizer?.name
+            settingsStore.saveWhatsAppNumbers(whatsAppNumbers())
             draftStore.isCreatingGroup = false
             onNavigation?(.created(createdGroup.groupID))
         } catch {
             handleCreateError(ServiceError(error))
         }
+    }
+
+    /// The numbers picked from the address book, kept only on this device (BR-60).
+    private func whatsAppNumbers() -> [ParticipantID: String] {
+        let pairs = draftStore.draft.participants.compactMap { participant in
+            participant.whatsAppNumber.map { (participant.id, $0) }
+        }
+        return Dictionary(uniqueKeysWithValues: pairs)
     }
 
     /// Returns `nil` when the draw turned out impossible, which the state then shows.

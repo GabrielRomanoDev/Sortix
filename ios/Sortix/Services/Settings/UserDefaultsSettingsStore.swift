@@ -2,8 +2,8 @@ import Foundation
 
 /// Stores the local preferences in `UserDefaults`.
 ///
-/// Only the organizer's own name, the share text template, group IDs and seen tips are kept here,
-/// never tokens (BR-55).
+/// Only the organizer's own name, the share text template, group IDs, seen tips and the WhatsApp
+/// numbers of contacts picked by the organizer are kept here, never tokens (BR-55, BR-60).
 @MainActor
 final class UserDefaultsSettingsStore: LocalSettingsStoreProtocol {
     private enum Key {
@@ -11,6 +11,7 @@ final class UserDefaultsSettingsStore: LocalSettingsStoreProtocol {
         static let savedRecoveryLinkGroupIDs = "savedRecoveryLinkGroupIDs"
         static let hasSeenRestrictionsTip = "hasSeenRestrictionsTip"
         static let shareMessageTemplate = "shareMessageTemplate"
+        static let whatsAppNumbers = "whatsAppNumbers"
     }
 
     private let defaults: UserDefaults
@@ -44,6 +45,32 @@ final class UserDefaultsSettingsStore: LocalSettingsStoreProtocol {
         guard !groupIDs.contains(groupID.rawValue) else { return }
         groupIDs.append(groupID.rawValue)
         defaults.set(groupIDs, forKey: Key.savedRecoveryLinkGroupIDs)
+    }
+
+    func whatsAppNumber(for participantID: ParticipantID) -> String? {
+        savedWhatsAppNumbers()[participantID.rawValue]
+    }
+
+    func saveWhatsAppNumbers(_ numbers: [ParticipantID: String]) {
+        guard !numbers.isEmpty else { return }
+        var savedNumbers = savedWhatsAppNumbers()
+        for (participantID, number) in numbers {
+            savedNumbers[participantID.rawValue] = number
+        }
+        defaults.set(savedNumbers, forKey: Key.whatsAppNumbers)
+    }
+
+    func removeWhatsAppNumbers(for participantIDs: [ParticipantID]) {
+        var savedNumbers = savedWhatsAppNumbers()
+        let count = savedNumbers.count
+        participantIDs.forEach { savedNumbers[$0.rawValue] = nil }
+        guard savedNumbers.count != count else { return }
+        defaults.set(savedNumbers, forKey: Key.whatsAppNumbers)
+    }
+
+    /// Keyed by participant ID.
+    private func savedWhatsAppNumbers() -> [String: String] {
+        defaults.dictionary(forKey: Key.whatsAppNumbers) as? [String: String] ?? [:]
     }
 
     private func savedRecoveryLinkGroupIDs() -> [String] {

@@ -161,6 +161,8 @@ final class GroupCoordinator: Coordinator {
         switch navigation {
         case .shareLink(let message, let onCompleted):
             presentShareSheet(with: message, onCompleted: onCompleted)
+        case .openWhatsApp(let url, let onOpened):
+            openWhatsApp(url, onOpened: onOpened)
         case .openMyDraw(let token):
             router.push(makeGroupAccessScene(for: token), animated: true, onPop: nil)
         case .editShareMessage:
@@ -234,6 +236,14 @@ final class GroupCoordinator: Coordinator {
         let safari = SFSafariViewController(url: url)
         safari.preferredControlTintColor = ColorToken.accent
         router.present(safari, animated: true)
+    }
+
+    /// `wa.me` opens WhatsApp when it is installed, otherwise its page in Safari (BR-60).
+    private func openWhatsApp(_ url: URL, onOpened: @escaping @MainActor () -> Void) {
+        UIApplication.shared.open(url) { opened in
+            guard opened else { return }
+            onOpened()
+        }
     }
 
     /// A single text item that already contains the link (flow 4.4). iOS does not confirm delivery,

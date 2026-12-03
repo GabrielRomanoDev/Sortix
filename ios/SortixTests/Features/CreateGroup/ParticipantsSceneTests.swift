@@ -60,7 +60,7 @@ struct ParticipantsSceneTests {
 
     @Test func duplicatedContactNameIsNotAdded() {
         let viewModel = makeViewModel()
-        var onPicked: (@MainActor (String?) -> Void)?
+        var onPicked: (@MainActor (PickedContact) -> Void)?
         viewModel.onNavigation = { navigation in
             if case .pickContact(let callback) = navigation {
                 onPicked = callback
@@ -70,10 +70,31 @@ struct ParticipantsSceneTests {
         add("Ana", to: viewModel)
 
         viewModel.didTapAddFromContacts()
-        onPicked?("ANA")
+        onPicked?(PickedContact(name: "ANA", phoneNumber: nil))
 
         #expect(viewModel.state.participants.count == 1)
         #expect(viewModel.state.addError == .duplicate)
+    }
+
+    @Test func contactPhoneBecomesTheWhatsAppNumber() {
+        let store = CreateGroupDraftStore()
+        let viewModel = makeViewModel(store: store)
+        var onPicked: (@MainActor (PickedContact) -> Void)?
+        viewModel.onNavigation = { navigation in
+            if case .pickContact(let callback) = navigation {
+                onPicked = callback
+            }
+        }
+        viewModel.viewDidLoad()
+
+        viewModel.didTapAddFromContacts()
+        onPicked?(PickedContact(name: "Ana", phoneNumber: "(11) 98765-4321"))
+        viewModel.didTapAddFromContacts()
+        onPicked?(PickedContact(name: "Bruno", phoneNumber: "123"))
+        add("Carla", to: viewModel)
+
+        let numbers = store.draft.participants.filter { !$0.isOrganizer }.map(\.whatsAppNumber)
+        #expect(numbers == ["5511987654321", nil, nil])
     }
 
     @Test func typingClearsTheAddError() {
@@ -239,7 +260,7 @@ struct ParticipantsSceneTests {
 
     @Test func contactNameIsAddedEvenWhenTooLong() {
         let viewModel = makeViewModel()
-        var onPicked: (@MainActor (String?) -> Void)?
+        var onPicked: (@MainActor (PickedContact) -> Void)?
         viewModel.onNavigation = { navigation in
             if case .pickContact(let callback) = navigation {
                 onPicked = callback
@@ -248,14 +269,14 @@ struct ParticipantsSceneTests {
         viewModel.viewDidLoad()
 
         viewModel.didTapAddFromContacts()
-        onPicked?("Maria Aparecida dos Santos Oliveira")
+        onPicked?(PickedContact(name: "Maria Aparecida dos Santos Oliveira", phoneNumber: nil))
 
         #expect(viewModel.state.participants.first?.error == .tooLong(limit: FieldLimits.participantName))
     }
 
     @Test func contactWithoutNameShowsAWarning() {
         let viewModel = makeViewModel()
-        var onPicked: (@MainActor (String?) -> Void)?
+        var onPicked: (@MainActor (PickedContact) -> Void)?
         viewModel.onNavigation = { navigation in
             if case .pickContact(let callback) = navigation {
                 onPicked = callback
@@ -264,7 +285,7 @@ struct ParticipantsSceneTests {
         viewModel.viewDidLoad()
 
         viewModel.didTapAddFromContacts()
-        onPicked?(nil)
+        onPicked?(PickedContact(name: nil, phoneNumber: "(11) 98765-4321"))
 
         #expect(viewModel.state.participants.isEmpty)
         #expect(viewModel.state.addError == .contactWithoutName)

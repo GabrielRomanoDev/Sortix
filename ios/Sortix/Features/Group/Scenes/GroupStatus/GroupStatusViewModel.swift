@@ -9,6 +9,9 @@ final class GroupStatusViewModel {
     enum Navigation {
         /// Presents the share sheet with the text. `onCompleted` runs only when sharing completes.
         case shareLink(message: String, onCompleted: @MainActor () -> Void)
+        /// Opens a WhatsApp chat with the person and the message typed. `onOpened` runs only when
+        /// WhatsApp (or the `wa.me` page) opens (BR-60).
+        case openWhatsApp(URL, onOpened: @MainActor () -> Void)
         /// The organizer's own access screen, with their token.
         case openMyDraw(AccessToken)
         /// Back to the group list.
@@ -85,20 +88,26 @@ final class GroupStatusViewModel {
         onNavigation?(.openMyDraw(organizer.token))
     }
 
+    /// "Enviar" or "Reenviar", or "Outros apps" when the person also has WhatsApp.
     func didTapShare(_ participantID: ParticipantID) {
-        guard
-            let group,
-            let participant = group.participants.first(where: { $0.id == participantID }),
-            !participant.isOrganizer
-        else { return }
-        let message = ShareMessageBuilder.participantMessage(
-            name: participant.name,
-            groupName: group.name,
-            link: linkBuilder.participantLink(for: participant.token),
-            template: settingsStore.shareMessageTemplate,
-            locale: locale
-        )
+        guard let message = shareMessage(for: participantID) else { return }
         onNavigation?(.shareLink(message: message, onCompleted: { [weak self] in
+            self?.didCompleteShare(of: participantID)
+        }))
+    }
+
+    /// "WhatsApp" in the send options. Opening the chat counts as sent, like a completed share
+    /// sheet (BR-30, BR-60).
+    func didTapShareOnWhatsApp(_ participantID: ParticipantID) {
+        guard
+            let number = settingsStore.whatsAppNumber(for: participantID),
+            let message = shareMessage(for: participantID),
+            let url = WhatsAppLinkBuilder.chatLink(number: number, message: message)
+        else {
+            didTapShare(participantID)
+            return
+        }
+        onNavigation?(.openWhatsApp(url, onOpened: { [weak self] in
             self?.didCompleteShare(of: participantID)
         }))
     }
@@ -141,9 +150,10 @@ final class GroupStatusViewModel {
         state.isDeleting = true
         state.deletionError = nil
         updateState(state)
-        deletionTask = Task { [weak self, groupService] in
+        deletionTask = Task { [weak self, groupService, settingsStore] in
             do {
                 try await groupService.deleteGroup(group)
+                settingsStore.removeWhatsAppNumbers(for: group.participants.map(\.id))
                 self?.onNavigation?(.close)
             } catch {
                 self?.didFailToDelete(ServiceError(error))
@@ -230,6 +240,21 @@ final class GroupStatusViewModel {
 
     // MARK: - Sending
 
+    private func shareMessage(for participantID: ParticipantID) -> String? {
+        guard
+            let group,
+            let participant = group.participants.first(where: { $0.id == participantID }),
+            !participant.isOrganizer
+        else { return nil }
+        return ShareMessageBuilder.participantMessage(
+            name: participant.name,
+            groupName: group.name,
+            link: linkBuilder.participantLink(for: participant.token),
+            template: settingsStore.shareMessageTemplate,
+            locale: locale
+        )
+    }
+
     /// Shows the row as sent right away and records it. The server is tried twice; if both fail,
     /// the row goes back to its previous status and the person is told (flow 4.4).
     private func didCompleteShare(of participantID: ParticipantID) {
@@ -273,7 +298,8 @@ final class GroupStatusViewModel {
                 id: participant.id,
                 name: participant.name,
                 status: status(of: participant),
-                colorIndex: index
+                colorIndex: index,
+                hasWhatsApp: !participant.isOrganizer && settingsStore.whatsAppNumber(for: participant.id) != nil
             )
         }
     }

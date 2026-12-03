@@ -1497,6 +1497,42 @@
         }
       }
     },
+    "groupStatus.sendOptions.otherApps": {
+      "comment": "Send option that opens the share sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outros apps"
+          }
+        }
+      }
+    },
+    "groupStatus.sendOptions.title": {
+      "comment": "Title of the send options for a participant picked from the address book. %@ is the participant's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar link para %@"
+          }
+        }
+      }
+    },
+    "groupStatus.sendOptions.whatsApp": {
+      "comment": "Send option that opens a WhatsApp chat with the participant, with the message typed.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WhatsApp"
+          }
+        }
+      }
+    },
     "groupStatus.share.message": {
       "comment": "Text sent through the share sheet with a participant's personal link. %1$@ is the participant's name; %2$@ is the group name; %3$@ is the link.",
       "extractionState": "manual",

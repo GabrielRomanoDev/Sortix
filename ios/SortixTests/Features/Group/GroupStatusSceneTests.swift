@@ -328,6 +328,44 @@ struct GroupStatusSceneTests {
         #expect(didOpen)
     }
 
+    @Test func whatsAppOpensTheChatAndCountsAsSent() async throws {
+        let settingsStore = MockSettingsStore()
+        settingsStore.whatsAppNumbers = [ParticipantID(rawValue: "id-Ana"): "5511987654321"]
+        let groupService = MockGroupService(groupUpdates: [family])
+        let viewModel = makeViewModel(groupService: groupService, settingsStore: settingsStore)
+        await load(viewModel)
+        var opened: (url: URL, onOpened: @MainActor () -> Void)?
+        viewModel.onNavigation = { navigation in
+            if case .openWhatsApp(let url, let onOpened) = navigation {
+                opened = (url, onOpened)
+            }
+        }
+
+        #expect(viewModel.state.participants.filter(\.hasWhatsApp).map(\.name) == ["Ana"])
+        viewModel.didTapShareOnWhatsApp(ParticipantID(rawValue: "id-Ana"))
+
+        let chat = try #require(opened)
+        #expect(chat.url.absoluteString.hasPrefix("https://wa.me/5511987654321?text="))
+        #expect(chat.url.absoluteString.contains("token-Ana"))
+        chat.onOpened()
+        #expect(status(of: "Ana", in: viewModel) == .shared)
+    }
+
+    @Test func whatsAppWithoutANumberFallsBackToTheShareSheet() async {
+        let viewModel = makeViewModel(groupService: MockGroupService(groupUpdates: [family]))
+        await load(viewModel)
+        var message: String?
+        viewModel.onNavigation = { navigation in
+            if case .shareLink(let text, _) = navigation {
+                message = text
+            }
+        }
+
+        viewModel.didTapShareOnWhatsApp(ParticipantID(rawValue: "id-Ana"))
+
+        #expect(message?.contains("token-Ana") == true)
+    }
+
     @Test func cancelledShareChangesNothing() async {
         let groupService = MockGroupService(groupUpdates: [family])
         let viewModel = makeViewModel(groupService: groupService)
@@ -434,6 +472,22 @@ struct GroupStatusSceneTests {
         await viewModel.deletionTask?.value
         #expect(groupService.deletedGroupIDs == [groupID])
         #expect(didClose)
+    }
+
+    @Test func deletionForgetsTheWhatsAppNumbers() async {
+        let settingsStore = MockSettingsStore()
+        let other = ParticipantID(rawValue: "other-group")
+        settingsStore.whatsAppNumbers = [ParticipantID(rawValue: "id-Ana"): "5511987654321", other: "5511912345678"]
+        let viewModel = makeViewModel(
+            groupService: MockGroupService(groupUpdates: [family]),
+            settingsStore: settingsStore
+        )
+        await load(viewModel)
+
+        viewModel.didConfirmDelete()
+        await viewModel.deletionTask?.value
+
+        #expect(settingsStore.whatsAppNumbers == [other: "5511912345678"])
     }
 
     @Test func networkFailureOffersRetryAndTheRetryDeletesAgain() async {

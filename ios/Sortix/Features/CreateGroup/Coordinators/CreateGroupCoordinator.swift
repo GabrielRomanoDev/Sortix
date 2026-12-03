@@ -22,7 +22,7 @@ final class CreateGroupCoordinator: NSObject, Coordinator {
     private let dependencies: AppDependencies
     private let draftStore = CreateGroupDraftStore()
     /// Waits for the contact picker's answer.
-    private var onContactPicked: (@MainActor (String?) -> Void)?
+    private var onContactPicked: (@MainActor (PickedContact) -> Void)?
 
     /// - Parameters:
     ///   - router: The flow's own navigation, shown inside the modal.
@@ -142,7 +142,7 @@ final class CreateGroupCoordinator: NSObject, Coordinator {
         router.push(makeParticipantsScene(), animated: true, onPop: nil)
     }
 
-    private func presentContactPicker(onPicked: @escaping @MainActor (String?) -> Void) {
+    private func presentContactPicker(onPicked: @escaping @MainActor (PickedContact) -> Void) {
         onContactPicked = onPicked
         let picker = CNContactPickerViewController()
         picker.delegate = self
@@ -218,14 +218,23 @@ extension CreateGroupCoordinator: UIAdaptivePresentationControllerDelegate {
 // MARK: - Contact picker
 
 extension CreateGroupCoordinator: @preconcurrency CNContactPickerDelegate {
-    /// Only the contact's name is read; nothing else is kept (BR-12).
+    /// Only the contact's name and one phone number are read; nothing else is kept (BR-12).
     func contactPicker(_ picker: CNContactPickerViewController, didSelect contact: CNContact) {
         let name = CNContactFormatter.string(from: contact, style: .fullName)
-        onContactPicked?(name)
+        onContactPicked?(PickedContact(name: name, phoneNumber: preferredPhoneNumber(of: contact)))
         onContactPicked = nil
     }
 
     func contactPickerDidCancel(_ picker: CNContactPickerViewController) {
         onContactPicked = nil
+    }
+
+    /// The mobile number when there is one, since WhatsApp usually runs on it.
+    private func preferredPhoneNumber(of contact: CNContact) -> String? {
+        guard contact.isKeyAvailable(CNContactPhoneNumbersKey) else { return nil }
+        let mobileLabels: Set<String> = [CNLabelPhoneNumberMobile, CNLabelPhoneNumberiPhone]
+        let numbers = contact.phoneNumbers
+        let mobile = numbers.first { mobileLabels.contains($0.label ?? "") }
+        return (mobile ?? numbers.first)?.value.stringValue
     }
 }
