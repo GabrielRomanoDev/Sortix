@@ -105,12 +105,7 @@ final class WishCardView: UIView {
         configuration.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(textStyle: .footnote)
         configuration.baseForegroundColor = ColorToken.accent
         configuration.contentInsets = .zero
-        let font = TypographyToken.subheadline
-        configuration.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
-            var attributes = attributes
-            attributes.font = font
-            return attributes
-        }
+        configuration.titleTextAttributesTransformer = TypographyToken.titleTransformer { TypographyToken.subheadline }
         linkButton.configuration = configuration
         linkButton.contentHorizontalAlignment = .leading
         linkButton.accessibilityTraits = .link

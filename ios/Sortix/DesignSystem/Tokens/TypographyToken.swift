@@ -29,6 +29,19 @@ enum TypographyToken {
     /// 48 pt heavy. Name of the drawn person on the reveal screen.
     static var revealName: UIFont { scaled(48, .heavy, .largeTitle) }
 
+    /// Title font for `UIButton.Configuration`. The font is read again on every configuration
+    /// update, so button titles follow a text size change while the app is open.
+    static func titleTransformer(
+        _ font: @escaping @MainActor () -> UIFont
+    ) -> UIConfigurationTextAttributesTransformer {
+        UIConfigurationTextAttributesTransformer { attributes in
+            var attributes = attributes
+            // UIKit runs configuration updates on the main thread.
+            attributes.font = MainActor.assumeIsolated { font() }
+            return attributes
+        }
+    }
+
     private static func scaled(_ size: CGFloat, _ weight: UIFont.Weight, _ style: UIFont.TextStyle) -> UIFont {
         UIFontMetrics(forTextStyle: style).scaledFont(for: .systemFont(ofSize: size, weight: weight))
     }

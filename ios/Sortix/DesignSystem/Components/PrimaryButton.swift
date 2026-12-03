@@ -67,12 +67,7 @@ final class PrimaryButton: UIButton {
         }
         configuration.cornerStyle = .fixed
         configuration.background.cornerRadius = RadiusToken.button
-        let font = TypographyToken.headline
-        configuration.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
-            var attributes = attributes
-            attributes.font = font
-            return attributes
-        }
+        configuration.titleTextAttributesTransformer = TypographyToken.titleTransformer { TypographyToken.headline }
         return configuration
     }
 }

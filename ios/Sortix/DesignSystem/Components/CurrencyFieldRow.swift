@@ -75,9 +75,7 @@ final class CurrencyFieldRow: UIView {
     }
 
     private func setUpLayout() {
-        let stack = UIStackView(arrangedSubviews: [titleLabel, textField])
-        stack.spacing = SpacingToken.small
-        stack.alignment = .center
+        let stack = AdaptiveStackView(arrangedSubviews: [titleLabel, textField], spacing: SpacingToken.small)
 
         let verticalStack = UIStackView(arrangedSubviews: [stack, errorLabel])
         verticalStack.axis = .vertical

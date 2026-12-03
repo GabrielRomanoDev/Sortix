@@ -68,9 +68,7 @@ final class DatePickerRow: UIView {
     }
 
     private func setUpLayout() {
-        let fieldStack = UIStackView(arrangedSubviews: [titleLabel, datePicker])
-        fieldStack.spacing = SpacingToken.small
-        fieldStack.alignment = .center
+        let fieldStack = AdaptiveStackView(arrangedSubviews: [titleLabel, datePicker], spacing: SpacingToken.small)
 
         let stack = UIStackView(arrangedSubviews: [fieldStack, errorLabel])
         stack.axis = .vertical

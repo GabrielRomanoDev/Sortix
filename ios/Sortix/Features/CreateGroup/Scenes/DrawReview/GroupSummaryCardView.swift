@@ -104,12 +104,7 @@ final class GroupSummaryCardView: UIView {
             bottom: SpacingToken.xSmall,
             trailing: 0
         )
-        let font = TypographyToken.subheadline
-        configuration.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
-            var attributes = attributes
-            attributes.font = font
-            return attributes
-        }
+        configuration.titleTextAttributesTransformer = TypographyToken.titleTransformer { TypographyToken.subheadline }
         editButton.configuration = configuration
         editButton.addAction(UIAction { _ in onEdit() }, for: .primaryActionTriggered)
         editButton.setContentHuggingPriority(.required, for: .horizontal)

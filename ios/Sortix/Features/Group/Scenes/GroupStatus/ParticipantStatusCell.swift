@@ -116,12 +116,7 @@ final class ParticipantStatusCell: UICollectionViewListCell {
             bottom: SpacingToken.xxSmall,
             trailing: 0
         )
-        let font = TypographyToken.smallButton
-        configuration.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
-            var attributes = attributes
-            attributes.font = font
-            return attributes
-        }
+        configuration.titleTextAttributesTransformer = TypographyToken.titleTransformer { TypographyToken.smallButton }
         return configuration
     }
 

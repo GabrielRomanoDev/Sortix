@@ -94,12 +94,7 @@ final class AddParticipantBar: UIView {
             bottom: 0,
             trailing: SpacingToken.medium
         )
-        let font = TypographyToken.headline
-        add.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
-            var attributes = attributes
-            attributes.font = font
-            return attributes
-        }
+        add.titleTextAttributesTransformer = TypographyToken.titleTransformer { TypographyToken.headline }
         addButton.configuration = add
         addButton.addAction(UIAction { [weak self] _ in
             self?.onAdd?()

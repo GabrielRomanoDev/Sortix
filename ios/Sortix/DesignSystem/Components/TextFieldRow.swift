@@ -74,9 +74,7 @@ final class TextFieldRow: UIView {
     }
 
     private func setUpLayout() {
-        let fieldStack = UIStackView(arrangedSubviews: [titleLabel, textField])
-        fieldStack.spacing = SpacingToken.small
-        fieldStack.alignment = .center
+        let fieldStack = AdaptiveStackView(arrangedSubviews: [titleLabel, textField], spacing: SpacingToken.small)
 
         let stack = UIStackView(arrangedSubviews: [fieldStack, errorLabel])
         stack.axis = .vertical

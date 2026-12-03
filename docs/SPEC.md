@@ -1463,7 +1463,7 @@ All texts below come from the String Catalog.
 
 **Writing rules:** short label, capitalized, no trailing period and without the element type ("Enviar link", never "Botão enviar link"). Hint only when the result is not obvious, starting with a verb ("Abre o link da sugestão"). `accessibilityIdentifier` is for UI tests, is an English constant and is not localized.
 
-**Dynamic Type:** fonts only through tokens; `adjustsFontForContentSizeCategory = true` on every `UILabel`, `UITextField` and `UITextView`; `numberOfLines = 0` on texts that can wrap; no fixed height on views with text; no fixed font in `UIButton.Configuration`; minimum touch target of 44×44 pt.
+**Dynamic Type:** fonts only through tokens; `adjustsFontForContentSizeCategory = true` on every `UILabel`, `UITextField` and `UITextView`; `numberOfLines = 0` on texts that can wrap; no fixed height on views with text; button titles through `TypographyToken.titleTransformer`, which reads the font again on every update; label and field rows through `AdaptiveStackView`, which stacks them vertically at accessibility text sizes; minimum touch target of 44×44 pt.
 
 ### 6.11 Logging and Crashlytics
 
