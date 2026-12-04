@@ -234,7 +234,9 @@ struct ParticipantsSceneTests {
         #expect(tipCount == 1)
         #expect(settingsStore.hasSeenRestrictionsTip == false)
 
-        try #require(onConfirm)()
+        // Kept in a constant: calling the result of `#require` directly crashes the compiler.
+        let confirm = try #require(onConfirm)
+        confirm()
         viewModel.viewDidAppear()
 
         #expect(settingsStore.hasSeenRestrictionsTip)
