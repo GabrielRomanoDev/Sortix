@@ -4,6 +4,7 @@
 /// the operation name sent as Crashlytics context.
 enum ServiceOperation: String, Sendable {
     case signIn
+    case draw
     case createGroup
     case observeMemberships
     case removeMembership

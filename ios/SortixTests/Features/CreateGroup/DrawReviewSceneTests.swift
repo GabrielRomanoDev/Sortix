@@ -140,6 +140,30 @@ struct DrawReviewSceneTests {
         #expect(groupService.requests.isEmpty)
     }
 
+    @Test func drawThatKeepsFailingTheCheckShowsAnErrorAndCanBeRetried() async {
+        let groupService = MockGroupService()
+        let crashReporter = MockCrashReporter()
+        let viewModel = makeViewModel(
+            drawResult: .failure(.unverifiedResult),
+            groupService: groupService,
+            crashReporter: crashReporter
+        )
+
+        await open(viewModel)
+        #expect(viewModel.state.feasibility == .possible)
+        await draw(viewModel)
+
+        #expect(viewModel.state.error == .unknown)
+        #expect(!viewModel.state.isDrawing)
+        #expect(viewModel.state.isDrawEnabled)
+        #expect(groupService.requests.isEmpty)
+        #expect(crashReporter.records.map(\.context) == [[
+            "operation": "draw",
+            "reason": "UNVERIFIED_RESULT",
+            "screen": "drawReview"
+        ]])
+    }
+
     // MARK: - Draw
 
     @Test func drawWritesTheGroupAndFinishes() async throws {

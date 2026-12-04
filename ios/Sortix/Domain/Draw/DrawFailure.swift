@@ -11,4 +11,7 @@ enum DrawFailure: Error, Equatable, Sendable {
     case onlyMutualPairs
     /// The search gave up before finding a result. Not expected with up to 50 people.
     case searchLimitReached
+    /// Every attempt produced a result that failed `AssignmentValidator`, which would be a bug in
+    /// the engine. `DrawService` returns it after its last attempt (BR-61).
+    case unverifiedResult
 }

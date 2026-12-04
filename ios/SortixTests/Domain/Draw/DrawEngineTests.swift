@@ -197,7 +197,7 @@ struct DrawEngineTests {
         switch failure {
         case .receiverWithoutGivers, .giverWithoutReceivers, .receiversShareTooFewGivers, .onlyMutualPairs:
             true
-        case .notEnoughParticipants, .searchLimitReached:
+        case .notEnoughParticipants, .searchLimitReached, .unverifiedResult:
             false
         }
     }

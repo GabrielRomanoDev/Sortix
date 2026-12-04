@@ -186,6 +186,7 @@ Size limits are centralized in `FieldLimits` (app) and `web/js/limits.js` (websi
 - **BR-21** Every restriction is respected. If that is impossible, the review screen explains why and does not allow drawing (section 10.5).
 - **BR-22** Every valid result has the same chance of coming out when the draw is solved by sampling (the common case). In hard cases, solved by search, any valid result may come out, but with no guarantee of equal chances (section 10.2).
 - **BR-23** The draw is computed on the organizer's iPhone, which checks BR-18 to BR-21 with the `AssignmentValidator` before writing it to Firestore. The app never displays, logs or stores the result on the device, and never reads it back except for the organizer's own.
+- **BR-61** Every draw result is checked right after it is computed, before anything is shown or written: each participant draws exactly one other person, nobody is drawn twice, everyone is drawn by exactly one other person, restrictions hold and there are no mutual pairs (`AssignmentValidator`). A result that fails is thrown away and the draw runs again, up to 3 attempts in total. If all 3 fail, nothing is written: the review shows the generic error alert ("Algo deu errado") with "Tentar novamente", and Crashlytics receives only the codes `operation: draw`, `reason: UNVERIFIED_RESULT`. An impossible draw (section 10.5) is not repeated, because drawing again cannot change it. The check before writing (BR-23) stays as a last guard.
 - **BR-24** With exactly 3 participants, the review warns that anyone who knows who they drew can deduce the whole draw.
 - **BR-25** The review warns that participants and restrictions cannot be changed after the draw.
 - **BR-26** Resending the same draw after a network failure does not create a duplicate group. The group ID, generated on the device, works as an idempotency key.
@@ -2124,6 +2125,7 @@ enum DrawFailure: Error, Sendable, Equatable {
     case receiversShareTooFewGivers(receivers: Set<ParticipantID>, givers: Set<ParticipantID>)
     case onlyMutualPairs
     case searchLimitReached
+    case unverifiedResult
 }
 
 struct DrawEngineConfiguration: Sendable {
@@ -2157,6 +2159,7 @@ struct DrawEngine: Sendable {
 | `onlyMutualPairs` | A draw exists only with mutual pairs; the search ended without a result | `draw.failure.onlyMutualPairs` | Com essas restrições, o único sorteio possível teria duas pessoas tirando uma à outra… |
 | `searchLimitReached` | The search went past 500,000 steps (not expected with up to 50 people) | `draw.failure.searchLimitReached` | Não encontramos um sorteio que respeite todas as restrições. Tente remover algumas. |
 | `notEnoughParticipants` | Fewer than 3 participants (the validator prevents it earlier) | — | The review never opens |
+| `unverifiedResult` | 3 results in a row failed the `AssignmentValidator` (a bug; BR-61) | — | Generic error alert with "Tentar novamente"; the feasibility banner stays "possible" |
 
 The names in the messages follow the order of the participant list and are joined with `.formatted(.list(type: .and))`.
 
@@ -2175,7 +2178,7 @@ In the prototype used to validate this document (Python, slower than Swift), 50 
 
 ### 10.7 Validation before writing
 
-There is no server code, and the security rules cannot check a whole permutation. The `AssignmentValidator` checks the result in O(n) right before the `GroupService` writes it:
+There is no server code, and the security rules cannot check a whole permutation. The `AssignmentValidator` checks the result in O(n) twice: in `DrawService`, after every draw, which draws again up to 3 attempts in total before returning `unverifiedResult` (BR-61), and again right before the `GroupService` writes it:
 
 ```text
 function validateAssignment(participants, forbiddenGivers, assignments):
@@ -2211,6 +2214,8 @@ All expected results below were checked against a prototype of the algorithm bef
 | T14 | 300 random inputs of 3 to 12 people with random restrictions | Every success passes the `AssignmentValidator`; every failure is one of the explainable types |
 | T15 | 7 people with restrictions and sampling turned off (`maxRejectionAttempts = 0`) | The search finds a valid result |
 | T16 | `maxSearchSteps = 1` on an input that requires search | `searchLimitReached` |
+
+`DrawService` tests (Swift): a valid result returns after one draw; two wrong results followed by a valid one return the valid one after 3 draws; 3 wrong results (a person drawn twice, a person drawing themselves) return `unverifiedResult`; an impossible draw is returned after one draw; 200 real draws of 12 people with restrictions all pass the check.
 
 `AssignmentValidator` tests (Swift): broken bijection (two *givers* for the same *receiver*), self-assignment, mutual pair, violated restriction, missing participant, extra participant and one valid case.
 

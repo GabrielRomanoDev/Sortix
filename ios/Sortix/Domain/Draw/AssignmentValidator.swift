@@ -1,5 +1,8 @@
-/// Checks a draw result against BR-18 to BR-21. `FirebaseGroupService` runs it right before
-/// writing, because there is no server code to check the draw (section 10.7).
+/// Checks a draw result against BR-18 to BR-21: everyone draws exactly one other person and is
+/// drawn by exactly one other person, restrictions hold and there are no mutual pairs.
+///
+/// `DrawService` runs it after every draw (BR-61), and `FirebaseGroupService` runs it again right
+/// before writing, because there is no server code to check the draw (section 10.7).
 enum AssignmentValidator {
     static func isValid(_ assignment: Assignment, for input: DrawInput) -> Bool {
         let participants = Set(input.participantIDs)

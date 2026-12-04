@@ -106,7 +106,8 @@ final class DrawReviewViewModel {
     private func checkFeasibility() async {
         let result = await drawService.draw(makeDrawInput())
         switch result {
-        case .success:
+        // A result that failed the check still means a draw exists; "Sortear" tries again.
+        case .success, .failure(.unverifiedResult):
             state.feasibility = .possible
         case .failure(let failure):
             state.feasibility = .impossible(problem(for: failure))
@@ -118,11 +119,19 @@ final class DrawReviewViewModel {
         let request: CreateGroupRequest
         if let pendingRequest {
             request = pendingRequest
-        } else if let newRequest = await drawNewRequest() {
-            request = newRequest
         } else {
-            finishDrawing(with: nil)
-            return
+            switch await drawService.draw(makeDrawInput()) {
+            case .success(let assignment):
+                request = makeRequest(assignment: assignment)
+            case .failure(.unverifiedResult):
+                reportUnverifiedDraw()
+                finishDrawing(with: .unknown)
+                return
+            case .failure(let failure):
+                state.feasibility = .impossible(problem(for: failure))
+                finishDrawing(with: nil)
+                return
+            }
         }
         pendingRequest = request
         do {
@@ -144,15 +153,13 @@ final class DrawReviewViewModel {
         return Dictionary(uniqueKeysWithValues: pairs)
     }
 
-    /// Returns `nil` when the draw turned out impossible, which the state then shows.
-    private func drawNewRequest() async -> CreateGroupRequest? {
-        switch await drawService.draw(makeDrawInput()) {
-        case .success(let assignment):
-            return makeRequest(assignment: assignment)
-        case .failure(let failure):
-            state.feasibility = .impossible(problem(for: failure))
-            return nil
-        }
+    /// Three draws in a row failed the check (BR-61). Nothing about the group is sent, only codes.
+    private func reportUnverifiedDraw() {
+        crashReporter.recordNonFatal(DrawFailure.unverifiedResult, context: [
+            "operation": ServiceOperation.draw.rawValue,
+            "reason": "UNVERIFIED_RESULT",
+            "screen": "drawReview"
+        ])
     }
 
     private func handleCreateError(_ error: ServiceError) {
@@ -262,8 +269,9 @@ final class DrawReviewViewModel {
             .receiversShareTooFewGivers(receivers: names(of: receivers), givers: names(of: givers))
         case .onlyMutualPairs:
             .onlyMutualPairs
-        // Fewer than 3 people never reach the review: the participants step blocks it.
-        case .searchLimitReached, .notEnoughParticipants:
+        // Fewer than 3 people never reach the review: the participants step blocks it. A result
+        // that failed the check shows an error alert instead.
+        case .searchLimitReached, .notEnoughParticipants, .unverifiedResult:
             .searchLimitReached
         }
     }
