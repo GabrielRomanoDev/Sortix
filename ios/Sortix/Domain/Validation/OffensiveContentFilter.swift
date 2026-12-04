@@ -3,6 +3,7 @@
 /// The check is word by word, after lowercasing and removing accents, so "Porra" and "pórra" match
 /// but "Corporação" does not. The list must stay identical to `web/js/offensive-words.js`, and the
 /// cases in `shared/test-vectors/offensive-content.json` are repeated in the Swift tests.
+import Foundation
 enum OffensiveContentFilter {
     /// Lowercase and without accents.
     static let blockedWords: Set<String> = [

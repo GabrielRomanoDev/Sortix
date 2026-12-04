@@ -1,5 +1,6 @@
 import Testing
 @testable import Sortix
+import Foundation
 
 /// The cases repeat `shared/test-vectors/offensive-content.json`; keep both in sync.
 struct OffensiveContentFilterTests {
