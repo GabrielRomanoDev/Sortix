@@ -1134,7 +1134,7 @@ The website mirrors screens 6, 7, 8 and 8b in a single page (`access.html`) with
 | Access | `/g/<token>` → `access.html` | Access section (screen 6) with the "Sugestões do grupo" card, whose members open their suggestions in place (screen 8c), reveal section (screen 7) and "Minhas sugestões" section with the form (screens 8 and 8b) |
 | Recovery | `/r/<token>` → `recovery.html` | Explains that the link must be opened on the iPhone with the app, how to use it and that it must not be shared, and shows the App Store button. Reads no data. |
 | Privacy | `/privacidade` → `privacidade.html` | Privacy policy (section 17.4) |
-| Support | `/suporte` → `suporte.html` | FAQ (draw rules, organizer privacy, link opening in Safari, lost link, recovery, deletion, reporting content) and contact email |
+| Support | `/suporte` → `suporte.html` | FAQ (draw rules, organizer privacy, link opening in Safari, lost link, recovery, deletion, reporting content) and the contact email `sortixamigosecreto@gmail.com` |
 | Not found | `404.html` | Message and link to the home page |
 
 Static pages (home, recovery, support, privacy and 404) are plain HTML written in pt-BR, with a shared footer linking home, support and privacy. Website rules for the dynamic page: all text through `i18n.js` and inserted with `textContent`; suggestion links with `rel="noopener noreferrer"` and `target="_blank"`; light and dark theme through `prefers-color-scheme`; single-column layout with a maximum width of 600 px; visible focus on every control; `<html lang>` set from the loaded language. The public routes `/privacidade` and `/suporte` are user-facing URLs and stay in pt-BR.
