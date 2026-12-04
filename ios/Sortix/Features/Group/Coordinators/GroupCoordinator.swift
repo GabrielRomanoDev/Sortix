@@ -113,6 +113,14 @@ final class GroupCoordinator: Coordinator {
         return MyWishesViewController(viewModel: viewModel)
     }
 
+    private func makeGroupMembersScene(for members: [GroupAccess.Member], in groupID: GroupID) -> UIViewController {
+        let viewModel = GroupMembersViewModel(members: members, groupID: groupID)
+        viewModel.onNavigation = { [weak self] navigation in
+            self?.handle(navigation)
+        }
+        return GroupMembersViewController(viewModel: viewModel)
+    }
+
     private func makeMemberWishesScene(for member: GroupAccess.Member, in groupID: GroupID) -> UIViewController {
         let viewModel = MemberWishesViewModel(
             member: member,
@@ -190,6 +198,13 @@ final class GroupCoordinator: Coordinator {
             router.push(makeRevealScene(for: token), animated: true, onPop: nil)
         case .myWishes(let token):
             router.push(makeMyWishesScene(for: token), animated: true, onPop: nil)
+        case .groupMembers(let members, let groupID):
+            router.push(makeGroupMembersScene(for: members, in: groupID), animated: true, onPop: nil)
+        }
+    }
+
+    private func handle(_ navigation: GroupMembersViewModel.Navigation) {
+        switch navigation {
         case .memberWishes(let member, let groupID):
             router.push(makeMemberWishesScene(for: member, in: groupID), animated: true, onPop: nil)
         }

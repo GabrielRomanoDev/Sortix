@@ -905,7 +905,7 @@ There is no loading: the screen does not access the network.
 - Group card (`GroupInfoCardView`, `surface`, `hero` radius): the group name as the title; below it the location (`mappin.and.ellipse`) and the date (`calendar`, abbreviated, such as "20 de dez. de 2026"); then, below a hairline, the organizer's notes. Only the filled-in details are shown. Location and date share one line, location on the leading side and date on the trailing side, while both fit; otherwise each takes a line of its own, on the leading side. Whichever of the two is shown alone stays on the leading side. The maximum gift value is not repeated here: it is on the reveal header (screen 7).
 - Amber notice with the `eye.slash` symbol: "Este link é de Bruno. Não é você? Não revele: o sorteio é secreto." (BR-32).
 - Reveal card (`warningSoft`, the whole card is one button): the idle mascot (`IllustrationToken.idle`), "Revelar quem você tirou" and "Veja o nome e as sugestões de presente". After the first reveal: "Ver quem você tirou" and "Revelado pela primeira vez em 12 de dezembro às 20:14." (BR-34).
-- "Sugestões dos outros participantes" card (BR-57; the website keeps "Sugestões do grupo"): one row per other member, by name, with a chevron, opening screen 8c. Footer "Veja o que cada pessoa gostaria de ganhar." Hidden when the link has no member list.
+- "Sugestões dos outros participantes" card (`MembersCardView`, BR-57; the website keeps its "Sugestões do grupo" card): amber icon tile with `person.2`, the title, "Veja o que cada pessoa quer ganhar" and a chevron. The whole card is one button that opens screen 6.1. Hidden when the link has no member list.
 - Pinned outlined `PrimaryButton`: "Minhas sugestões de presente".
 
 **States**
@@ -938,6 +938,29 @@ There is no loading: the screen does not access the network.
 - Back → previous screen (list or status).
 
 **Accessibility:** the title with the `.header` trait; the owner notice reads right after it; the reveal card is one button labeled with its title, with the message as its value; after loading, `.layoutChanged` on the header.
+
+### 5.7a Screen 6.1 — Other participants' suggestions
+
+**Scene:** `GroupMembers`
+
+**Goal:** list everyone in the group except the link owner, so a person can open anyone's suggestions (BR-57). The list comes from the access screen, which already loaded it, so the screen has no loading or error state.
+
+**Components** (`FormScrollView`)
+
+- Header: "Sugestões dos outros participantes" and "Toque em alguém para ver o que essa pessoa quer ganhar."
+- One grouped card titled "4 participantes" (plural variation), one row per person (`GroupMemberRow`): avatar, name and a chevron, in the order of screen 6 (alphabetical). Each row is one button that opens screen 8c.
+- Footer: "Sua própria lista fica em “Minhas sugestões de presente”, na tela do grupo."
+
+**Accessibility:** each row is a button labeled with the name, with the hint "Mostra as sugestões de presente".
+
+**Localization keys**
+
+| Key | pt-BR text |
+|---|---|
+| `groupMembers.title` | Sugestões dos outros participantes |
+| `groupMembers.subtitle` | Toque em alguém para ver o que essa pessoa quer ganhar. |
+| `groupMembers.section.count` | %lld participante(s) (plural variation) |
+| `groupMembers.footer` | Sua própria lista fica em “Minhas sugestões de presente”, na tela do grupo. |
 
 ### 5.8 Screen 7 — Reveal
 
@@ -1085,7 +1108,7 @@ There is no loading: the screen does not access the network.
 
 **States:** loading, empty, error with "Tentar novamente" (a failed refresh keeps the content), success.
 
-**Localization keys:** reuses `reveal.section.wishes`, `reveal.section.count` and `reveal.wishes.empty`. The card on screen 6 uses `groupAccess.section.memberWishes` ("Sugestões dos outros participantes"), `groupAccess.memberWishes.footer` ("Veja o que cada pessoa gostaria de ganhar.") and `groupAccess.member.accessibilityHint` ("Mostra as sugestões de presente").
+**Localization keys:** reuses `reveal.section.wishes`, `reveal.section.count` and `reveal.wishes.empty`. The card on screen 6 uses `groupAccess.section.memberWishes` ("Sugestões dos outros participantes") and `groupAccess.memberWishes.footer` ("Veja o que cada pessoa quer ganhar"); the rows of screen 6.1 use `groupAccess.member.accessibilityHint` ("Mostra as sugestões de presente").
 
 **Navigation:** suggestion link → `SFSafariViewController`; Back → screen 6.
 

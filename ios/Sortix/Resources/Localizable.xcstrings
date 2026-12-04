@@ -530,13 +530,13 @@
       }
     },
     "groupAccess.memberWishes.footer": {
-      "comment": "Footer of the group suggestions card on the access screen.",
+      "comment": "Hint below the title of the card that opens the other participants' suggestions.",
       "extractionState": "manual",
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Veja o que cada pessoa gostaria de ganhar."
+            "value": "Veja o que cada pessoa quer ganhar"
           }
         }
       }
@@ -638,7 +638,7 @@
       }
     },
     "groupAccess.section.memberWishes": {
-      "comment": "Header of the card listing the other members on the access screen.",
+      "comment": "Title of the card on the access screen that opens the other participants' suggestions.",
       "extractionState": "manual",
       "localizations": {
         "pt-BR": {
@@ -811,6 +811,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seus grupos"
+          }
+        }
+      }
+    },
+    "groupMembers.footer": {
+      "comment": "Footer below the other participants' list, pointing to where the person's own list is.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua própria lista fica em “Minhas sugestões de presente”, na tela do grupo."
+          }
+        }
+      }
+    },
+    "groupMembers.section.count": {
+      "comment": "Header of the other participants' list. The argument is how many people are listed.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@participants@"
+          },
+          "substitutions": {
+            "participants": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg participante"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg participantes"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "groupMembers.subtitle": {
+      "comment": "Hint below the title of the other participants' list.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque em alguém para ver o que essa pessoa quer ganhar."
+          }
+        }
+      }
+    },
+    "groupMembers.title": {
+      "comment": "Title of the screen that lists the other participants of the group, each opening their gift suggestions.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugestões dos outros participantes"
           }
         }
       }

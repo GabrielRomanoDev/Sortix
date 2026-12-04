@@ -195,19 +195,19 @@ struct GroupAccessSceneTests {
         #expect(viewModel.state.members.map(\.name) == ["Ana", "Carla"])
     }
 
-    @Test func tappingAMemberOpensTheirSuggestions() async {
+    @Test func tappingTheMembersCardOpensTheOtherParticipants() async {
         let viewModel = makeViewModel(result: .success(access(members: [member("Ana"), member("Bruno")])))
         await load(viewModel)
-        var opened: (GroupAccess.Member, GroupID)?
+        var opened: ([GroupAccess.Member], GroupID)?
         viewModel.onNavigation = { navigation in
-            if case .memberWishes(let member, let groupID) = navigation {
-                opened = (member, groupID)
+            if case .groupMembers(let members, let groupID) = navigation {
+                opened = (members, groupID)
             }
         }
 
-        viewModel.didTapMember(ParticipantID(rawValue: "ana"))
+        viewModel.didTapMembers()
 
-        #expect(opened?.0 == member("Ana"))
+        #expect(opened?.0 == [member("Ana")])
         #expect(opened?.1 == GroupID(rawValue: "group"))
     }
 

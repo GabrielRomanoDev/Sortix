@@ -29,6 +29,9 @@ final class GroupAccessViewController: UIViewController {
         accessView.revealCard.addAction(UIAction { [weak self] _ in
             self?.viewModel.didTapReveal()
         }, for: .touchUpInside)
+        accessView.membersCard.addAction(UIAction { [weak self] _ in
+            self?.viewModel.didTapMembers()
+        }, for: .touchUpInside)
         viewModel.onStateChange = { [weak self] state in
             self?.render(state)
         }
@@ -46,6 +49,10 @@ final class GroupAccessViewController: UIViewController {
 
     private func setTexts() {
         accessView.myWishesButton.setTitle(String(localized: .groupAccessMyWishes))
+        accessView.membersCard.configure(
+            title: String(localized: .groupAccessSectionMemberWishes),
+            message: String(localized: .groupAccessMemberWishesFooter)
+        )
     }
 
     // MARK: - Rendering
@@ -83,7 +90,8 @@ final class GroupAccessViewController: UIViewController {
             message: String(localized: .groupAccessOwnerNotice(state.ownerName))
         )
         configureRevealCard(with: state.firstReveal)
-        accessView.setMembers(makeMembersSection(with: state.members))
+        // Links created before the member list existed have no one to show (BR-57).
+        accessView.membersCard.isHidden = state.members.isEmpty
         UIAccessibility.post(notification: .layoutChanged, argument: accessView.infoCard.titleView)
     }
 
@@ -99,47 +107,6 @@ final class GroupAccessViewController: UIViewController {
                 message: String(localized: .groupAccessRevealMessage)
             )
         }
-    }
-
-    // MARK: - Members
-
-    /// One row per member, opening their suggestions (BR-57). Hidden on groups without the list.
-    private func makeMembersSection(with members: [GroupAccess.Member]) -> FormSectionView? {
-        guard !members.isEmpty else { return nil }
-        let section = FormSectionView(
-            header: String(localized: .groupAccessSectionMemberWishes),
-            footer: String(localized: .groupAccessMemberWishesFooter)
-        )
-        members.forEach { section.addRow(makeMemberRow($0)) }
-        return section
-    }
-
-    private func makeMemberRow(_ member: GroupAccess.Member) -> UIView {
-        var configuration = UIButton.Configuration.plain()
-        configuration.title = member.name
-        configuration.image = IconToken.disclosure.image
-        configuration.imagePlacement = .trailing
-        configuration.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(textStyle: .footnote)
-        configuration.baseForegroundColor = ColorToken.textPrimary
-        let chevronColor = ColorToken.textTertiary
-        configuration.imageColorTransformer = UIConfigurationColorTransformer { _ in chevronColor }
-        configuration.contentInsets = rowMargins
-        configuration.titleTextAttributesTransformer = TypographyToken.titleTransformer { TypographyToken.body }
-        let button = UIButton(configuration: configuration, primaryAction: UIAction { [weak self] _ in
-            self?.viewModel.didTapMember(member.id)
-        })
-        button.contentHorizontalAlignment = .fill
-        button.accessibilityHint = String(localized: .groupAccessMemberAccessibilityHint)
-        return button
-    }
-
-    private var rowMargins: NSDirectionalEdgeInsets {
-        NSDirectionalEdgeInsets(
-            top: SpacingToken.small,
-            leading: SpacingToken.medium,
-            bottom: SpacingToken.small,
-            trailing: SpacingToken.medium
-        )
     }
 
     // MARK: - States

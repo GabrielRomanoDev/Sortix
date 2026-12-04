@@ -1,6 +1,6 @@
 import Foundation
 
-/// Drives the read-only list of someone else's suggestions, opened from the access screen
+/// Drives the read-only list of someone else's suggestions, opened from the other participants' list
 /// (BR-57). Anyone with a link of the group can see them, so a helper can buy a gift for someone
 /// who cannot do it alone.
 @MainActor

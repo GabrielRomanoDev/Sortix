@@ -9,8 +9,8 @@ final class GroupAccessViewModel {
         case reveal(AccessToken)
         /// The owner's own suggestions.
         case myWishes(AccessToken)
-        /// Someone else's suggestions, read only (BR-57).
-        case memberWishes(GroupAccess.Member, groupID: GroupID)
+        /// The other participants, each opening their suggestions (BR-57).
+        case groupMembers([GroupAccess.Member], groupID: GroupID)
     }
 
     var onStateChange: ((GroupAccessState) -> Void)?
@@ -73,13 +73,9 @@ final class GroupAccessViewModel {
         onNavigation?(.myWishes(token))
     }
 
-    func didTapMember(_ participantID: ParticipantID) {
-        guard
-            state.phase == .loaded,
-            let groupID,
-            let member = state.members.first(where: { $0.id == participantID })
-        else { return }
-        onNavigation?(.memberWishes(member, groupID: groupID))
+    func didTapMembers() {
+        guard state.phase == .loaded, let groupID, !state.members.isEmpty else { return }
+        onNavigation?(.groupMembers(state.members, groupID: groupID))
     }
 
     // MARK: - Loading

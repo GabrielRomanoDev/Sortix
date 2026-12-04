@@ -1,15 +1,16 @@
 import UIKit
 
 /// The access screen: the group card (name, location, date and notes), the link owner notice, the
-/// reveal card, the other members' suggestions and "Minhas sugestões de presente" pinned to the bottom.
+/// reveal card, the card to the other participants' suggestions and "Minhas sugestões de presente"
+/// pinned to the bottom.
 final class GroupAccessView: UIView {
     let infoCard = GroupInfoCardView()
     let formView = FormScrollView()
     let ownerBanner = NoticeBannerView(style: .warning)
     let revealCard = RevealCardView()
+    let membersCard = MembersCardView()
     let myWishesButton: PrimaryButton
 
-    private let membersContainer = UIStackView()
     private let footerView: FooterActionView
 
     /// - Parameter onMyWishes: Called by the bottom button. Assign it with `[weak self]`.
@@ -26,15 +27,6 @@ final class GroupAccessView: UIView {
         fatalError("init(coder:) is not supported; GroupAccessView is built in code.")
     }
 
-    /// Replaces the group suggestions card, or hides it when `section` is `nil`.
-    func setMembers(_ section: FormSectionView?) {
-        membersContainer.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        if let section {
-            membersContainer.addArrangedSubview(section)
-        }
-        membersContainer.isHidden = section == nil
-    }
-
     /// Hides everything while the screen shows a loading, error or blocked state.
     func setContentHidden(_ isHidden: Bool) {
         [formView, footerView].forEach { $0.isHidden = isHidden }
@@ -43,9 +35,8 @@ final class GroupAccessView: UIView {
     // MARK: - Setup
 
     private func setUpSections() {
-        membersContainer.axis = .vertical
         formView.sectionSpacing = SpacingToken.medium
-        [infoCard, ownerBanner, revealCard, membersContainer].forEach { formView.addArrangedSubview($0) }
+        [infoCard, ownerBanner, revealCard, membersCard].forEach { formView.addArrangedSubview($0) }
     }
 
     private func setUpLayout() {
