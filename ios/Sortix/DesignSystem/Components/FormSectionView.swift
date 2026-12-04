@@ -12,11 +12,12 @@ final class FormSectionView: UIView {
     /// - Parameters:
     ///   - header: Section title from the String Catalog, displayed in uppercase.
     ///   - footer: Supporting text below the container, from the String Catalog.
-    init(header: String? = nil, footer: String? = nil) {
+    ///   - cornerRadius: `RadiusToken.field` in forms; `hero` for the large cards of the mockups.
+    init(header: String? = nil, footer: String? = nil, cornerRadius: CGFloat = RadiusToken.field) {
         super.init(frame: .zero)
         setUpLabels()
         setTexts(header: header, footer: footer)
-        setUpContainer()
+        setUpContainer(cornerRadius: cornerRadius)
         setUpLayout()
     }
 
@@ -67,9 +68,9 @@ final class FormSectionView: UIView {
         }
     }
 
-    private func setUpContainer() {
+    private func setUpContainer(cornerRadius: CGFloat) {
         container.backgroundColor = ColorToken.surface
-        container.layer.cornerRadius = RadiusToken.field
+        container.layer.cornerRadius = cornerRadius
         container.layer.cornerCurve = .continuous
         container.clipsToBounds = true
 

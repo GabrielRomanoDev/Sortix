@@ -24,6 +24,7 @@ final class GroupAccessViewModel {
     /// Known once the link is open.
     private var groupID: GroupID?
     private let accessService: any AccessServiceProtocol
+    private let wishService: any WishServiceProtocol
     private let crashReporter: any CrashReporterProtocol
     private let calendar: Calendar
     private let locale: Locale
@@ -31,12 +32,14 @@ final class GroupAccessViewModel {
     init(
         token: AccessToken,
         accessService: any AccessServiceProtocol,
+        wishService: any WishServiceProtocol,
         crashReporter: any CrashReporterProtocol,
         calendar: Calendar,
         locale: Locale
     ) {
         self.token = token
         self.accessService = accessService
+        self.wishService = wishService
         self.crashReporter = crashReporter
         self.calendar = calendar
         self.locale = locale
@@ -86,10 +89,13 @@ final class GroupAccessViewModel {
             state.phase = .loading
             updateState(state)
         }
-        loadingTask = Task { [weak self, accessService, token] in
+        loadingTask = Task { [weak self, accessService, wishService, token] in
             do {
                 let access = try await accessService.groupAccess(token: token)
-                self?.didLoad(access)
+                // The count only fills the progress bar, so its failure never blocks the screen.
+                let count = try? await wishService.myWishes(token: token).count
+                guard !Task.isCancelled else { return }
+                self?.didLoad(access, myWishCount: count)
             } catch {
                 guard !Task.isCancelled else { return }
                 self?.handleError(ServiceError(error))
@@ -97,7 +103,7 @@ final class GroupAccessViewModel {
         }
     }
 
-    private func didLoad(_ access: GroupAccess) {
+    private func didLoad(_ access: GroupAccess, myWishCount: Int?) {
         groupID = access.groupID
         state.phase = .loaded
         state.groupName = access.groupName
@@ -109,6 +115,7 @@ final class GroupAccessViewModel {
         state.members = access.members
             .filter { $0.id != access.participantID }
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        state.myWishCount = myWishCount
         updateState(state)
     }
 

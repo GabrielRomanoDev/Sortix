@@ -22,7 +22,11 @@ final class GroupMembersViewController: UIViewController {
         super.viewDidLoad()
         navigationItem.applyPlainAppearance()
         setTexts()
+        viewModel.onStateChange = { [weak self] state in
+            self?.render(state)
+        }
         render(viewModel.state)
+        viewModel.viewDidLoad()
     }
 
     private func setTexts() {
@@ -36,25 +40,38 @@ final class GroupMembersViewController: UIViewController {
 
     private func render(_ state: GroupMembersState) {
         let section = FormSectionView(
-            header: String(localized: .groupMembersSectionCount(participants: state.members.count)),
-            footer: String(localized: .groupMembersFooter)
+            header: String(localized: .groupMembersSectionCount(participants: state.rows.count)),
+            footer: String(localized: .groupMembersFooter),
+            cornerRadius: RadiusToken.hero
         )
-        for (index, member) in state.members.enumerated() {
-            section.addRow(makeRow(for: member, at: index))
+        for (index, row) in state.rows.enumerated() {
+            section.addRow(makeRow(for: row, at: index))
         }
         membersView.setSection(section)
     }
 
-    private func makeRow(for member: GroupAccess.Member, at index: Int) -> UIView {
-        let row = GroupMemberRow()
-        row.configure(
+    private func makeRow(for row: GroupMembersState.Row, at index: Int) -> UIView {
+        let member = row.member
+        let status = row.wishCount.map(statusText(forWishCount:))
+        let view = GroupMemberRow()
+        view.configure(
             name: member.name,
+            status: status,
+            showsChevron: (row.wishCount ?? 0) > 0,
             colors: ColorToken.avatarColors(at: index),
+            accessibilityLabel: status.map { String(localized: .groupMembersRowAccessibilityLabel(member.name, $0)) }
+                ?? member.name,
             accessibilityHint: String(localized: .groupAccessMemberAccessibilityHint)
         )
-        row.addAction(UIAction { [weak self] _ in
+        view.addAction(UIAction { [weak self] _ in
             self?.viewModel.didSelectMember(member.id)
         }, for: .touchUpInside)
-        return row
+        return view
+    }
+
+    private func statusText(forWishCount count: Int) -> String {
+        count == 0
+            ? String(localized: .groupMembersStatusEmpty)
+            : String(localized: .groupMembersStatusCount(suggestions: count))
     }
 }

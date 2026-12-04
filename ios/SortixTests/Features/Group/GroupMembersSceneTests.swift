@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 import UIKit
 @testable import Sortix
@@ -10,23 +11,65 @@ struct GroupMembersSceneTests {
         GroupAccess.Member(id: ParticipantID(rawValue: name.lowercased()), name: name)
     }
 
+    private func wish(_ description: String) -> Wish {
+        Wish(
+            id: WishID(rawValue: description),
+            description: description,
+            size: nil,
+            color: nil,
+            notes: nil,
+            link: nil,
+            createdAt: Date(timeIntervalSince1970: 0)
+        )
+    }
+
+    private func makeViewModel(
+        members: [GroupAccess.Member],
+        wishService: MockWishService = MockWishService()
+    ) -> GroupMembersViewModel {
+        GroupMembersViewModel(members: members, groupID: groupID, wishService: wishService)
+    }
+
     @Test func sceneIsReleased() {
         expectDeallocation {
-            let viewModel = GroupMembersViewModel(members: [member("Ana")], groupID: groupID)
+            let viewModel = makeViewModel(members: [member("Ana")])
             let viewController = GroupMembersViewController(viewModel: viewModel)
             viewController.loadViewIfNeeded()
             return [viewController, viewModel]
         }
     }
 
-    @Test func showsTheMembersInTheGivenOrder() {
-        let viewModel = GroupMembersViewModel(members: [member("Ana"), member("Carla")], groupID: groupID)
+    @Test func showsTheMembersAtOnceInTheGivenOrder() {
+        let viewModel = makeViewModel(members: [member("Ana"), member("Carla")])
 
-        #expect(viewModel.state.members.map(\.name) == ["Ana", "Carla"])
+        #expect(viewModel.state.rows.map(\.member.name) == ["Ana", "Carla"])
+        #expect(viewModel.state.rows.allSatisfy { $0.wishCount == nil })
+    }
+
+    @Test func fillsInEachPersonsSuggestionCount() async {
+        let wishService = MockWishService(loadResults: [.success([wish("Livro"), wish("Caneca")])])
+        let viewModel = makeViewModel(members: [member("Ana"), member("Carla")], wishService: wishService)
+
+        viewModel.viewDidLoad()
+        await viewModel.loadingTask?.value
+
+        #expect(viewModel.state.rows.map(\.wishCount) == [2, 2])
+        let requested = Set(wishService.requestedMemberIDs.map(\.rawValue))
+        #expect(requested == ["ana", "carla"])
+    }
+
+    @Test func aFailedCountLeavesTheRowWithoutIt() async {
+        let wishService = MockWishService(loadResults: [.failure(.network)])
+        let viewModel = makeViewModel(members: [member("Ana")], wishService: wishService)
+
+        viewModel.viewDidLoad()
+        await viewModel.loadingTask?.value
+
+        #expect(viewModel.state.rows.map(\.wishCount) == [nil])
     }
 
     @Test func selectingAMemberOpensTheirSuggestions() {
-        let viewModel = GroupMembersViewModel(members: [member("Ana"), member("Carla")], groupID: groupID)
+        let viewModel = makeViewModel(members: [member("Ana"), member("Carla")])
         var opened: (GroupAccess.Member, GroupID)?
         viewModel.onNavigation = { navigation in
             if case .memberWishes(let member, let groupID) = navigation {
@@ -41,7 +84,7 @@ struct GroupMembersSceneTests {
     }
 
     @Test func selectingAnUnknownMemberDoesNothing() {
-        let viewModel = GroupMembersViewModel(members: [member("Ana")], groupID: groupID)
+        let viewModel = makeViewModel(members: [member("Ana")])
         var navigated = false
         viewModel.onNavigation = { _ in navigated = true }
 

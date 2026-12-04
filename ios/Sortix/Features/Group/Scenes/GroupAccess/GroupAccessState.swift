@@ -30,4 +30,8 @@ struct GroupAccessState: Equatable {
     var firstReveal: FirstReveal?
     /// Everyone else in the group, by name, each opening their suggestions (BR-57).
     var members: [GroupAccess.Member] = []
+    /// How many suggestions the owner added, out of `FieldLimits.maxWishes`. `nil` while unknown,
+    /// or when that read failed: the card then shows the empty-list text, which is never wrong
+    /// about what to do next.
+    var myWishCount: Int?
 }

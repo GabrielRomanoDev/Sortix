@@ -24,6 +24,8 @@ enum TypographyToken {
     static var smallButton: UIFont { scaled(14, .semibold, .subheadline) }
     /// 13 pt regular. Row subtitles, footers and counters.
     static var footnote: UIFont { scaled(13, .regular, .footnote) }
+    /// 13 pt semibold. Short emphasized labels, such as the link owner capsule on the reveal card.
+    static var footnoteEmphasized: UIFont { scaled(13, .semibold, .footnote) }
     /// 13 pt semibold. Section headers, displayed in uppercase by the caller.
     static var sectionHeader: UIFont { scaled(13, .semibold, .footnote) }
     /// 12 pt semibold. Status badges.

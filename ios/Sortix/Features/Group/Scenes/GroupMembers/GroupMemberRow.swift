@@ -1,10 +1,12 @@
 import UIKit
 
-/// One person on the other participants' list: avatar, name and a chevron. The whole row is one
-/// button that opens the person's suggestions.
+/// One person on the other participants' list: avatar, name, how many suggestions they added and,
+/// when there is something to see, a chevron. The whole row is one button that opens the person's
+/// suggestions.
 final class GroupMemberRow: UIControl {
     private let avatarView = AvatarView(diameter: SizeToken.avatarMedium)
     private let nameLabel = UILabel()
+    private let statusLabel = UILabel()
     private let chevronView = UIImageView(image: IconToken.disclosure.image)
 
     override init(frame: CGRect) {
@@ -26,10 +28,24 @@ final class GroupMemberRow: UIControl {
         }
     }
 
-    func configure(name: String, colors: ColorToken.AvatarColors, accessibilityHint: String) {
+    /// - Parameters:
+    ///   - status: Such as "3 sugestões". Hidden when `nil`.
+    ///   - showsChevron: Only when the person has suggestions to see.
+    ///   - accessibilityLabel: The whole row, such as "Ana, 3 sugestões".
+    func configure(
+        name: String,
+        status: String?,
+        showsChevron: Bool,
+        colors: ColorToken.AvatarColors,
+        accessibilityLabel: String,
+        accessibilityHint: String
+    ) {
         avatarView.configure(name: name, colors: colors)
         nameLabel.text = name
-        accessibilityLabel = name
+        statusLabel.text = status
+        statusLabel.isHidden = status == nil
+        chevronView.alpha = showsChevron ? 1 : 0
+        self.accessibilityLabel = accessibilityLabel
         self.accessibilityHint = accessibilityHint
     }
 
@@ -38,8 +54,12 @@ final class GroupMemberRow: UIControl {
     private func setUpViews() {
         nameLabel.font = TypographyToken.body
         nameLabel.textColor = ColorToken.textPrimary
-        nameLabel.adjustsFontForContentSizeCategory = true
-        nameLabel.numberOfLines = 0
+        statusLabel.font = TypographyToken.footnote
+        statusLabel.textColor = ColorToken.textSecondary
+        [nameLabel, statusLabel].forEach { label in
+            label.adjustsFontForContentSizeCategory = true
+            label.numberOfLines = 0
+        }
         chevronView.preferredSymbolConfiguration = UIImage.SymbolConfiguration(textStyle: .footnote, scale: .medium)
         chevronView.tintColor = ColorToken.textTertiary
         chevronView.setContentHuggingPriority(.required, for: .horizontal)
@@ -47,7 +67,11 @@ final class GroupMemberRow: UIControl {
     }
 
     private func setUpLayout() {
-        let row = UIStackView(arrangedSubviews: [avatarView, nameLabel, chevronView])
+        let labelsStack = UIStackView(arrangedSubviews: [nameLabel, statusLabel])
+        labelsStack.axis = .vertical
+        labelsStack.spacing = SpacingToken.xxSmall / 2
+
+        let row = UIStackView(arrangedSubviews: [avatarView, labelsStack, chevronView])
         row.spacing = SpacingToken.small
         row.alignment = .center
         // Taps go to the row, not to the views inside it.
@@ -60,7 +84,7 @@ final class GroupMemberRow: UIControl {
             trailing: SpacingToken.medium
         )
         NSLayoutConstraint.activate(row.constraintsPinningEdges(to: self, insets: insets) + [
-            heightAnchor.constraint(greaterThanOrEqualToConstant: SizeToken.rowMinHeight)
+            heightAnchor.constraint(greaterThanOrEqualToConstant: SizeToken.memberRowMinHeight)
         ])
     }
 }

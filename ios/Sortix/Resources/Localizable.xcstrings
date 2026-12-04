@@ -541,14 +541,120 @@
         }
       }
     },
-    "groupAccess.myWishes": {
-      "comment": "Button at the bottom of the access screen that opens the person's own gift suggestions.",
+    "groupAccess.myWishes.action.add": {
+      "comment": "Button of the suggestions card when the person has none yet.",
       "extractionState": "manual",
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Minhas sugestões de presente"
+            "value": "Adicionar sugestões"
+          }
+        }
+      }
+    },
+    "groupAccess.myWishes.action.addMore": {
+      "comment": "Button of the suggestions card when the person can still add more.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar mais"
+          }
+        }
+      }
+    },
+    "groupAccess.myWishes.action.view": {
+      "comment": "Button of the suggestions card when the list is full.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver minhas sugestões"
+          }
+        }
+      }
+    },
+    "groupAccess.myWishes.message.empty": {
+      "comment": "Line of the suggestions card when the person has none yet. The argument is the maximum number of suggestions.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajude quem tirou você: adicione até %#@limit@."
+          },
+          "substitutions": {
+            "limit": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg ideia de presente"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg ideias de presente"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "groupAccess.myWishes.message.full": {
+      "comment": "Line of the suggestions card when the person reached the maximum number of suggestions.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lista completa. Quem tirou você já pode escolher."
+          }
+        }
+      }
+    },
+    "groupAccess.myWishes.message.partial": {
+      "comment": "Line of the suggestions card when the person added some but not all. %1$lld is how many they added; %2$lld is the maximum.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld de %2$lld adicionadas. Que tal mais uma ideia?"
+          }
+        }
+      }
+    },
+    "groupAccess.myWishes.progress.accessibilityLabel": {
+      "comment": "VoiceOver label of the suggestion count bar. %1$lld is how many were added; %2$lld is the maximum.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld de %2$lld sugestões"
+          }
+        }
+      }
+    },
+    "groupAccess.myWishes.title": {
+      "comment": "Title of the card with the person's own gift suggestions on the access screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suas sugestões de presente"
           }
         }
       }
@@ -578,49 +684,49 @@
       }
     },
     "groupAccess.ownerNotice": {
-      "comment": "Notice at the top of the access screen. %@ is the name of the person the link belongs to.",
+      "comment": "Note below the reveal card. %@ is the name of the link owner.",
       "extractionState": "manual",
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este link é de %@. Não é você? Não revele: o sorteio é secreto."
+            "value": "Não é %@? Não pressione: o sorteio é secreto."
           }
         }
       }
     },
-    "groupAccess.reveal.message": {
-      "comment": "Message below the reveal card title, before the first reveal.",
+    "groupAccess.reveal.owner": {
+      "comment": "Capsule at the top of the reveal card telling whose link it is. %@ is the owner's name.",
       "extractionState": "manual",
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Veja o nome e as sugestões de presente"
+            "value": "Link de %@"
           }
         }
       }
     },
     "groupAccess.reveal.title": {
-      "comment": "Title of the card that opens the reveal, before the first reveal.",
+      "comment": "Title of the reveal card on the access screen, before the first reveal.",
       "extractionState": "manual",
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revelar quem você tirou"
+            "value": "Pressione para revelar quem você tirou"
           }
         }
       }
     },
     "groupAccess.reveal.titleAgain": {
-      "comment": "Title of the card that opens the reveal, after the first reveal.",
+      "comment": "Title of the reveal card on the access screen, after the first reveal.",
       "extractionState": "manual",
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ver quem você tirou"
+            "value": "Pressione para ver de novo"
           }
         }
       }
@@ -632,7 +738,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revelado pela primeira vez em %1$@ às %2$@."
+            "value": "Revelado pela primeira vez em %1$@ às %2$@"
           }
         }
       }
@@ -822,7 +928,19 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sua própria lista fica em “Minhas sugestões de presente”, na tela do grupo."
+            "value": "Sua própria lista fica em “Suas sugestões de presente”, na tela do grupo."
+          }
+        }
+      }
+    },
+    "groupMembers.row.accessibilityLabel": {
+      "comment": "VoiceOver label of a person's row on the other participants' list. %1$@ is the name; %2$@ is the status, such as \"3 sugestões\".",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@"
           }
         }
       }
@@ -857,6 +975,52 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "groupMembers.status.count": {
+      "comment": "Status below a person's name on the other participants' list. The argument is how many suggestions they added.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@suggestions@"
+          },
+          "substitutions": {
+            "suggestions": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg sugestão"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg sugestões"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "groupMembers.status.empty": {
+      "comment": "Status below a person's name on the other participants' list when they have no suggestions yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda não adicionou sugestões"
           }
         }
       }

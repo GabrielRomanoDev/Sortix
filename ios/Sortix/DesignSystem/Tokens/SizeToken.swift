@@ -35,6 +35,12 @@ enum SizeToken {
     static let separatorThickness: CGFloat = 0.5
     /// Side of the square buttons next to a text field, such as "pick from contacts".
     static let fieldButton: CGFloat = 50
+    /// Minimum height of a person's row on the other participants' list, as in the mockups.
+    static let memberRowMinHeight: CGFloat = 64
+    /// Side of the rounded square that holds the pencil on the "Suas sugestões de presente" card.
+    static let wishIconTile: CGFloat = 40
+    /// Height of each segment of the suggestion count bar on the access screen.
+    static let wishProgressHeight: CGFloat = 6
     /// Height of each segment of the creation flow progress bar.
     static let progressBarHeight: CGFloat = 4
 }

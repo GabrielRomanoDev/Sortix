@@ -48,7 +48,6 @@ final class GroupAccessViewController: UIViewController {
     }
 
     private func setTexts() {
-        accessView.myWishesButton.setTitle(String(localized: .groupAccessMyWishes))
         accessView.membersCard.configure(
             title: String(localized: .groupAccessSectionMemberWishes),
             message: String(localized: .groupAccessMemberWishesFooter)
@@ -85,28 +84,50 @@ final class GroupAccessViewController: UIViewController {
             date: state.eventDate,
             notes: state.notes
         )
-        accessView.ownerBanner.configure(
-            icon: .privacy,
-            message: String(localized: .groupAccessOwnerNotice(state.ownerName))
-        )
-        configureRevealCard(with: state.firstReveal)
+        accessView.ownerNoteLabel.text = String(localized: .groupAccessOwnerNotice(state.ownerName))
+        configureRevealCard(with: state)
+        configureMyWishesCard(with: state.myWishCount)
         // Links created before the member list existed have no one to show (BR-57).
         accessView.membersCard.isHidden = state.members.isEmpty
         UIAccessibility.post(notification: .layoutChanged, argument: accessView.infoCard.titleView)
     }
 
-    private func configureRevealCard(with firstReveal: GroupAccessState.FirstReveal?) {
-        if let firstReveal {
-            accessView.revealCard.configure(
-                title: String(localized: .groupAccessRevealTitleAgain),
-                message: String(localized: .groupAccessRevealedAt(firstReveal.date, firstReveal.time))
-            )
-        } else {
-            accessView.revealCard.configure(
-                title: String(localized: .groupAccessRevealTitle),
-                message: String(localized: .groupAccessRevealMessage)
-            )
+    private func configureRevealCard(with state: GroupAccessState) {
+        let title: LocalizedStringResource = state.firstReveal == nil
+            ? .groupAccessRevealTitle
+            : .groupAccessRevealTitleAgain
+        accessView.revealCard.configure(
+            ownerName: state.ownerName,
+            ownerLabel: String(localized: .groupAccessRevealOwner(state.ownerName)),
+            title: String(localized: title),
+            message: state.firstReveal.map { String(localized: .groupAccessRevealedAt($0.date, $0.time)) }
+        )
+    }
+
+    /// The line and the button change with the count, as in the mockups: nothing yet, some, or all 5.
+    private func configureMyWishesCard(with count: Int?) {
+        let count = count ?? 0
+        let limit = FieldLimits.maxWishes
+        let message: LocalizedStringResource
+        let action: LocalizedStringResource
+        switch count {
+        case 0:
+            message = .groupAccessMyWishesMessageEmpty(limit: limit)
+            action = .groupAccessMyWishesActionAdd
+        case limit...:
+            message = .groupAccessMyWishesMessageFull
+            action = .groupAccessMyWishesActionView
+        default:
+            message = .groupAccessMyWishesMessagePartial(count, limit)
+            action = .groupAccessMyWishesActionAddMore
         }
+        accessView.myWishesCard.configure(
+            title: String(localized: .groupAccessMyWishesTitle),
+            message: String(localized: message),
+            count: count,
+            progressLabel: String(localized: .groupAccessMyWishesProgressAccessibilityLabel(count, limit)),
+            action: String(localized: action)
+        )
     }
 
     // MARK: - States

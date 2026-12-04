@@ -15,11 +15,13 @@ struct GroupAccessSceneTests {
 
     private func makeViewModel(
         accessService: MockAccessService = MockAccessService(),
+        wishService: MockWishService = MockWishService(),
         crashReporter: MockCrashReporter = MockCrashReporter()
     ) -> GroupAccessViewModel {
         GroupAccessViewModel(
             token: token,
             accessService: accessService,
+            wishService: wishService,
             crashReporter: crashReporter,
             calendar: calendar,
             locale: Locale(identifier: "pt_BR")
@@ -209,6 +211,38 @@ struct GroupAccessSceneTests {
 
         #expect(opened?.0 == [member("Ana")])
         #expect(opened?.1 == GroupID(rawValue: "group"))
+    }
+
+    @Test func countsTheOwnersSuggestions() async {
+        let wish = Wish(
+            id: WishID(rawValue: "w1"),
+            description: "Livro",
+            size: nil,
+            color: nil,
+            notes: nil,
+            link: nil,
+            createdAt: Date(timeIntervalSince1970: 0)
+        )
+        let viewModel = makeViewModel(
+            accessService: MockAccessService(result: .success(access())),
+            wishService: MockWishService(loadResults: [.success([wish, wish])])
+        )
+
+        await load(viewModel)
+
+        #expect(viewModel.state.myWishCount == 2)
+    }
+
+    @Test func aFailedSuggestionCountStillOpensTheGroup() async {
+        let viewModel = makeViewModel(
+            accessService: MockAccessService(result: .success(access())),
+            wishService: MockWishService(loadResults: [.failure(.network)])
+        )
+
+        await load(viewModel)
+
+        #expect(viewModel.state.phase == .loaded)
+        #expect(viewModel.state.myWishCount == nil)
     }
 
     @Test func linksWithoutTheMemberListShowNoMembers() async {

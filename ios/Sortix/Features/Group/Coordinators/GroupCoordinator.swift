@@ -64,6 +64,7 @@ final class GroupCoordinator: Coordinator {
         let viewModel = GroupAccessViewModel(
             token: token,
             accessService: dependencies.accessService,
+            wishService: dependencies.wishService,
             crashReporter: dependencies.crashReporter,
             calendar: .autoupdatingCurrent,
             locale: dependencies.locale
@@ -114,7 +115,11 @@ final class GroupCoordinator: Coordinator {
     }
 
     private func makeGroupMembersScene(for members: [GroupAccess.Member], in groupID: GroupID) -> UIViewController {
-        let viewModel = GroupMembersViewModel(members: members, groupID: groupID)
+        let viewModel = GroupMembersViewModel(
+            members: members,
+            groupID: groupID,
+            wishService: dependencies.wishService
+        )
         viewModel.onNavigation = { [weak self] navigation in
             self?.handle(navigation)
         }

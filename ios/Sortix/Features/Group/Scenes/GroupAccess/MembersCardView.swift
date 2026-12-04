@@ -1,10 +1,10 @@
 import UIKit
 
-/// The card that opens the other participants' suggestions: an amber icon tile, "Sugestões dos
+/// The card that opens the other participants' suggestions: an amber gift tile, "Sugestões dos
 /// outros participantes", a short hint and a chevron. The whole card is one button.
 final class MembersCardView: UIControl {
     private let iconTile = UIView()
-    private let iconView = UIImageView(image: IconToken.participating.image)
+    private let iconView = UIImageView(image: IconToken.gift.image)
     private let titleLabel = UILabel()
     private let messageLabel = UILabel()
     private let chevronView = UIImageView(image: IconToken.disclosure.image)

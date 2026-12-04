@@ -200,7 +200,7 @@ Size limits are centralized in `FieldLimits` (app) and `web/js/limits.js` (websi
 - **BR-59** The organizer can change the text sent with each link ("Mensagem de envio", section 5.6a). It uses the tokens `{nome}`, `{grupo}` and `{link}`, replaced when sending. A text without `{link}` still gets the link at the end. The text stays only on the organizer's device, applies to all their groups, and the default text is stored as nothing, so a later change to it reaches the device.
 - **BR-60** When a participant came from the contact picker with a number that can be understood, the organizer can send the link straight to that person's WhatsApp. The number becomes the digits `wa.me` expects (country code, area code and number); a number without a country code is understood only on a device set to Brazil, and one that cannot be understood is dropped. Numbers stay only on the organizer's device (`LocalSettingsStore`, by participant ID), are never sent to the server or logged (BR-55), and are removed when the group is deleted. On the status screen, "Enviar" or "Reenviar" for such a person opens the options "WhatsApp" and "Outros apps" (the share sheet). WhatsApp opens through `https://wa.me/<número>?text=<mensagem>`, which shows the WhatsApp page in Safari when the app is not installed; the link counts as sent once it opens, like a completed share sheet (BR-30). Typed participants keep the share sheet only.
 - **BR-31** The organizer's row on the status screen shows "(você)" after the name and the "Meu sorteio" button, without a send button.
-- **BR-32** The access screen shows whose link it is ("Este link é de Bruno. Não é você? Não revele.") and warns that the link is personal.
+- **BR-32** The access screen shows whose link it is ("Link de Bruno" on the reveal card and "Não é Bruno? Não pressione: o sorteio é secreto." below it; the website keeps its own wording) and warns that the link is personal.
 - **BR-33** Opening the link never records a reveal. Only tapping "Revelar" does. This prevents WhatsApp link previews or bots from marking "Já revelou".
 - **BR-34** The first reveal records date and time. From then on, the access screen shows "Revelado pela primeira vez em <data> às <hora>", in the app and on the website.
 - **BR-35** For each participant, the organizer sees one of these states: "Link não enviado", "Link enviado" or "Já revelou". They never see who drew whom. Like everyone in the group, they can see the suggestions through their own link (BR-57).
@@ -903,10 +903,11 @@ There is no loading: the screen does not access the network.
 **Components** (`FormScrollView`, as the content is fixed)
 
 - Group card (`GroupInfoCardView`, `surface`, `hero` radius): the group name as the title; below it the location (`mappin.and.ellipse`) and the date (`calendar`, abbreviated, such as "20 de dez. de 2026"); then, below a hairline, the organizer's notes. Only the filled-in details are shown. Location and date share one line, location on the leading side and date on the trailing side, while both fit; otherwise each takes a line of its own, on the leading side. Whichever of the two is shown alone stays on the leading side. The maximum gift value is not repeated here: it is on the reveal header (screen 7).
-- Amber notice with the `eye.slash` symbol: "Este link é de Bruno. Não é você? Não revele: o sorteio é secreto." (BR-32).
-- Reveal card (`warningSoft`, the whole card is one button): the idle mascot (`IllustrationToken.idle`), "Revelar quem você tirou" and "Veja o nome e as sugestões de presente". After the first reveal: "Ver quem você tirou" and "Revelado pela primeira vez em 12 de dezembro às 20:14." (BR-34).
-- "Sugestões dos outros participantes" card (`MembersCardView`, BR-57; the website keeps its "Sugestões do grupo" card): amber icon tile with `person.2`, the title, "Veja o que cada pessoa quer ganhar" and a chevron. The whole card is one button that opens screen 6.1. Hidden when the link has no member list.
-- Pinned outlined `PrimaryButton`: "Minhas sugestões de presente".
+- Reveal card (`RevealCardView`, `warningSoft`, `hero` radius, the whole card is one button): a white capsule with the owner's initial and "Link de Bruno", the idle mascot (`IllustrationToken.idle`) and "Pressione para revelar quem você tirou". After the first reveal: "Pressione para ver de novo" and "Revelado pela primeira vez em 12 de dezembro às 20:14" (BR-34).
+- Centered note below the reveal card: "Não é Bruno? Não pressione: o sorteio é secreto." (BR-32).
+- "Suas sugestões de presente" card (`MyWishesCardView`): pencil on an `accentSoft` tile, the title, a line that follows the person's suggestion count, five segments filled up to that count and a filled button that opens screen 8. With no suggestions: "Ajude quem tirou você: adicione até 5 ideias de presente." and "Adicionar sugestões"; with some: "2 de 5 adicionadas. Que tal mais uma ideia?" and "Adicionar mais"; with 5: "Lista completa. Quem tirou você já pode escolher." and "Ver minhas sugestões". The count is read with `WishService.myWishes(token:)` after the link opens; if that read fails, the card shows the empty text and the screen still opens.
+- "Sugestões dos outros participantes" card (`MembersCardView`, BR-57; the website keeps its "Sugestões do grupo" card): gift on an amber tile, the title, "Veja o que cada pessoa quer ganhar" and a chevron. The whole card is one button that opens screen 6.1. Hidden when the link has no member list.
+- No pinned button: the suggestions card leads to screen 8.
 
 **States**
 
@@ -922,19 +923,25 @@ There is no loading: the screen does not access the network.
 
 | Key | pt-BR text |
 |---|---|
-| `groupAccess.ownerNotice` | Este link é de %@. Não é você? Não revele: o sorteio é secreto. |
-| `groupAccess.reveal.title` | Revelar quem você tirou |
-| `groupAccess.reveal.titleAgain` | Ver quem você tirou |
-| `groupAccess.reveal.message` | Veja o nome e as sugestões de presente |
-| `groupAccess.revealedAt` | Revelado pela primeira vez em %1$@ às %2$@. |
-| `groupAccess.myWishes` | Minhas sugestões de presente |
+| `groupAccess.ownerNotice` | Não é %@? Não pressione: o sorteio é secreto. |
+| `groupAccess.reveal.owner` | Link de %@ |
+| `groupAccess.reveal.title` | Pressione para revelar quem você tirou |
+| `groupAccess.reveal.titleAgain` | Pressione para ver de novo |
+| `groupAccess.revealedAt` | Revelado pela primeira vez em %1$@ às %2$@ |
+| `groupAccess.myWishes.title` | Suas sugestões de presente |
+| `groupAccess.myWishes.message.empty` | Ajude quem tirou você: adicione até %lld ideia(s) de presente. (plural variation) |
+| `groupAccess.myWishes.message.partial` | %1$lld de %2$lld adicionadas. Que tal mais uma ideia? |
+| `groupAccess.myWishes.message.full` | Lista completa. Quem tirou você já pode escolher. |
+| `groupAccess.myWishes.action.add` / `.addMore` / `.view` | Adicionar sugestões / Adicionar mais / Ver minhas sugestões |
+| `groupAccess.myWishes.progress.accessibilityLabel` | %1$lld de %2$lld sugestões |
 | `groupAccess.organizerBlocked.title` | Link de outra pessoa |
 | `groupAccess.organizerBlocked.message` | Este link é de outro participante. Como você organiza este grupo, ele não abre neste iPhone para manter o sorteio secreto. |
 
 **Navigation**
 
 - Reveal card → screen 7.
-- "Minhas sugestões de presente" → screen 8.
+- The button of the "Suas sugestões de presente" card → screen 8.
+- "Sugestões dos outros participantes" → screen 6.1.
 - Back → previous screen (list or status).
 
 **Accessibility:** the title with the `.header` trait; the owner notice reads right after it; the reveal card is one button labeled with its title, with the message as its value; after loading, `.layoutChanged` on the header.
@@ -943,15 +950,16 @@ There is no loading: the screen does not access the network.
 
 **Scene:** `GroupMembers`
 
-**Goal:** list everyone in the group except the link owner, so a person can open anyone's suggestions (BR-57). The list comes from the access screen, which already loaded it, so the screen has no loading or error state.
+**Goal:** list everyone in the group except the link owner, so a person can open anyone's suggestions (BR-57). The people come from the access screen, which already loaded them, so the screen has no loading or error state.
 
 **Components** (`FormScrollView`)
 
 - Header: "Sugestões dos outros participantes" and "Toque em alguém para ver o que essa pessoa quer ganhar."
-- One grouped card titled "4 participantes" (plural variation), one row per person (`GroupMemberRow`): avatar, name and a chevron, in the order of screen 6 (alphabetical). Each row is one button that opens screen 8c.
-- Footer: "Sua própria lista fica em “Minhas sugestões de presente”, na tela do grupo."
+- One grouped card (`hero` radius) titled "4 participantes" (plural variation), one row per person (`GroupMemberRow`, at least 64 pt): avatar, name and, below it, "3 sugestões" (plural variation) or "Ainda não adicionou sugestões", with a chevron when the person has suggestions. Rows follow the order of screen 6 (alphabetical); each is one button that opens screen 8c.
+- The list shows at once; each count is read with `WishService.memberWishes(of:in:)`, all in parallel, and fills in when it arrives. A failed read leaves that row with the name alone.
+- Footer: "Sua própria lista fica em “Suas sugestões de presente”, na tela do grupo."
 
-**Accessibility:** each row is a button labeled with the name, with the hint "Mostra as sugestões de presente".
+**Accessibility:** each row is a button labeled "Ana, 3 sugestões" (`groupMembers.row.accessibilityLabel`), or the name alone while the count is unknown, with the hint "Mostra as sugestões de presente".
 
 **Localization keys**
 
@@ -960,7 +968,10 @@ There is no loading: the screen does not access the network.
 | `groupMembers.title` | Sugestões dos outros participantes |
 | `groupMembers.subtitle` | Toque em alguém para ver o que essa pessoa quer ganhar. |
 | `groupMembers.section.count` | %lld participante(s) (plural variation) |
-| `groupMembers.footer` | Sua própria lista fica em “Minhas sugestões de presente”, na tela do grupo. |
+| `groupMembers.footer` | Sua própria lista fica em “Suas sugestões de presente”, na tela do grupo. |
+| `groupMembers.status.count` | %lld sugestão(ões) (plural variation) |
+| `groupMembers.status.empty` | Ainda não adicionou sugestões |
+| `groupMembers.row.accessibilityLabel` | %1$@, %2$@ |
 
 ### 5.8 Screen 7 — Reveal
 

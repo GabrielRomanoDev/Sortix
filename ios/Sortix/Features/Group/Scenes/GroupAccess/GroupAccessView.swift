@@ -1,23 +1,21 @@
 import UIKit
 
-/// The access screen: the group card (name, location, date and notes), the link owner notice, the
-/// reveal card, the card to the other participants' suggestions and "Minhas sugestões de presente"
-/// pinned to the bottom.
+/// The access screen, as in the mockups: the group card (name, location, date and notes), the
+/// reveal card with the "not you?" note below it, the person's own suggestions card and the card
+/// to the other participants' suggestions.
 final class GroupAccessView: UIView {
     let infoCard = GroupInfoCardView()
     let formView = FormScrollView()
-    let ownerBanner = NoticeBannerView(style: .warning)
     let revealCard = RevealCardView()
+    let ownerNoteLabel = UILabel()
+    let myWishesCard: MyWishesCardView
     let membersCard = MembersCardView()
-    let myWishesButton: PrimaryButton
 
-    private let footerView: FooterActionView
-
-    /// - Parameter onMyWishes: Called by the bottom button. Assign it with `[weak self]`.
+    /// - Parameter onMyWishes: Called by the button of the suggestions card. Assign it with `[weak self]`.
     init(onMyWishes: @escaping @MainActor () -> Void) {
-        myWishesButton = PrimaryButton(title: "", image: IconToken.edit.image, style: .outlined, action: onMyWishes)
-        footerView = FooterActionView(button: myWishesButton)
+        myWishesCard = MyWishesCardView(onAction: onMyWishes)
         super.init(frame: .zero)
+        setUpOwnerNote()
         setUpSections()
         setUpLayout()
     }
@@ -29,26 +27,35 @@ final class GroupAccessView: UIView {
 
     /// Hides everything while the screen shows a loading, error or blocked state.
     func setContentHidden(_ isHidden: Bool) {
-        [formView, footerView].forEach { $0.isHidden = isHidden }
+        formView.isHidden = isHidden
     }
 
     // MARK: - Setup
 
+    private func setUpOwnerNote() {
+        ownerNoteLabel.font = TypographyToken.footnote
+        ownerNoteLabel.textColor = ColorToken.textSecondary
+        ownerNoteLabel.textAlignment = .center
+        ownerNoteLabel.adjustsFontForContentSizeCategory = true
+        ownerNoteLabel.numberOfLines = 0
+    }
+
     private func setUpSections() {
+        let revealStack = UIStackView(arrangedSubviews: [revealCard, ownerNoteLabel])
+        revealStack.axis = .vertical
+        revealStack.spacing = SpacingToken.xSmall
         formView.sectionSpacing = SpacingToken.medium
-        [infoCard, ownerBanner, revealCard, membersCard].forEach { formView.addArrangedSubview($0) }
+        [infoCard, revealStack, myWishesCard, membersCard].forEach { formView.addArrangedSubview($0) }
     }
 
     private func setUpLayout() {
         backgroundColor = ColorToken.background
-        let stack = UIStackView(arrangedSubviews: [formView, footerView])
-        stack.axis = .vertical
-        addSubviewsForAutoLayout(stack)
+        addSubviewsForAutoLayout(formView)
         NSLayoutConstraint.activate([
-            stack.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor),
-            stack.leadingAnchor.constraint(equalTo: leadingAnchor),
-            stack.trailingAnchor.constraint(equalTo: trailingAnchor),
-            stack.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor)
+            formView.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor),
+            formView.leadingAnchor.constraint(equalTo: leadingAnchor),
+            formView.trailingAnchor.constraint(equalTo: trailingAnchor),
+            formView.bottomAnchor.constraint(equalTo: bottomAnchor)
         ])
     }
 }
