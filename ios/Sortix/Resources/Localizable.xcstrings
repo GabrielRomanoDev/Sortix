@@ -708,25 +708,13 @@
       }
     },
     "groupAccess.reveal.title": {
-      "comment": "Title of the reveal card on the access screen, before the first reveal.",
+      "comment": "Title of the reveal card on the access screen, before and after the first reveal.",
       "extractionState": "manual",
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Pressione para revelar quem você tirou"
-          }
-        }
-      }
-    },
-    "groupAccess.reveal.titleAgain": {
-      "comment": "Title of the reveal card on the access screen, after the first reveal.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pressione para ver de novo"
           }
         }
       }

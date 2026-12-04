@@ -903,7 +903,7 @@ There is no loading: the screen does not access the network.
 **Components** (`FormScrollView`, as the content is fixed)
 
 - Group card (`GroupInfoCardView`, `surface`, `hero` radius): the group name as the title; below it the location (`mappin.and.ellipse`) and the date (`calendar`, abbreviated, such as "20 de dez. de 2026"); then, below a hairline, the organizer's notes. Only the filled-in details are shown. Location and date share one line, location on the leading side and date on the trailing side, while both fit; otherwise each takes a line of its own, on the leading side. Whichever of the two is shown alone stays on the leading side. The maximum gift value is not repeated here: it is on the reveal header (screen 7).
-- Reveal card (`RevealCardView`, `warningSoft`, `hero` radius, the whole card is one button): a white capsule with the owner's initial and "Link de Bruno", the idle mascot (`IllustrationToken.idle`) and "Pressione para revelar quem você tirou". After the first reveal: "Pressione para ver de novo" and "Revelado pela primeira vez em 12 de dezembro às 20:14" (BR-34).
+- Reveal card (`RevealCardView`, `warningSoft`, `hero` radius, the whole card is one button): a white capsule with the owner's initial and "Link de Bruno", the idle mascot (`IllustrationToken.idle`) and "Pressione para revelar quem você tirou". After the first reveal the title stays the same and "Revelado pela primeira vez em 12 de dezembro às 20:14" appears below it (BR-34).
 - Centered note below the reveal card: "Não é Bruno? Não pressione: o sorteio é secreto." (BR-32).
 - "Suas sugestões de presente" card (`MyWishesCardView`): pencil on an `accentSoft` tile, the title, a line that follows the person's suggestion count, five segments filled up to that count and a filled button that opens screen 8. With no suggestions: "Ajude quem tirou você: adicione até 5 ideias de presente." and "Adicionar sugestões"; with some: "2 de 5 adicionadas. Que tal mais uma ideia?" and "Adicionar mais"; with 5: "Lista completa. Quem tirou você já pode escolher." and "Ver minhas sugestões". The count is read with `WishService.myWishes(token:)` after the link opens; if that read fails, the card shows the empty text and the screen still opens.
 - "Sugestões dos outros participantes" card (`MembersCardView`, BR-57; the website keeps its "Sugestões do grupo" card): gift on an amber tile, the title, "Veja o que cada pessoa quer ganhar" and a chevron. The whole card is one button that opens screen 6.1. Hidden when the link has no member list.
@@ -926,7 +926,6 @@ There is no loading: the screen does not access the network.
 | `groupAccess.ownerNotice` | Não é %@? Não pressione: o sorteio é secreto. |
 | `groupAccess.reveal.owner` | Link de %@ |
 | `groupAccess.reveal.title` | Pressione para revelar quem você tirou |
-| `groupAccess.reveal.titleAgain` | Pressione para ver de novo |
 | `groupAccess.revealedAt` | Revelado pela primeira vez em %1$@ às %2$@ |
 | `groupAccess.myWishes.title` | Suas sugestões de presente |
 | `groupAccess.myWishes.message.empty` | Ajude quem tirou você: adicione até %lld ideia(s) de presente. (plural variation) |

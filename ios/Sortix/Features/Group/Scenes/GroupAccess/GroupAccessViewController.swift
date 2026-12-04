@@ -93,13 +93,11 @@ final class GroupAccessViewController: UIViewController {
     }
 
     private func configureRevealCard(with state: GroupAccessState) {
-        let title: LocalizedStringResource = state.firstReveal == nil
-            ? .groupAccessRevealTitle
-            : .groupAccessRevealTitleAgain
+        // The title stays the same after the first reveal; only the line below it changes (BR-34).
         accessView.revealCard.configure(
             ownerName: state.ownerName,
             ownerLabel: String(localized: .groupAccessRevealOwner(state.ownerName)),
-            title: String(localized: title),
+            title: String(localized: .groupAccessRevealTitle),
             message: state.firstReveal.map { String(localized: .groupAccessRevealedAt($0.date, $0.time)) }
         )
     }
