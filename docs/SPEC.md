@@ -1114,13 +1114,13 @@ There is no loading: the screen does not access the network.
 
 **Goal:** show someone else's suggestions, read only, so a person can help buy a gift (BR-57).
 
-**Components:** the member's name as the navigation title; "SUGESTÕES DE CARLA" with "3 de 5"; one `WishCardView` per suggestion (same layout as screen 7) or the empty card (`reveal.wishes.empty`); pull to refresh.
+**Components:** the member's name as a large title in the content (`TypographyToken.title`, `.header` trait), below a plain navigation bar; the section title "SUGESTÕES DE PRESENTE", without a count; one `WishCardView` per suggestion (same layout as screen 7) or the sleeping mascot with `reveal.wishes.empty`; pull to refresh.
 
 **States:** loading, empty, error with "Tentar novamente" (a failed refresh keeps the content), success.
 
-**Localization keys:** reuses `reveal.section.wishes`, `reveal.section.count` and `reveal.wishes.empty`. The card on screen 6 uses `groupAccess.section.memberWishes` ("Sugestões dos outros participantes") and `groupAccess.memberWishes.footer` ("Veja o que cada pessoa quer ganhar"); the rows of screen 6.1 use `groupAccess.member.accessibilityHint` ("Mostra as sugestões de presente").
+**Localization keys:** `memberWishes.section.title` ("Sugestões de presente"); reuses `reveal.wishes.empty`. The card on screen 6 uses `groupAccess.section.memberWishes` ("Sugestões dos outros participantes") and `groupAccess.memberWishes.footer` ("Veja o que cada pessoa quer ganhar"); the rows of screen 6.1 use `groupAccess.member.accessibilityHint` ("Mostra as sugestões de presente").
 
-**Navigation:** suggestion link → `SFSafariViewController`; Back → screen 6.
+**Navigation:** suggestion link → `SFSafariViewController`; Back → screen 6.1.
 
 ### 5.11 Website screens
 

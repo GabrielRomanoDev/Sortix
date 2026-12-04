@@ -20,8 +20,9 @@ final class MemberWishesViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        navigationItem.largeTitleDisplayMode = .never
-        navigationItem.title = viewModel.state.memberName
+        // The name is the screen's large title, in the content, as on the other screens of the mockups.
+        navigationItem.applyPlainAppearance()
+        wishesView.titleLabel.text = viewModel.state.memberName
         wishesView.refreshControl.addAction(UIAction { [weak self] _ in
             self?.viewModel.didPullToRefresh()
         }, for: .valueChanged)
@@ -51,12 +52,7 @@ final class MemberWishesViewController: UIViewController {
     }
 
     private func configureContent(with state: MemberWishesState) {
-        wishesView.sectionHeader.configure(
-            title: String(localized: .revealSectionWishes(state.memberName)),
-            detail: state.wishes.isEmpty
-                ? nil
-                : String(localized: .revealSectionCount(state.wishes.count, FieldLimits.maxWishes))
-        )
+        wishesView.sectionHeader.configure(title: String(localized: .memberWishesSectionTitle), detail: nil)
         if state.wishes.isEmpty {
             wishesView.setCards([
                 MessageCardView(
@@ -67,7 +63,7 @@ final class MemberWishesViewController: UIViewController {
         } else {
             wishesView.setCards(state.wishes.map(makeCard(for:)))
         }
-        UIAccessibility.post(notification: .layoutChanged, argument: wishesView.sectionHeader)
+        UIAccessibility.post(notification: .layoutChanged, argument: wishesView.titleLabel)
     }
 
     private func makeCard(for wish: WishItem) -> UIView {

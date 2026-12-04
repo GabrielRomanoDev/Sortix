@@ -1757,6 +1757,18 @@
         }
       }
     },
+    "memberWishes.section.title": {
+      "comment": "Section title above someone else's gift suggestions, below their name.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugestões de presente"
+          }
+        }
+      }
+    },
     "myWishes.action.edit": {
       "comment": "Swipe action and VoiceOver action that edits a suggestion.",
       "extractionState": "manual",

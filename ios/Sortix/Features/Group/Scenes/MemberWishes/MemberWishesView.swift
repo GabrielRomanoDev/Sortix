@@ -1,10 +1,11 @@
 import UIKit
 
-/// The member suggestions screen: a section title and the cards in a scroll view that can be
-/// pulled to refresh.
+/// The member suggestions screen: the person's name as a large title, a section title and the
+/// cards, in a scroll view that can be pulled to refresh.
 final class MemberWishesView: UIView {
     let scrollView = UIScrollView()
     let refreshControl = UIRefreshControl()
+    let titleLabel = UILabel()
     let sectionHeader = ListSectionHeaderView()
 
     private let cardsStack = UIStackView()
@@ -12,6 +13,7 @@ final class MemberWishesView: UIView {
     override init(frame: CGRect) {
         super.init(frame: frame)
         setUpScrollView()
+        setUpTitle()
         setUpLayout()
     }
 
@@ -40,16 +42,25 @@ final class MemberWishesView: UIView {
         cardsStack.spacing = SpacingToken.small
     }
 
+    private func setUpTitle() {
+        titleLabel.font = TypographyToken.title
+        titleLabel.textColor = ColorToken.textPrimary
+        titleLabel.adjustsFontForContentSizeCategory = true
+        titleLabel.numberOfLines = 0
+        titleLabel.accessibilityTraits = .header
+    }
+
     private func setUpLayout() {
         backgroundColor = ColorToken.background
-        let contentStack = UIStackView(arrangedSubviews: [sectionHeader, cardsStack])
+        let contentStack = UIStackView(arrangedSubviews: [titleLabel, sectionHeader, cardsStack])
         contentStack.axis = .vertical
         contentStack.spacing = SpacingToken.xxSmall
+        contentStack.setCustomSpacing(SpacingToken.large, after: titleLabel)
         scrollView.addSubviewsForAutoLayout(contentStack)
         addSubviewsForAutoLayout(scrollView)
         let content = scrollView.contentLayoutGuide
         NSLayoutConstraint.activate(scrollView.constraintsPinningEdges(to: self) + [
-            contentStack.topAnchor.constraint(equalTo: content.topAnchor, constant: SpacingToken.medium),
+            contentStack.topAnchor.constraint(equalTo: content.topAnchor, constant: SpacingToken.xSmall),
             contentStack.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: SpacingToken.screenMargin),
             contentStack.trailingAnchor.constraint(
                 equalTo: content.trailingAnchor,
