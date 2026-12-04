@@ -1,5 +1,6 @@
 import Testing
 @testable import Sortix
+import Foundation
 
 struct LinkBuilderTests {
     @Test func participantLinkUsesTheGroupRoute() {
