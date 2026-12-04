@@ -794,6 +794,7 @@ There is no loading: the screen does not access the network.
   - Rows: organizer first, then the others in alphabetical order (compared with `localizedStandardCompare`). Each row has the avatar with the initial, the name and the status as secondary text.
     - Organizer row: "Gabriel (você)", "Seu link está pronto" and a filled "Meu sorteio" capsule button.
     - Other rows: "Link não enviado" with an outlined "Enviar" button, "Link enviado" with "Reenviar", or "Já revelou" without a button.
+    - Every button on the list has the same width: the widest of "Meu sorteio", "Enviar" and "Reenviar" at the current text size, so the capsules line up.
 - Privacy note pinned to the bottom: lock symbol and "Como organizador, você vê só o status. O resultado de cada pessoa fica escondido, inclusive de você."
 - Real-time updates through a Firestore listener on `groups/{groupId}/participants` (section 13.3.7).
 - Send options for a participant with a WhatsApp number (BR-60): an action sheet titled "Enviar link para Ana" with "WhatsApp", "Outros apps" and "Cancelar".

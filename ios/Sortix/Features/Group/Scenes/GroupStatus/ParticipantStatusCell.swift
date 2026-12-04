@@ -1,7 +1,8 @@
 import UIKit
 
 /// One participant on the status list: avatar, name, link status and, when there is something to
-/// do, a capsule button ("Enviar", "Reenviar" or "Meu sorteio").
+/// do, a capsule button ("Enviar", "Reenviar" or "Meu sorteio"). Every button on the list has the
+/// same width, given by `actionWidth(for:)`, so the capsules line up.
 ///
 /// VoiceOver reads the row as one element, and the button becomes a custom action of the row.
 final class ParticipantStatusCell: UICollectionViewListCell {
@@ -17,6 +18,7 @@ final class ParticipantStatusCell: UICollectionViewListCell {
     private let statusLabel = UILabel()
     private let actionButton = UIButton(configuration: .plain())
     private var onAction: (@MainActor () -> Void)?
+    private lazy var actionWidthConstraint = actionButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 0)
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -33,6 +35,8 @@ final class ParticipantStatusCell: UICollectionViewListCell {
 
     /// - Parameters:
     ///   - action: The button to show, or `nil` for none.
+    ///   - actionWidth: Minimum width of the button, from `actionWidth(for:)`. A minimum, so the button
+    ///     still grows if the text size changes before the list is configured again.
     ///   - accessibilityLabel: The whole row, such as "Ana, Link enviado".
     ///   - onAction: Called by the button and by its VoiceOver action. Assign it with `[weak self]`.
     func configure(
@@ -40,6 +44,7 @@ final class ParticipantStatusCell: UICollectionViewListCell {
         status: String,
         colors: ColorToken.AvatarColors,
         action: Action?,
+        actionWidth: CGFloat,
         accessibilityLabel: String,
         onAction: @escaping @MainActor () -> Void
     ) {
@@ -48,7 +53,19 @@ final class ParticipantStatusCell: UICollectionViewListCell {
         statusLabel.text = status
         self.onAction = onAction
         self.accessibilityLabel = accessibilityLabel
+        actionWidthConstraint.constant = actionWidth
         setAction(action)
+    }
+
+    /// The width of the widest of `actions` at the current text size. Pass every action the list
+    /// can show, so all the buttons share it.
+    static func actionWidth(for actions: [Action]) -> CGFloat {
+        let button = UIButton(configuration: .plain())
+        let widths = actions.map { action in
+            button.configuration = makeConfiguration(for: action)
+            return button.systemLayoutSizeFitting(UIView.layoutFittingCompressedSize).width
+        }
+        return ceil(widths.max() ?? 0)
     }
 
     // MARK: - Action
@@ -59,13 +76,19 @@ final class ParticipantStatusCell: UICollectionViewListCell {
             accessibilityCustomActions = nil
             return
         }
+        actionButton.configuration = Self.makeConfiguration(for: action)
         switch action {
-        case .share(let title, let accessibilityLabel):
-            actionButton.configuration = makeOutlinedConfiguration(title: title)
+        case .share(_, let accessibilityLabel):
             accessibilityCustomActions = [makeCustomAction(named: accessibilityLabel)]
         case .myDraw(let title):
-            actionButton.configuration = makeFilledConfiguration(title: title)
             accessibilityCustomActions = [makeCustomAction(named: title)]
+        }
+    }
+
+    private static func makeConfiguration(for action: Action) -> UIButton.Configuration {
+        switch action {
+        case .share(let title, _): makeOutlinedConfiguration(title: title)
+        case .myDraw(let title): makeFilledConfiguration(title: title)
         }
     }
 
@@ -76,7 +99,7 @@ final class ParticipantStatusCell: UICollectionViewListCell {
         }
     }
 
-    private func makeOutlinedConfiguration(title: String) -> UIButton.Configuration {
+    private static func makeOutlinedConfiguration(title: String) -> UIButton.Configuration {
         var configuration = makeBaseConfiguration(title: title)
         configuration.image = IconToken.share.image
         configuration.imagePadding = SpacingToken.xxSmall
@@ -91,7 +114,7 @@ final class ParticipantStatusCell: UICollectionViewListCell {
         return configuration
     }
 
-    private func makeFilledConfiguration(title: String) -> UIButton.Configuration {
+    private static func makeFilledConfiguration(title: String) -> UIButton.Configuration {
         var configuration = makeBaseConfiguration(title: title)
         configuration.baseForegroundColor = ColorToken.onAccent
         configuration.background.backgroundColor = ColorToken.accent
@@ -100,7 +123,7 @@ final class ParticipantStatusCell: UICollectionViewListCell {
 
     /// The capsule is drawn smaller than the button, so it looks compact while the button keeps a
     /// 44 pt touch target.
-    private func makeBaseConfiguration(title: String) -> UIButton.Configuration {
+    private static func makeBaseConfiguration(title: String) -> UIButton.Configuration {
         var configuration = UIButton.Configuration.plain()
         configuration.title = title
         configuration.cornerStyle = .capsule
@@ -159,6 +182,7 @@ final class ParticipantStatusCell: UICollectionViewListCell {
         )
         NSLayoutConstraint.activate(row.constraintsPinningEdges(to: contentView, insets: insets) + [
             actionButton.heightAnchor.constraint(greaterThanOrEqualToConstant: SizeToken.minimumTouchTarget),
+            actionWidthConstraint,
             separatorLayoutGuide.leadingAnchor.constraint(equalTo: labelsStack.leadingAnchor)
         ])
     }

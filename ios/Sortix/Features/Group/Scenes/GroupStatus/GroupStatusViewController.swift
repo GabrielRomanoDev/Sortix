@@ -183,6 +183,7 @@ final class GroupStatusViewController: UIViewController {
             status: status,
             colors: ColorToken.avatarColors(at: item.colorIndex),
             action: action(for: item),
+            actionWidth: actionWidth,
             accessibilityLabel: String(localized: .groupStatusRowAccessibilityLabel(name, status)),
             onAction: { [weak self] in self?.didTapAction(on: item) }
         )
@@ -195,6 +196,16 @@ final class GroupStatusViewController: UIViewController {
         case .shared: String(localized: .groupStatusStatusShared)
         case .revealed: String(localized: .groupStatusStatusRevealed)
         }
+    }
+
+    /// Measured from every action the list can show, so "Meu sorteio", "Enviar" and "Reenviar" have
+    /// the same width. The accessibility labels do not change the width.
+    private var actionWidth: CGFloat {
+        ParticipantStatusCell.actionWidth(for: [
+            .myDraw(title: String(localized: .groupStatusOrganizerMyDraw)),
+            .share(title: String(localized: .groupStatusButtonShare), accessibilityLabel: ""),
+            .share(title: String(localized: .groupStatusButtonResend), accessibilityLabel: "")
+        ])
     }
 
     private func action(for item: GroupStatusItem) -> ParticipantStatusCell.Action? {
