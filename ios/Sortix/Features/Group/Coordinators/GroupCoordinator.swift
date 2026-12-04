@@ -44,7 +44,10 @@ final class GroupCoordinator: Coordinator {
 
     // MARK: - Scenes
 
-    private func makeGroupStatusScene(for groupID: GroupID) -> UIViewController {
+    /// - Parameter isAboveAccess: `true` when the organizer's access screen is right below, opened
+    ///   from the group list (section 6.2). "Meu sorteio" then goes back to it, and closing after a
+    ///   deletion goes back to the list.
+    private func makeGroupStatusScene(for groupID: GroupID, isAboveAccess: Bool = false) -> UIViewController {
         let viewModel = GroupStatusViewModel(
             groupID: groupID,
             groupService: dependencies.groupService,
@@ -55,12 +58,14 @@ final class GroupCoordinator: Coordinator {
             locale: dependencies.locale
         )
         viewModel.onNavigation = { [weak self] navigation in
-            self?.handle(navigation)
+            self?.handle(navigation, isAboveAccess: isAboveAccess)
         }
         return GroupStatusViewController(viewModel: viewModel)
     }
 
-    private func makeGroupAccessScene(for token: AccessToken) -> UIViewController {
+    /// - Parameter isAboveStatus: `true` when opened through "Meu sorteio" on the status screen, so
+    ///   the organizer's send button goes back to it instead of opening a second one.
+    private func makeGroupAccessScene(for token: AccessToken, isAboveStatus: Bool = false) -> UIViewController {
         let viewModel = GroupAccessViewModel(
             token: token,
             accessService: dependencies.accessService,
@@ -70,7 +75,7 @@ final class GroupCoordinator: Coordinator {
             locale: dependencies.locale
         )
         viewModel.onNavigation = { [weak self] navigation in
-            self?.handle(navigation)
+            self?.handle(navigation, isAboveStatus: isAboveStatus)
         }
         return GroupAccessViewController(viewModel: viewModel)
     }
@@ -170,18 +175,27 @@ final class GroupCoordinator: Coordinator {
 
     // MARK: - Navigation
 
-    private func handle(_ navigation: GroupStatusViewModel.Navigation) {
+    private func handle(_ navigation: GroupStatusViewModel.Navigation, isAboveAccess: Bool) {
         switch navigation {
         case .shareLink(let message, let onCompleted):
             presentShareSheet(with: message, onCompleted: onCompleted)
         case .openWhatsApp(let url, let onOpened):
             openWhatsApp(url, onOpened: onOpened)
         case .openMyDraw(let token):
-            router.push(makeGroupAccessScene(for: token), animated: true, onPop: nil)
+            if isAboveAccess {
+                router.pop(animated: true)
+            } else {
+                router.push(makeGroupAccessScene(for: token, isAboveStatus: true), animated: true, onPop: nil)
+            }
         case .editShareMessage:
             router.present(makeShareTemplateScene(), animated: true)
         case .close:
-            router.pop(animated: true)
+            // The access screen below would only show a deleted group, so both leave.
+            if isAboveAccess {
+                router.popToRoot(animated: true)
+            } else {
+                router.pop(animated: true)
+            }
         }
     }
 
@@ -197,7 +211,7 @@ final class GroupCoordinator: Coordinator {
         }
     }
 
-    private func handle(_ navigation: GroupAccessViewModel.Navigation) {
+    private func handle(_ navigation: GroupAccessViewModel.Navigation, isAboveStatus: Bool) {
         switch navigation {
         case .reveal(let token):
             router.push(makeRevealScene(for: token), animated: true, onPop: nil)
@@ -205,6 +219,12 @@ final class GroupCoordinator: Coordinator {
             router.push(makeMyWishesScene(for: token), animated: true, onPop: nil)
         case .groupMembers(let members, let groupID):
             router.push(makeGroupMembersScene(for: members, in: groupID), animated: true, onPop: nil)
+        case .groupStatus(let groupID):
+            if isAboveStatus {
+                router.pop(animated: true)
+            } else {
+                router.push(makeGroupStatusScene(for: groupID, isAboveAccess: true), animated: true, onPop: nil)
+            }
         }
     }
 

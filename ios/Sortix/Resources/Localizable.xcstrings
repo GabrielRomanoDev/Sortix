@@ -743,6 +743,18 @@
         }
       }
     },
+    "groupAccess.status.accessibilityLabel": {
+      "comment": "Accessibility label of the paper plane button in the bar of the access screen, shown only on the organizer's own link. It opens the status screen to send the links.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar links do grupo"
+          }
+        }
+      }
+    },
     "groupList.backButton": {
       "comment": "Back button title on screens opened from the group list.",
       "extractionState": "manual",
@@ -2437,18 +2449,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Até %@"
-          }
-        }
-      }
-    },
-    "reveal.section.count": {
-      "comment": "Trailing text of the suggestions title. %1$lld is how many suggestions there are; %2$lld is the maximum allowed.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld de %2$lld"
           }
         }
       }

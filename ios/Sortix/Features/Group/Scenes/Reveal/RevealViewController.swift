@@ -94,9 +94,7 @@ final class RevealViewController: UIViewController {
         )
         revealView.sectionHeader.configure(
             title: String(localized: .revealSectionWishes(state.receiverName)),
-            detail: state.wishes.isEmpty
-                ? nil
-                : String(localized: .revealSectionCount(state.wishes.count, FieldLimits.maxWishes))
+            detail: nil
         )
         if state.wishes.isEmpty {
             revealView.setCards([

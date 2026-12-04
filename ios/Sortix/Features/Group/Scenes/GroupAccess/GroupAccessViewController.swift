@@ -7,6 +7,15 @@ final class GroupAccessViewController: UIViewController {
     private lazy var accessView = GroupAccessView(onMyWishes: { [weak self] in
         self?.viewModel.didTapMyWishes()
     })
+    /// Shown only on the organizer's own link: opens the status screen to send the links again.
+    private lazy var statusButton: UIBarButtonItem = {
+        let button = UIBarButtonItem(
+            image: IconToken.sendLinks.image,
+            primaryAction: UIAction { [weak self] _ in self?.viewModel.didTapGroupStatus() }
+        )
+        button.accessibilityLabel = String(localized: .groupAccessStatusAccessibilityLabel)
+        return button
+    }()
 
     init(viewModel: GroupAccessViewModel) {
         self.viewModel = viewModel
@@ -75,6 +84,8 @@ final class GroupAccessViewController: UIViewController {
             contentUnavailableConfiguration = makeErrorConfiguration(for: error)
         }
         accessView.setContentHidden(state.phase != .loaded)
+        let showsStatusButton = state.phase == .loaded && state.isOrganizer
+        navigationItem.rightBarButtonItem = showsStatusButton ? statusButton : nil
     }
 
     private func configureContent(with state: GroupAccessState) {

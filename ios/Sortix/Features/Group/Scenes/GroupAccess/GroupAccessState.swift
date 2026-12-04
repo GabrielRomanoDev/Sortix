@@ -21,6 +21,8 @@ struct GroupAccessState: Equatable {
     var phase: Phase = .loading
     var groupName = ""
     var ownerName = ""
+    /// The link belongs to the group's organizer, who gets the button to the status screen.
+    var isOrganizer = false
     /// `nil` when the organizer left it empty.
     var location: String?
     /// Formatted with the screen's locale, such as "20 de dez. de 2026". `nil` when not set.

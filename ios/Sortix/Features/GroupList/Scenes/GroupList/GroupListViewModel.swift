@@ -9,10 +9,9 @@ final class GroupListViewModel {
     enum Navigation {
         case createGroup
         case openWebPage(WebPage)
-        /// The organizer's status screen.
-        case openOrganizedGroup(GroupID)
-        /// The access screen, with the token saved in the membership.
-        case openJoinedGroup(AccessToken)
+        /// The access screen, with the token saved in the membership. For a group the person
+        /// organized it is their own link, whose screen leads on to the status (section 6.2).
+        case openGroup(AccessToken)
     }
 
     var onStateChange: ((GroupListState) -> Void)?
@@ -82,12 +81,7 @@ final class GroupListViewModel {
 
     func didSelectGroup(_ groupID: GroupID) {
         guard let membership = membershipsByGroupID[groupID] else { return }
-        switch membership.role {
-        case .organizer:
-            onNavigation?(.openOrganizedGroup(groupID))
-        case .participant:
-            onNavigation?(.openJoinedGroup(membership.participantToken))
-        }
+        onNavigation?(.openGroup(membership.participantToken))
     }
 
     func didTapPrivacyPolicy() {

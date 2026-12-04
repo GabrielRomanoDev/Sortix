@@ -38,7 +38,8 @@ struct GroupAccessSceneTests {
     private func access(
         revealedAt: Date? = nil,
         rules: GroupRules = GroupRules(),
-        members: [GroupAccess.Member] = []
+        members: [GroupAccess.Member] = [],
+        isOrganizer: Bool = false
     ) -> GroupAccess {
         GroupAccess(
             groupID: GroupID(rawValue: "group"),
@@ -46,7 +47,7 @@ struct GroupAccessSceneTests {
             groupName: "Família 2026",
             rules: rules,
             participantName: "Bruno",
-            isOrganizer: false,
+            isOrganizer: isOrganizer,
             participantCount: 5,
             revealedAt: revealedAt,
             members: members
@@ -251,5 +252,46 @@ struct GroupAccessSceneTests {
         await load(viewModel)
 
         #expect(viewModel.state.members.isEmpty)
+    }
+
+    // MARK: - Organizer
+
+    @Test func organizerLinkOpensTheStatusScreen() async {
+        let viewModel = makeViewModel(result: .success(access(isOrganizer: true)))
+        await load(viewModel)
+        var openedGroupID: GroupID?
+        viewModel.onNavigation = { navigation in
+            if case .groupStatus(let groupID) = navigation {
+                openedGroupID = groupID
+            }
+        }
+
+        viewModel.didTapGroupStatus()
+
+        #expect(viewModel.state.isOrganizer)
+        #expect(openedGroupID == GroupID(rawValue: "group"))
+    }
+
+    @Test func participantLinkHasNoWayToTheStatusScreen() async {
+        let viewModel = makeViewModel(result: .success(access()))
+        await load(viewModel)
+        var navigationCount = 0
+        viewModel.onNavigation = { _ in navigationCount += 1 }
+
+        viewModel.didTapGroupStatus()
+
+        #expect(!viewModel.state.isOrganizer)
+        #expect(navigationCount == 0)
+    }
+
+    @Test func statusButtonShowsOnlyOnTheOrganizersLink() async {
+        for isOrganizer in [true, false] {
+            let viewModel = makeViewModel(result: .success(access(isOrganizer: isOrganizer)))
+            let viewController = GroupAccessViewController(viewModel: viewModel)
+            viewController.loadViewIfNeeded()
+            await viewModel.loadingTask?.value
+
+            #expect((viewController.navigationItem.rightBarButtonItem != nil) == isOrganizer)
+        }
     }
 }

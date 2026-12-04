@@ -21,6 +21,7 @@ enum IconToken: String, CaseIterable {
     case about = "info.circle"
     case options = "ellipsis.circle"
     case share = "square.and.arrow.up"
+    case sendLinks = "paperplane"
     case externalLink = "arrow.up.right"
     case genericError = "exclamationmark.triangle"
     case impossible = "exclamationmark.triangle.fill"

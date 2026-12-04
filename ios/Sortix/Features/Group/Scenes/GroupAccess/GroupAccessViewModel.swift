@@ -11,6 +11,8 @@ final class GroupAccessViewModel {
         case myWishes(AccessToken)
         /// The other participants, each opening their suggestions (BR-57).
         case groupMembers([GroupAccess.Member], groupID: GroupID)
+        /// The status screen, where the organizer sends the links again (section 5.6).
+        case groupStatus(GroupID)
     }
 
     var onStateChange: ((GroupAccessState) -> Void)?
@@ -81,6 +83,12 @@ final class GroupAccessViewModel {
         onNavigation?(.groupMembers(state.members, groupID: groupID))
     }
 
+    /// The send button in the bar, only on the organizer's own link.
+    func didTapGroupStatus() {
+        guard state.phase == .loaded, state.isOrganizer, let groupID else { return }
+        onNavigation?(.groupStatus(groupID))
+    }
+
     // MARK: - Loading
 
     private func load(showsLoading: Bool) {
@@ -108,6 +116,7 @@ final class GroupAccessViewModel {
         state.phase = .loaded
         state.groupName = access.groupName
         state.ownerName = access.participantName
+        state.isOrganizer = access.isOrganizer
         state.location = access.rules.location
         state.eventDate = access.rules.eventDate.flatMap(formattedEventDate(_:))
         state.notes = access.rules.notes

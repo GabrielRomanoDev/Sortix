@@ -195,7 +195,7 @@ Size limits are centralized in `FieldLimits` (app) and `web/js/limits.js` (websi
 
 - **BR-27** Each participant, including the organizer, receives an access token: 32 random bytes from a cryptographically secure generator on the organizer's iPhone, in base64url (43 characters). The link is `https://sortixamigosecreto.com.br/g/<token>`.
 - **BR-28** Tokens do not expire with time. They stop working when the group is deleted or expires (BR-51).
-- **BR-29** The organizer sends each participant's link through the iOS share sheet. The button stays available after the first send, labeled "Reenviar", until the person reveals.
+- **BR-29** The organizer sends each participant's link through the iOS share sheet. The button stays available after the first send, labeled "Reenviar", also after the person reveals: the link keeps working, so sending it again is harmless.
 - **BR-30** The "Link enviado" status is recorded when the share sheet completes. iOS does not confirm message delivery.
 - **BR-59** The organizer can change the text sent with each link ("Mensagem de envio", section 5.6a). It uses the tokens `{nome}`, `{grupo}` and `{link}`, replaced when sending. A text without `{link}` still gets the link at the end. The text stays only on the organizer's device, applies to all their groups, and the default text is stored as nothing, so a later change to it reaches the device.
 - **BR-60** When a participant came from the contact picker with a number that can be understood, the organizer can send the link straight to that person's WhatsApp. The number becomes the digits `wa.me` expects (country code, area code and number); a number without a country code is understood only on a device set to Brazil, and one that cannot be understood is dropped. Numbers stay only on the organizer's device (`LocalSettingsStore`, by participant ID), are never sent to the server or logged (BR-55), and are removed when the group is deleted. On the status screen, "Enviar" or "Reenviar" for such a person opens the options "WhatsApp" and "Outros apps" (the share sheet). WhatsApp opens through `https://wa.me/<número>?text=<mensagem>`, which shows the WhatsApp page in Safari when the app is not installed; the link counts as sent once it opens, like a completed share sheet (BR-30). Typed participants keep the share sheet only.
@@ -441,7 +441,7 @@ sequenceDiagram
 1. The list has two sections: "Organizados por você" (`role == organizer`) and "Participando" (`role == participant`).
 2. Within each section, the order is by event date (ascending, no date last) and then by membership date (most recent first).
 3. Each row shows the group name and, below it, the date and number of participants ("24 de dezembro · 8 participantes"); without a date, "Sem data definida" takes the date's place.
-4. Tapping an organized group opens the status screen. Tapping a joined group opens the access screen with the token saved in the membership.
+4. Tapping any group opens the access screen with the token saved in the membership. For a group the person organized, that is their own link: the screen shows their draw and a paper plane button in the bar that opens the status screen, where the links are sent again. The status screen opens directly only right after the draw and after a recovery.
 5. The Firestore listener keeps the list up to date: a group appears after a draw, after opening a link or after a recovery, and disappears after a deletion, an expiration or a recovery on another device.
 
 **Error paths**
@@ -793,7 +793,7 @@ There is no loading: the screen does not access the network.
   - Header: the celebrating mascot (`IllustrationToken.celebrating`), "Sorteio feito!", the message "Envie o link de cada pessoa. Só ela vai ver quem tirou." and the list title: the group name in uppercase with "2 de 4 enviados" on the trailing side (sent links over everyone except the organizer).
   - Rows: organizer first, then the others in alphabetical order (compared with `localizedStandardCompare`). Each row has the avatar with the initial, the name and the status as secondary text.
     - Organizer row: "Gabriel (você)", "Seu link está pronto" and a filled "Meu sorteio" capsule button.
-    - Other rows: "Link não enviado" with an outlined "Enviar" button, "Link enviado" with "Reenviar", or "Já revelou" without a button.
+    - Other rows: "Link não enviado" with an outlined "Enviar" button, "Link enviado" with "Reenviar", or "Já revelou" with "Reenviar" (BR-29).
     - Every button on the list has the same width: the widest of "Meu sorteio", "Enviar" and "Reenviar" at the current text size, so the capsules line up.
 - Privacy note pinned to the bottom: lock symbol and "Como organizador, você vê só o status. O resultado de cada pessoa fica escondido, inclusive de você."
 - Real-time updates through a Firestore listener on `groups/{groupId}/participants` (section 13.3.7).
@@ -859,9 +859,9 @@ There is no loading: the screen does not access the network.
 
 - "Mensagem de envio" → screen 5.6a in a large sheet.
 - "Enviar" or "Reenviar" → share sheet, or the send options when the person has a WhatsApp number (BR-60); "WhatsApp" opens the chat with the message typed.
-- "Meu sorteio" → screen 6 with the organizer's token (read from the organizer's participant document).
+- "Meu sorteio" → screen 6 with the organizer's token (read from the organizer's participant document); back to it when this screen was opened from its paper plane button.
 - "Excluir grupo" → confirmation → group deletion (section 13.3.8) → back to the list.
-- Back, or "Voltar para os grupos" after losing access → group list.
+- Back → previous screen (the list, or screen 6 when opened from its paper plane button). "Voltar para os grupos" after losing access → group list.
 
 **Accessibility:** each row grouped into one element labeled "Ana, Link enviado"; the button inside the row is no longer reachable, so the action is recreated in `accessibilityCustomActions` ("Enviar link para Ana", "Reenviar link para Ana" or "Meu sorteio"); the status does not depend only on the avatar or the button (it is in the text); the capsule is drawn smaller than the button, which keeps a 44 pt touch target; the rules button labeled "Ver regras do grupo".
 
@@ -908,6 +908,7 @@ There is no loading: the screen does not access the network.
 - "Suas sugestões de presente" card (`MyWishesCardView`): pencil on an `accentSoft` tile, the title, a line that follows the person's suggestion count, five segments filled up to that count and a filled button that opens screen 8. With no suggestions: "Ajude quem tirou você: adicione até 5 ideias de presente." and "Adicionar sugestões"; with some: "2 de 5 adicionadas. Que tal mais uma ideia?" and "Adicionar mais"; with 5: "Lista completa. Quem tirou você já pode escolher." and "Ver minhas sugestões". The count is read with `WishService.myWishes(token:)` after the link opens; if that read fails, the card shows the empty text and the screen still opens.
 - "Sugestões dos outros participantes" card (`MembersCardView`, BR-57; the website keeps its "Sugestões do grupo" card): gift on an amber tile, the title, "Veja o que cada pessoa quer ganhar" and a chevron. The whole card is one button that opens screen 6.1. Hidden when the link has no member list.
 - No pinned button: the suggestions card leads to screen 8.
+- Bar, only on the organizer's own link (`GroupAccess.isOrganizer`): a `paperplane` button on the trailing side that opens screen 5, to send or resend the links.
 
 **States**
 
@@ -933,6 +934,7 @@ There is no loading: the screen does not access the network.
 | `groupAccess.myWishes.message.full` | Lista completa. Quem tirou você já pode escolher. |
 | `groupAccess.myWishes.action.add` / `.addMore` / `.view` | Adicionar sugestões / Adicionar mais / Ver minhas sugestões |
 | `groupAccess.myWishes.progress.accessibilityLabel` | %1$lld de %2$lld sugestões |
+| `groupAccess.status.accessibilityLabel` | Enviar links do grupo |
 | `groupAccess.organizerBlocked.title` | Link de outra pessoa |
 | `groupAccess.organizerBlocked.message` | Este link é de outro participante. Como você organiza este grupo, ele não abre neste iPhone para manter o sorteio secreto. |
 
@@ -941,6 +943,7 @@ There is no loading: the screen does not access the network.
 - Reveal card → screen 7.
 - The button of the "Suas sugestões de presente" card → screen 8.
 - "Sugestões dos outros participantes" → screen 6.1.
+- Paper plane button (organizer only) → screen 5. When this screen was opened from "Meu sorteio" on screen 5, it goes back there instead of opening a second status screen.
 - Back → previous screen (list or status).
 
 **Accessibility:** the title with the `.header` trait; the owner notice reads right after it; the reveal card is one button labeled with its title, with the message as its value; after loading, `.layoutChanged` on the header.
@@ -982,7 +985,7 @@ There is no loading: the screen does not access the network.
 
 - Green header (`accent`, `RadiusToken.revealHeader` bottom corners) running under a clear navigation bar with light buttons: "VOCÊ TIROU" (`TypographyToken.sectionHeader`), the name (`TypographyToken.revealName`, 48 pt heavy scaled with the `largeTitle` metrics, in `ColorToken.onAccent`) and the rules line ("Até R$ 100,00 · troca em 20/12", only with the filled-in rules). The header is one accessibility element ("Você tirou Carla"), the first on the screen.
 - Below it, a scroll view with pull to refresh (`UIRefreshControl`):
-  - "SUGESTÕES DE CARLA" with "3 de 5" on the trailing side.
+  - "SUGESTÕES DE CARLA", without a count.
   - One `WishCardView` per suggestion: description in bold; size and color as pills ("Tamanho: M", "Cor: Azul"); notes; the link's site ("amazon.com.br" with the `arrow.up.right` symbol), which opens the `SFSafariViewController`.
   - No suggestions: a card with the default message.
 
@@ -1007,7 +1010,6 @@ There is no loading: the screen does not access the network.
 | `reveal.rulesSummary.eventDate` | Troca em %@ |
 | `reveal.rulesSummary.both` | Até %1$@ · troca em %2$@ |
 | `reveal.section.wishes` | Sugestões de %@ |
-| `reveal.section.count` | %1$lld de %2$lld |
 | `reveal.wishes.empty` | %@ ainda não adicionou sugestões. Volte mais tarde para conferir. |
 | `wish.size` | Tamanho: %@ |
 | `wish.color` | Cor: %@ |
@@ -1217,7 +1219,7 @@ flowchart TD
 |---|---|---|
 | `AppCoordinator` | Creates the window and the group list, decides the initial screen, receives and routes Universal Links, starts the other coordinators and hands over from the creation flow to the group flow | Never (lives with the scene) |
 | `CreateGroupCoordinator` | Modal flow rules → participants → detail → review. Owns the `CreateGroupDraftStore`. Presents the contact picker and the discard confirmation | Draw completed (`.created(GroupID)`) or cancellation (`.cancelled`) |
-| `GroupCoordinator` | Group flow in three modes: `.organizer(GroupID)` opens the status; `.participant(AccessToken)` opens the access screen; `.recovery(RecoveryToken)` runs the preview, the confirmation and the recovery, then opens the status | When the flow's first screen leaves the stack |
+| `GroupCoordinator` | Group flow in three modes: `.organizer(GroupID)` opens the status (right after the draw); `.participant(AccessToken)` opens the access screen (any group from the list, the organizer's included, and personal links); `.recovery(RecoveryToken)` runs the preview, the confirmation and the recovery, then opens the status. Access and status lead to each other without stacking twice: from access, the status's "Meu sorteio" goes back, and deleting the group returns to the list | When the flow's first screen leaves the stack |
 
 **Handover after the draw.** The `CreateGroupCoordinator` finishes with `.created(groupID)`. The `AppCoordinator` removes the child, dismisses the modal and starts a `GroupCoordinator(.organizer(groupID))`, which pushes the status screen on top of the list. This way, the status screen's Back button leads to the list, never back to the review.
 

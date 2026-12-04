@@ -211,16 +211,14 @@ struct GroupListSceneTests {
 
     // MARK: - Navigation
 
-    @Test func selectingAGroupOpensItByRole() async {
+    /// The organizer gets their own draw too; its screen leads on to the status (section 6.2).
+    @Test func selectingAGroupOpensTheSavedLinkWhateverTheRole() async {
         let memberships = [membership("Família"), membership("Amigos", role: .participant)]
         let viewModel = makeViewModel(membershipService: MockMembershipService(updates: [memberships]))
-        var organizedGroups: [GroupID] = []
-        var joinedTokens: [AccessToken] = []
+        var openedTokens: [AccessToken] = []
         viewModel.onNavigation = { navigation in
-            switch navigation {
-            case .openOrganizedGroup(let groupID): organizedGroups.append(groupID)
-            case .openJoinedGroup(let token): joinedTokens.append(token)
-            default: break
+            if case .openGroup(let token) = navigation {
+                openedTokens.append(token)
             }
         }
         await load(viewModel)
@@ -228,8 +226,7 @@ struct GroupListSceneTests {
         viewModel.didSelectGroup(GroupID(rawValue: "Família"))
         viewModel.didSelectGroup(GroupID(rawValue: "Amigos"))
 
-        #expect(organizedGroups == [GroupID(rawValue: "Família")])
-        #expect(joinedTokens == [AccessToken(rawValue: "token-Amigos")])
+        #expect(openedTokens == [AccessToken(rawValue: "token-Família"), AccessToken(rawValue: "token-Amigos")])
     }
 
     @Test func tappingCreateGroupEmitsNavigation() {

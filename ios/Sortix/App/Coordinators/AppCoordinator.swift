@@ -96,9 +96,7 @@ final class AppCoordinator: Coordinator {
             startCreateGroupFlow()
         case .openWebPage(let page):
             presentSafari(for: page)
-        case .openOrganizedGroup(let groupID):
-            startGroupFlow(mode: .organizer(groupID), animated: true)
-        case .openJoinedGroup(let token):
+        case .openGroup(let token):
             startGroupFlow(mode: .participant(token), animated: true)
         }
     }

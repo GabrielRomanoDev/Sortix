@@ -217,13 +217,12 @@ final class GroupStatusViewController: UIViewController {
                 title: String(localized: .groupStatusButtonShare),
                 accessibilityLabel: String(localized: .groupStatusButtonShareAccessibilityLabel(item.name))
             )
-        case .shared:
+        case .shared, .revealed:
+            // A revealed link still works, so the organizer can send it again (BR-29).
             .share(
                 title: String(localized: .groupStatusButtonResend),
                 accessibilityLabel: String(localized: .groupStatusButtonResendAccessibilityLabel(item.name))
             )
-        case .revealed:
-            nil
         }
     }
 
