@@ -1,0 +1,12 @@
+{
+  "name": "sortix-web",
+  "private": true,
+  "type": "module",
+  "description": "Test tooling only; the website itself has no build step.",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "3.2.4"
+  }
+}

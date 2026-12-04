@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sortix</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/access-page.js"></script>
+</head>
+<body>
+  <main id="main">
+    <noscript>
+      <p class="notice">Para ver seu amigo secreto, ative o JavaScript no navegador ou abra o link no app Sortix.</p>
+    </noscript>
+
+    <p id="loading" class="loading" role="status" hidden><span data-i18n="page.loading"></span></p>
+
+    <section id="message-view" class="message" hidden>
+      <h1 id="message-title" tabindex="-1"></h1>
+      <p id="message-text"></p>
+      <button id="message-retry" type="button" class="button button-primary" data-i18n="common.action.retry"></button>
+    </section>
+
+    <section id="access-view" aria-labelledby="group-name" hidden>
+      <header class="page-header">
+        <h1 id="group-name" tabindex="-1"></h1>
+        <p id="group-subtitle" class="secondary"></p>
+      </header>
+
+      <p id="owner-notice" class="notice"></p>
+
+      <button id="reveal-button" type="button" class="reveal-card">
+        <span class="reveal-card-icon" aria-hidden="true">🎁</span>
+        <span class="reveal-card-text">
+          <span id="reveal-title" class="reveal-card-title"></span>
+          <span id="reveal-message" class="reveal-card-message"></span>
+        </span>
+      </button>
+      <p id="revealed-at" class="secondary small" hidden></p>
+
+      <section class="card" aria-labelledby="rules-title">
+        <h2 id="rules-title" class="card-title" data-i18n="groupAccess.section.rules"></h2>
+        <dl id="rules-list" class="rules"></dl>
+        <p id="rules-notes" class="rules-notes" hidden></p>
+        <p id="rules-empty" class="secondary" data-i18n="groupAccess.rules.empty" hidden></p>
+      </section>
+
+      <section id="members-card" class="card" aria-labelledby="members-title" hidden>
+        <h2 id="members-title" class="card-title" data-i18n="groupAccess.section.memberWishes"></h2>
+        <p class="secondary small" data-i18n="groupAccess.memberWishes.footer"></p>
+        <ul id="members-list" class="member-list"></ul>
+      </section>
+    </section>
+
+    <section id="reveal-view" hidden>
+      <header class="reveal-header">
+        <p class="reveal-header-label" data-i18n="reveal.youDrew"></p>
+        <h1 id="receiver-name" class="reveal-header-name" tabindex="-1"></h1>
+        <p id="reveal-rules" class="reveal-header-rules" hidden></p>
+      </header>
+      <div class="section-heading">
+        <h2 id="receiver-wishes-title"></h2>
+        <p id="receiver-wishes-count" class="secondary"></p>
+      </div>
+      <ul id="receiver-wishes" class="wish-list"></ul>
+      <p id="receiver-wishes-empty" class="card secondary" hidden></p>
+      <button id="reveal-back" type="button" class="button button-secondary" data-i18n="common.action.back"></button>
+    </section>
+
+    <section id="wishes-view" aria-labelledby="wishes-title" hidden>
+      <h2 id="wishes-title" data-i18n="myWishes.title"></h2>
+      <p class="secondary" data-i18n="myWishes.intro"></p>
+
+      <p id="wishes-loading" class="loading" role="status" hidden><span data-i18n="page.loading"></span></p>
+      <div id="wishes-error" class="card" hidden>
+        <p id="wishes-error-text"></p>
+        <button id="wishes-retry" type="button" class="button button-secondary"
+                data-i18n="common.action.retry"></button>
+      </div>
+
+      <ul id="wishes-list" class="wish-list"></ul>
+      <p id="wishes-empty" class="card secondary" data-i18n="myWishes.empty" hidden></p>
+      <p id="wishes-limit" class="notice" hidden></p>
+      <p id="wishes-feedback" class="feedback" role="alert"></p>
+
+      <form id="wish-form" class="card form" novalidate hidden>
+        <h3 id="wish-form-title" class="card-title" tabindex="-1"></h3>
+        <fieldset id="wish-fields">
+          <div class="field">
+            <label for="wish-description">
+              <span data-i18n="wishForm.description.label"></span>
+              <span class="secondary" data-i18n="wishForm.description.required"></span>
+            </label>
+            <input id="wish-description" name="description" type="text" autocomplete="off"
+                   data-i18n-placeholder="wishForm.description.placeholder" aria-describedby="wish-description-error">
+            <p id="wish-description-error" class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="wish-size" data-i18n="wishForm.size.label"></label>
+            <input id="wish-size" name="size" type="text" autocomplete="off"
+                   data-i18n-placeholder="wishForm.size.placeholder" aria-describedby="wish-size-error">
+            <p id="wish-size-error" class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="wish-color" data-i18n="wishForm.color.label"></label>
+            <input id="wish-color" name="color" type="text" autocomplete="off"
+                   data-i18n-placeholder="wishForm.color.placeholder" aria-describedby="wish-color-error">
+            <p id="wish-color-error" class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="wish-link" data-i18n="wishForm.link.label"></label>
+            <input id="wish-link" name="link" type="url" inputmode="url" autocomplete="off"
+                   autocapitalize="none" spellcheck="false" data-i18n-placeholder="wishForm.link.placeholder"
+                   aria-describedby="wish-link-error">
+            <p id="wish-link-error" class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="wish-notes" data-i18n="wishForm.notes.label"></label>
+            <textarea id="wish-notes" name="notes" rows="3"
+                      data-i18n-placeholder="wishForm.notes.placeholder" aria-describedby="wish-notes-error"></textarea>
+            <p id="wish-notes-error" class="field-error"></p>
+          </div>
+          <div class="form-actions">
+            <button id="wish-cancel" type="button" class="button button-secondary" data-i18n="common.action.cancel"
+                    hidden></button>
+            <button id="wish-save" type="submit" class="button button-primary" data-i18n="common.action.save"></button>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+
+    <p id="announcer" class="visually-hidden" aria-live="polite"></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "normalization": [
+    { "input": "  Ana  ", "expected": "ana" },
+    { "input": "Aná", "expected": "aná" },
+    { "input": "JOÃO   Pedro", "expected": "joão pedro" },
+    { "input": "Ｍａｒｉａ", "expected": "maria" },
+    { "input": "Mãe", "expected": "mãe" }
+  ],
+  "graphemeCount": [
+    { "input": "Mãe", "expected": 3 },
+    { "input": "👩‍👩‍👧", "expected": 1 },
+    { "input": "Zoë 🎄", "expected": 5 }
+  ]
+}
