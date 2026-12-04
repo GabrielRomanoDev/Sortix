@@ -3,34 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <title>Sortix - Amigo Secreto</title>
   <meta name="description" content="Organize o amigo secreto pelo iPhone, sem cadastro. Cada pessoa recebe um link pessoal e descobre quem tirou.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sortix - Amigo secreto sem papelzinho">
+  <meta property="og:description" content="Crie o grupo, defina as restrições e envie um link para cada pessoa. Só ela descobre quem tirou.">
+  <meta property="og:url" content="https://sortixamigosecreto.com.br/">
+  <meta property="og:image" content="https://sortixamigosecreto.com.br/images/app/banner-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/images/favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="/images/icon-180.png">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
-<body>
+<body class="home">
+  <header class="site-header site-header-wide">
+    <a class="brand" href="/"><img src="/images/icon-180.png" alt="" width="32" height="32">Sortix</a>
+  </header>
+
   <main>
-    <header class="page-header">
-      <h1>Sortix</h1>
-      <p class="secondary">Amigo secreto sem cadastro e sem complicação.</p>
-    </header>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <img class="hero-mascot" src="/images/mascot/celebrating.webp" alt="" width="112" height="112">
+        <h1 id="hero-title">Amigo secreto sem papelzinho</h1>
+        <p class="lead">Crie o grupo, defina as restrições e envie um link para cada pessoa. Só ela descobre quem tirou.</p>
+        <p class="store-badge">Em breve na App Store, para iPhone</p>
+      </div>
+      <img class="hero-image" src="/images/app/hero.webp" width="880" height="864"
+           alt="Telas do Sortix: a lista de participantes, o acesso ao grupo com o cartão “Pressione para revelar quem você tirou” e a tela “Você tirou”.">
+    </section>
 
-    <p class="store-note">Em breve na App Store, para iPhone.</p>
-
-    <section class="card" aria-labelledby="how-title">
-      <h2 id="how-title" class="card-title">Como funciona</h2>
-      <ol class="steps">
-        <li>O organizador cria o grupo no iPhone, com valor, data e local da troca.</li>
-        <li>Adiciona os participantes e, se quiser, define quem não pode tirar quem.</li>
-        <li>Faz o sorteio no próprio iPhone. Nem o organizador vê o resultado dos outros.</li>
-        <li>Envia um link pessoal para cada pessoa, pelo WhatsApp ou outro app.</li>
-        <li>Cada um abre o link, no app ou aqui no site, descobre quem tirou e cadastra sugestões de presente.</li>
+    <section aria-labelledby="how-title">
+      <h2 id="how-title" class="section-title">Como funciona</h2>
+      <p class="section-lead">O organizador faz tudo no iPhone. Os participantes só precisam do link.</p>
+      <ol class="screens">
+        <li class="screen"><img src="/images/app/01-novo.webp" width="600" height="900" loading="lazy"
+             alt="Passo 1: crie o grupo em segundos. Nome, valor máximo, data e local numa tela só."></li>
+        <li class="screen"><img src="/images/app/02-participantes.webp" width="600" height="900" loading="lazy"
+             alt="Passo 2: defina quem não pode tirar quem. Restrições para casais, irmãos ou quem você quiser."></li>
+        <li class="screen"><img src="/images/app/03-sorteio.webp" width="600" height="900" loading="lazy"
+             alt="Passo 3: sorteio feito, link enviado. Cada pessoa recebe o próprio link. Nem o organizador vê o resultado."></li>
+        <li class="screen"><img src="/images/app/04-revelar.webp" width="600" height="900" loading="lazy"
+             alt="Passo 4: cada pessoa vê só o seu sorteio. Pressione para revelar. O segredo fica guardado."></li>
+        <li class="screen"><img src="/images/app/05-voce-tirou.webp" width="600" height="900" loading="lazy"
+             alt="Passo 5: acerte no presente. Veja as sugestões de quem você tirou: tamanho, cor e link."></li>
       </ol>
     </section>
 
-    <section class="card" aria-labelledby="web-title">
-      <h2 id="web-title" class="card-title">Sem iPhone?</h2>
-      <p>Quem recebe o link pode participar pelo navegador, sem instalar nada e sem criar conta.</p>
-    </section>
+    <div class="features">
+      <section class="feature card" aria-labelledby="web-title">
+        <span class="icon-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+        </span>
+        <div>
+          <h2 id="web-title">Sem iPhone?</h2>
+          <p>Quem recebe o link pode participar pelo navegador, sem instalar nada e sem criar conta.</p>
+        </div>
+      </section>
+      <section class="feature card" aria-labelledby="secret-title">
+        <span class="icon-tile icon-tile-warm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <div>
+          <h2 id="secret-title">Segredo de verdade</h2>
+          <p>O sorteio é feito no iPhone do organizador, que também participa sem ver quem tirou quem.</p>
+        </div>
+      </section>
+      <section class="feature card" aria-labelledby="wishes-title">
+        <span class="icon-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-1.5-3-5-3.5-5-1s3 1 5 1c2 0 5 1.5 5-1s-3.5-2-5 1"/></svg>
+        </span>
+        <div>
+          <h2 id="wishes-title">Sugestões de presente</h2>
+          <p>Cada pessoa cadastra até 5 ideias, com tamanho, cor e link, para quem tirou ela acertar.</p>
+        </div>
+      </section>
+    </div>
 
     <footer class="site-footer small secondary">
       <nav aria-label="Links do site">

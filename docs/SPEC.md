@@ -200,7 +200,7 @@ Size limits are centralized in `FieldLimits` (app) and `web/js/limits.js` (websi
 - **BR-59** The organizer can change the text sent with each link ("Mensagem de envio", section 5.6a). It uses the tokens `{nome}`, `{grupo}` and `{link}`, replaced when sending. A text without `{link}` still gets the link at the end. The text stays only on the organizer's device, applies to all their groups, and the default text is stored as nothing, so a later change to it reaches the device.
 - **BR-60** When a participant came from the contact picker with a number that can be understood, the organizer can send the link straight to that person's WhatsApp. The number becomes the digits `wa.me` expects (country code, area code and number); a number without a country code is understood only on a device set to Brazil, and one that cannot be understood is dropped. Numbers stay only on the organizer's device (`LocalSettingsStore`, by participant ID), are never sent to the server or logged (BR-55), and are removed when the group is deleted. On the status screen, "Enviar" or "Reenviar" for such a person opens the options "WhatsApp" and "Outros apps" (the share sheet). WhatsApp opens through `https://wa.me/<número>?text=<mensagem>`, which shows the WhatsApp page in Safari when the app is not installed; the link counts as sent once it opens, like a completed share sheet (BR-30). Typed participants keep the share sheet only.
 - **BR-31** The organizer's row on the status screen shows "(você)" after the name and the "Meu sorteio" button, without a send button.
-- **BR-32** The access screen shows whose link it is ("Link de Bruno" on the reveal card and "Não é Bruno? Não pressione: o sorteio é secreto." below it; the website keeps its own wording) and warns that the link is personal.
+- **BR-32** The access screen shows whose link it is ("Link de Bruno" on the reveal card and "Não é Bruno? Não pressione: o sorteio é secreto." below it, on the app and the website) and warns that the link is personal.
 - **BR-33** Opening the link never records a reveal. Only tapping "Revelar" does. This prevents WhatsApp link previews or bots from marking "Já revelou".
 - **BR-34** The first reveal records date and time. From then on, the access screen shows "Revelado pela primeira vez em <data> às <hora>", in the app and on the website.
 - **BR-35** For each participant, the organizer sees one of these states: "Link não enviado", "Link enviado" or "Já revelou". They never see who drew whom. Like everyone in the group, they can see the suggestions through their own link (BR-57).
@@ -216,7 +216,7 @@ Size limits are centralized in `FieldLimits` (app) and `web/js/limits.js` (websi
 - **BR-42** With 5 suggestions, the add button is replaced by a message about the limit. There is no "X of 5" counter.
 - **BR-43** While the drawn person has no suggestions, the reveal shows a default message.
 - **BR-44** Each person changes only their own suggestions, identified by the token.
-- **BR-57** Anyone with a link of the group sees everyone's suggestions, read only, in the "Sugestões do grupo" card of the access screen (app and website). This lets someone help a person who cannot buy or choose a gift alone, such as an elderly relative. Suggestions never reveal who drew whom.
+- **BR-57** Anyone with a link of the group sees everyone's suggestions, read only, in the "Sugestões dos outros participantes" card of the access screen (app and website). This lets someone help a person who cannot buy or choose a gift alone, such as an elderly relative. Suggestions never reveal who drew whom.
 - **BR-61** Suggestion texts (description, size, color and notes) with a word from the offensive word list are refused before saving, in the app and on the website, with "Este texto tem palavras impróprias. Escreva de outro jeito." The check is word by word after lowercasing and removing accents. The list lives in `OffensiveContentFilter` (app) and `web/js/offensive-words.js` (website), identical, and the cases in `shared/test-vectors/offensive-content.json` (App Store guideline 1.2).
 - **BR-62** Anyone can report someone else's suggestion: "Denunciar" (the options button of the card in the app, a link below the card on the website) opens an email to `sortixamigosecreto@gmail.com` with the person's name, the suggestion and the group ID filled in. It never carries a token. Reports are answered within 24 hours, as the terms of use promise. Without a mail app, the app opens the support page.
 - **BR-63** The organizer can remove someone else's suggestion from screen 8c ("Remover sugestão" in the card options, after confirmation). The rules accept it only from the organizer's device and only when exactly one suggestion goes away. Adding suggestions means accepting the terms of use (`/termos`), linked below the list on screen 8 and on the website.
@@ -909,7 +909,7 @@ There is no loading: the screen does not access the network.
 - Reveal card (`RevealCardView`, `warningSoft`, `hero` radius, the whole card is one button): a white capsule with the owner's initial and "Link de Bruno", the idle mascot (`IllustrationToken.idle`) and "Pressione para revelar quem você tirou". After the first reveal the title stays the same and "Revelado pela primeira vez em 12 de dezembro às 20:14" appears below it (BR-34).
 - Centered note below the reveal card: "Não é Bruno? Não pressione: o sorteio é secreto." (BR-32).
 - "Suas sugestões de presente" card (`MyWishesCardView`): pencil on an `accentSoft` tile, the title, a line that follows the person's suggestion count, five segments filled up to that count and a filled button that opens screen 8. With no suggestions: "Ajude quem tirou você: adicione até 5 ideias de presente." and "Adicionar sugestões"; with some: "2 de 5 adicionadas. Que tal mais uma ideia?" and "Adicionar mais"; with 5: "Lista completa. Quem tirou você já pode escolher." and "Ver minhas sugestões". The count is read with `WishService.myWishes(token:)` after the link opens; if that read fails, the card shows the empty text and the screen still opens.
-- "Sugestões dos outros participantes" card (`MembersCardView`, BR-57; the website keeps its "Sugestões do grupo" card): gift on an amber tile, the title, "Veja o que cada pessoa quer ganhar" and a chevron. The whole card is one button that opens screen 6.1. Hidden when the link has no member list.
+- "Sugestões dos outros participantes" card (`MembersCardView`, BR-57; the website has the same card): gift on an amber tile, the title, "Veja o que cada pessoa quer ganhar" and a chevron. The whole card is one button that opens screen 6.1. Hidden when the link has no member list.
 - No pinned button: the suggestions card leads to screen 8.
 - Bar, only on the organizer's own link (`GroupAccess.isOrganizer`): a `paperplane` button on the trailing side that opens screen 5, to send or resend the links.
 
@@ -1129,19 +1129,19 @@ There is no loading: the screen does not access the network.
 
 ### 5.11 Website screens
 
-The website mirrors screens 6, 7, 8 and 8b in a single page (`access.html`) with alternating sections, and has static pages for recovery, privacy and support.
+The website mirrors screens 6, 6.1, 7, 8 and 8b in a single page (`access.html`) that shows one section at a time, like the app's screens, and has static pages for recovery, privacy and support. It uses the app's Design System (section 6.9): the same light and dark colors as CSS variables in `web/css/styles.css`, the same radii and type scale, and the mascot (`web/images/mascot/`, WebP copies of the Asset Catalog images) in empty, error and waiting states, without a shape behind it.
 
 | Page | Route | Content |
 |---|---|---|
-| Home | `/` | What Sortix is, how it works, the App Store button (a "Em breve na App Store" note until the App Store ID exists) and links to privacy and support |
-| Access | `/g/<token>` → `access.html` | Access section (screen 6) with the "Sugestões do grupo" card, whose members open their suggestions in place (screen 8c), reveal section (screen 7) and "Minhas sugestões" section with the form (screens 8 and 8b) |
+| Home | `/` | What Sortix is, how it works (the five App Store screenshots, `web/images/app/`), the App Store button (a "Em breve na App Store" note until the App Store ID exists) and links to privacy and support |
+| Access | `/g/<token>` → `access.html` | Access section (screen 6: group card, reveal card, "Suas sugestões de presente" card with progress and "Sugestões dos outros participantes" card), members section (screen 6.1, whose members open their suggestions in place as on screen 8c), reveal section (screen 7) and "Minhas sugestões" section with the form (screens 8 and 8b). Each section has a back button to the access section |
 | Recovery | `/r/<token>` → `recovery.html` | Explains that the link must be opened on the iPhone with the app, how to use it and that it must not be shared, and shows the App Store button. Reads no data. |
 | Privacy | `/privacidade` → `privacidade.html` | Privacy policy (section 17.4) |
 | Terms of use | `/termos` → `termos.html` | Rules for suggestions, zero tolerance for offensive content and abusive users, how moderation works (filter, report, organizer removal, answer within 24 hours) and contact (guideline 1.2) |
 | Support | `/suporte` → `suporte.html` | FAQ (draw rules, organizer privacy, link opening in Safari, lost link, recovery, deletion, reporting content) and the contact email `sortixamigosecreto@gmail.com` |
 | Not found | `404.html` | Message and link to the home page |
 
-Static pages (home, recovery, support, privacy, terms and 404) are plain HTML written in pt-BR, with a shared footer linking home, support, privacy and terms. Website rules for the dynamic page: all text through `i18n.js` and inserted with `textContent`; suggestion links with `rel="noopener noreferrer"` and `target="_blank"`; light and dark theme through `prefers-color-scheme`; single-column layout with a maximum width of 600 px; visible focus on every control; `<html lang>` set from the loaded language. The public routes `/privacidade`, `/termos` and `/suporte` are user-facing URLs and stay in pt-BR.
+Static pages (home, recovery, support, privacy, terms and 404) are plain HTML written in pt-BR, with a shared header with the app icon and a shared footer linking home, support, privacy and terms. Website rules for the dynamic page: all text through `i18n.js` and inserted with `textContent`; suggestion links with `rel="noopener noreferrer"` and `target="_blank"`; light and dark theme through `prefers-color-scheme`; single-column layout with a maximum width of 600 px; visible focus on every control; `<html lang>` set from the loaded language. The public routes `/privacidade`, `/termos` and `/suporte` are user-facing URLs and stay in pt-BR.
 
 ### 5.12 Shared keys
 
@@ -2416,7 +2416,7 @@ Write: the organizer at creation; any signed-in client that knows the token may 
 | `wishesUpdatedAt` | timestamp or null | Token proof for suggestion writes |
 | `creatorUid` | string | Organizer's UID at creation |
 | `expiresAt` | timestamp | Expiration |
-| `members` | array of `{ id, name }` | Every participant's ID and name, for the "Sugestões do grupo" card (BR-57). Missing on links created before it existed |
+| `members` | array of `{ id, name }` | Every participant's ID and name, for the "Sugestões dos outros participantes" card (BR-57). Missing on links created before it existed |
 
 ```json
 {

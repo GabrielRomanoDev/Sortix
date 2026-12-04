@@ -28,6 +28,25 @@ export function applyStaticTexts(root = document) {
   });
 }
 
+/** The first character of a name as a person reads it (a whole emoji or accented letter), in upper case. */
+export function initial(name) {
+  const trimmed = name.trim();
+  if (!trimmed) {
+    return "";
+  }
+  const [first] = typeof Intl.Segmenter === "function"
+    ? [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(trimmed)].map((part) => part.segment)
+    : [...trimmed];
+  return first.toLocaleUpperCase();
+}
+
+/** A decorative circle with the initial, colored by position like the app's `avatarColors(at:)`. */
+export function avatar(name, index) {
+  const node = element("span", { className: `avatar avatar-medium avatar-${(index % 6) + 1}`, text: initial(name) });
+  node.setAttribute("aria-hidden", "true");
+  return node;
+}
+
 /** The host shown on a suggestion link, without "www.". */
 function siteName(link) {
   try {

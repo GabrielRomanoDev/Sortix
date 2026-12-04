@@ -1,14 +1,15 @@
 import { addWish, loadMemberWishes, loadMyWishes, removeWish, reveal, resolveLink, updateWish } from "./data.js";
 import { Reason } from "./errors.js";
-import { formatDate, formatDateTime, formatMoney, loadMessages, t, tPlural } from "./i18n.js";
+import { formatDate, formatDateTime, formatMoney, loadMessages, t } from "./i18n.js";
 import { LIMITS } from "./limits.js";
-import { applyStaticTexts, byId, element, wishCard } from "./render.js";
+import { applyStaticTexts, avatar, byId, element, initial, wishCard } from "./render.js";
 import { reportHref } from "./report.js";
 import { createWishesSection } from "./wishes.js";
 
-// The participant page at /g/<token> (flows 4.6, 4.7 and 4.8): access, reveal and own suggestions.
+// The participant page at /g/<token> (flows 4.6, 4.7 and 4.8): access, the other participants'
+// suggestions, reveal and own suggestions, each shown as its own screen, like the app.
 
-const VIEWS = ["loading", "message-view", "access-view", "reveal-view", "wishes-view"];
+const VIEWS = ["loading", "message-view", "access-view", "members-view", "reveal-view", "wishes-view"];
 
 const token = decodeURIComponent(window.location.pathname.split("/")[2] ?? "");
 
@@ -18,12 +19,14 @@ const wishes = createWishesSection({
   update: (wishId, input) => updateWish(token, wishId, input),
   remove: (wishId) => removeWish(token, wishId),
   onLinkLost: () => showError(Reason.LINK_NOT_FOUND),
+  onChange: (count) => renderWishesSummary(count),
 });
 
 function showOnly(...ids) {
   VIEWS.forEach((id) => {
     byId(id).hidden = !ids.includes(id);
   });
+  window.scrollTo(0, 0);
 }
 
 function focus(id) {
@@ -35,12 +38,18 @@ function focus(id) {
 /** Invalid links have no retry; anything else offers "Tentar novamente". */
 function showError(reason, retry) {
   const texts = {
-    [Reason.INVALID_TOKEN]: ["common.invalidLink.title", "common.invalidLink.message"],
-    [Reason.LINK_NOT_FOUND]: ["common.invalidLink.title", "common.invalidLink.message"],
-    [Reason.ORGANIZER_LINK_BLOCKED]: ["groupAccess.organizerBlocked.title", "groupAccess.organizerBlocked.message"],
-    [Reason.NETWORK]: ["common.error.network.title", "common.error.network.message"],
+    [Reason.INVALID_TOKEN]: ["common.invalidLink.title", "common.invalidLink.message", "confused"],
+    [Reason.LINK_NOT_FOUND]: ["common.invalidLink.title", "common.invalidLink.message", "confused"],
+    [Reason.ORGANIZER_LINK_BLOCKED]: [
+      "groupAccess.organizerBlocked.title",
+      "groupAccess.organizerBlocked.message",
+      "confused",
+    ],
+    [Reason.NETWORK]: ["common.error.network.title", "common.error.network.message", "offline"],
   };
-  const [title, message] = texts[reason] ?? ["common.error.generic.title", "common.error.generic.message"];
+  const [title, message, mascot] = texts[reason]
+    ?? ["common.error.generic.title", "common.error.generic.message", "dizzy"];
+  byId("message-mascot").src = `/images/mascot/${mascot}.webp`;
   byId("message-title").textContent = t(title);
   byId("message-text").textContent = t(message);
   const retryButton = byId("message-retry");
@@ -59,56 +68,79 @@ async function openLink() {
   try {
     const link = await resolveLink(token);
     renderAccess(link);
-    showOnly("access-view", "wishes-view");
-    focus("group-name");
+    showAccess();
+    renderWishesSummary(0);
     wishes.load();
   } catch (error) {
     showError(error.reason, openLink);
   }
 }
 
+function showAccess(focusId = "group-name") {
+  showOnly("access-view");
+  focus(focusId);
+}
+
 function renderAccess(link) {
   document.title = `${link.groupName} · Sortix`;
   byId("group-name").textContent = link.groupName;
-  byId("group-subtitle").textContent = tPlural("groupAccess.subtitle", link.participantCount);
-  byId("owner-notice").textContent = t("groupAccess.ownerNotice", { name: link.participantName });
+  renderDetails(link.rules);
 
-  const titleKey = link.revealedAt ? "groupAccess.reveal.titleAgain" : "groupAccess.reveal.title";
-  byId("reveal-title").textContent = t(titleKey);
-  byId("reveal-message").textContent = t("groupAccess.reveal.message");
+  byId("owner-initial").textContent = initial(link.participantName);
+  byId("reveal-owner").textContent = t("groupAccess.reveal.owner", { name: link.participantName });
+  byId("reveal-title").textContent = t("groupAccess.reveal.title");
+  byId("owner-notice").textContent = t("groupAccess.ownerNotice", { name: link.participantName });
   const revealedAt = byId("revealed-at");
   revealedAt.hidden = !link.revealedAt;
   if (link.revealedAt) {
     revealedAt.textContent = t("groupAccess.revealedAt", formatDateTime(link.revealedAt));
   }
-  renderRules(link.rules);
   renderMembers(link);
 }
 
-function renderRules(rules) {
-  const items = [];
-  if (rules.maxGiftValue) {
-    items.push(["groupRules.maxValue.label", formatMoney(rules.maxGiftValue)]);
-  }
-  if (rules.eventDate) {
-    items.push(["groupRules.eventDate.label", formatDate(rules.eventDate)]);
-  }
-  if (rules.location) {
-    items.push(["groupRules.location.label", rules.location]);
-  }
-  const list = byId("rules-list");
-  list.replaceChildren();
-  items.forEach(([label, value]) => {
-    const row = element("div", { className: "rule" });
-    row.append(element("dt", { text: t(label) }), element("dd", { text: value }));
-    list.append(row);
-  });
-  list.hidden = items.length === 0;
+/** Location, date and notes, only the ones the organizer filled in (the value is on the reveal). */
+function renderDetails(rules) {
+  const location = rules.location ?? "";
+  const date = rules.eventDate ? formatDate(rules.eventDate, { day: "numeric", month: "short", year: "numeric" }) : "";
+  byId("group-location-value").textContent = location;
+  byId("group-location").hidden = !location;
+  byId("group-date-value").textContent = date;
+  byId("group-date").hidden = !date;
+  byId("group-details").hidden = !location && !date;
 
-  const notes = byId("rules-notes");
-  notes.textContent = rules.notes ?? "";
-  notes.hidden = !rules.notes;
-  byId("rules-empty").hidden = items.length > 0 || Boolean(rules.notes);
+  const notes = rules.notes ?? "";
+  byId("group-notes").textContent = notes;
+  byId("group-notes").hidden = !notes;
+  byId("group-notes-divider").hidden = !notes;
+}
+
+// MARK: - Own suggestions summary
+
+/** The "Suas sugestões de presente" card: a line, five segments and the button follow the count. */
+function renderWishesSummary(count) {
+  const max = LIMITS.maxWishes;
+  let messageKey = "groupAccess.myWishes.message.partial";
+  let actionKey = "groupAccess.myWishes.action.addMore";
+  if (count === 0) {
+    messageKey = "groupAccess.myWishes.message.empty";
+    actionKey = "groupAccess.myWishes.action.add";
+  } else if (count >= max) {
+    messageKey = "groupAccess.myWishes.message.full";
+    actionKey = "groupAccess.myWishes.action.view";
+  }
+  byId("my-wishes-message").textContent = t(messageKey, { count, max });
+  byId("my-wishes-button").textContent = t(actionKey);
+
+  const progress = byId("my-wishes-progress");
+  progress.setAttribute("aria-label", t("groupAccess.myWishes.progress.accessibilityLabel", { count, max }));
+  [...progress.children].forEach((segment, index) => {
+    segment.classList.toggle("is-filled", index < count);
+  });
+}
+
+function openWishes() {
+  showOnly("wishes-view");
+  focus("wishes-title");
 }
 
 // MARK: - Group suggestions
@@ -119,17 +151,18 @@ function renderMembers(link) {
     .filter((member) => member.id !== link.participantId)
     .sort((first, second) => first.name.localeCompare(second.name, document.documentElement.lang));
   const list = byId("members-list");
-  list.replaceChildren(...members.map((member) => memberItem(member, link.groupId)));
-  byId("members-card").hidden = members.length === 0;
+  list.replaceChildren(...members.map((member, index) => memberItem(member, index, link.groupId)));
+  byId("members-button").hidden = members.length === 0;
 }
 
-function memberItem(member, groupId) {
+function memberItem(member, index, groupId) {
   const item = element("li", { className: "member" });
   const panelId = `member-${member.id}`;
-  const button = element("button", { className: "member-button", text: member.name });
+  const button = element("button", { className: "member-button" });
   button.type = "button";
   button.setAttribute("aria-expanded", "false");
   button.setAttribute("aria-controls", panelId);
+  button.append(avatar(member.name, index), element("span", { className: "member-name", text: member.name }));
   const panel = element("div", { className: "member-panel" });
   panel.id = panelId;
   panel.hidden = true;
@@ -195,9 +228,6 @@ function renderReveal(result) {
   rulesLine.hidden = !summary;
 
   byId("receiver-wishes-title").textContent = t("reveal.section.wishes", { name: result.receiverName });
-  const count = byId("receiver-wishes-count");
-  count.textContent = t("reveal.section.count", { count: result.wishes.length, max: LIMITS.maxWishes });
-  count.hidden = result.wishes.length === 0;
 
   const list = byId("receiver-wishes");
   list.replaceChildren(...result.wishes.map((wish) => {
@@ -210,9 +240,8 @@ function renderReveal(result) {
     item.append(wishCard(wish, { reportHref: href }));
     return item;
   }));
-  const empty = byId("receiver-wishes-empty");
-  empty.textContent = t("reveal.wishes.empty", { name: result.receiverName });
-  empty.hidden = result.wishes.length > 0;
+  byId("receiver-wishes-empty-text").textContent = t("reveal.wishes.empty", { name: result.receiverName });
+  byId("receiver-wishes-empty").hidden = result.wishes.length > 0;
 }
 
 /** "Até R$ 100,00 · troca em 20/12", with only the filled-in rules. */
@@ -241,6 +270,13 @@ async function start() {
   applyStaticTexts();
   byId("reveal-button").addEventListener("click", openReveal);
   byId("reveal-back").addEventListener("click", openLink);
+  byId("my-wishes-button").addEventListener("click", openWishes);
+  byId("wishes-back").addEventListener("click", () => showAccess("my-wishes-button"));
+  byId("members-button").addEventListener("click", () => {
+    showOnly("members-view");
+    focus("members-title");
+  });
+  byId("members-back").addEventListener("click", () => showAccess("members-button"));
   openLink();
 }
 

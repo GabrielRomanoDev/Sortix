@@ -9,8 +9,9 @@ import { hasErrors, validateWish } from "./validation.js";
 const FIELDS = ["description", "size", "color", "link", "notes"];
 
 /**
- * `operations` has `load`, `add`, `update` and `remove`, each returning the updated list, and
- * `onLinkLost`, called when the link stops being valid.
+ * `operations` has `load`, `add`, `update` and `remove`, each returning the updated list,
+ * `onLinkLost`, called when the link stops being valid, and `onChange`, called with the number of
+ * suggestions whenever the list is shown, for the summary card on the access screen.
  */
 export function createWishesSection(operations) {
   let wishes = [];
@@ -65,6 +66,7 @@ export function createWishesSection(operations) {
   // MARK: - Rendering
 
   function render() {
+    operations.onChange?.(wishes.length);
     byId("wishes-list").replaceChildren(...wishes.map(listItem));
     byId("wishes-empty").hidden = wishes.length > 0;
 

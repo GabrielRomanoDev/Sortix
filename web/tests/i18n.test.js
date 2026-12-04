@@ -22,7 +22,9 @@ describe("pickLanguage", () => {
 describe("t", () => {
   test("replaces named parameters", () => {
     expect(t("groupAccess.ownerNotice", { name: "Bruno" }))
-      .toBe("Este link é de Bruno. Não é você? Não revele: o sorteio é secreto.");
+      .toBe("Não é Bruno? Não pressione: o sorteio é secreto.");
+    expect(t("groupAccess.myWishes.message.partial", { count: 2, max: 5 }))
+      .toBe("2 de 5 adicionadas. Que tal mais uma ideia?");
   });
 
   test("returns the key when it is missing", () => {
@@ -32,8 +34,8 @@ describe("t", () => {
 
 describe("tPlural", () => {
   test("picks the plural category", () => {
-    expect(tPlural("groupAccess.subtitle", 1)).toBe("1 participante");
-    expect(tPlural("groupAccess.subtitle", 5)).toBe("5 participantes");
+    expect(tPlural("myWishes.limitReached", 1)).toBe("Você já tem 1 sugestão. Para incluir outra, edite ou remova uma.");
+    expect(tPlural("myWishes.limitReached", 5)).toBe("Você já tem 5 sugestões. Para incluir outra, edite ou remova uma.");
   });
 });
 

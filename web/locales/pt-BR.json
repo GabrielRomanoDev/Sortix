@@ -26,36 +26,40 @@
     }
   },
   "groupAccess": {
-    "subtitle": {
-      "one": "{count} participante",
-      "other": "{count} participantes"
-    },
-    "ownerNotice": "Este link é de {name}. Não é você? Não revele: o sorteio é secreto.",
+    "ownerNotice": "Não é {name}? Não pressione: o sorteio é secreto.",
     "reveal": {
-      "title": "Revelar quem você tirou",
-      "titleAgain": "Ver quem você tirou",
-      "message": "Veja o nome e as sugestões de presente"
+      "owner": "Link de {name}",
+      "title": "Pressione para revelar quem você tirou"
     },
-    "revealedAt": "Revelado pela primeira vez em {date} às {time}.",
+    "revealedAt": "Revelado pela primeira vez em {date} às {time}",
     "section": {
-      "rules": "Regras do grupo",
-      "memberWishes": "Sugestões do grupo"
-    },
-    "rules": {
-      "empty": "O organizador não definiu regras."
+      "memberWishes": "Sugestões dos outros participantes"
     },
     "organizerBlocked": {
       "title": "Link de outra pessoa",
       "message": "Este link é de outro participante. Como você organiza este grupo, ele não abre aqui para manter o sorteio secreto."
     },
     "memberWishes": {
-      "footer": "Veja o que cada pessoa gostaria de ganhar."
+      "footer": "Veja o que cada pessoa quer ganhar"
+    },
+    "myWishes": {
+      "title": "Suas sugestões de presente",
+      "message": {
+        "empty": "Ajude quem tirou você: adicione até {max} ideias de presente.",
+        "partial": "{count} de {max} adicionadas. Que tal mais uma ideia?",
+        "full": "Lista completa. Quem tirou você já pode escolher."
+      },
+      "action": {
+        "add": "Adicionar sugestões",
+        "addMore": "Adicionar mais",
+        "view": "Ver minhas sugestões"
+      },
+      "progress": {
+        "accessibilityLabel": "{count} de {max} sugestões"
+      }
     }
   },
   "groupRules": {
-    "maxValue": {
-      "label": "Valor máximo"
-    },
     "eventDate": {
       "label": "Data"
     },
@@ -71,8 +75,7 @@
       "both": "Até {value} · troca em {date}"
     },
     "section": {
-      "wishes": "Sugestões de {name}",
-      "count": "{count} de {max}"
+      "wishes": "Sugestões de {name}"
     },
     "wishes": {
       "empty": "{name} ainda não adicionou sugestões. Volte mais tarde para conferir."
@@ -92,7 +95,7 @@
   "myWishes": {
     "title": "Minhas sugestões",
     "intro": "Quem tirar você verá estas sugestões.",
-    "empty": "Você ainda não adicionou sugestões.",
+    "empty": "O que você quer ganhar?",
     "limitReached": {
       "one": "Você já tem {count} sugestão. Para incluir outra, edite ou remova uma.",
       "other": "Você já tem {count} sugestões. Para incluir outra, edite ou remova uma."
