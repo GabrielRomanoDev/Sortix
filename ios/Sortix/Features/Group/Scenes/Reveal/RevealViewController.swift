@@ -123,6 +123,7 @@ final class RevealViewController: UIViewController {
     private func makeCard(for wish: WishItem) -> UIView {
         let card = WishCardView()
         card.configure(with: wish, onOpenLink: { [weak self] in self?.viewModel.didTapLink(of: wish.id) })
+        card.setOptions(onReport: { [weak self] in self?.viewModel.didTapReport(of: wish.id) }, onRemove: nil)
         return card
     }
 

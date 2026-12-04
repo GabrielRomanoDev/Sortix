@@ -83,6 +83,10 @@
     "color": "Cor: {value}",
     "link": {
       "accessibilityLabel": "Abrir o link da sugestão em {site}"
+    },
+    "report": {
+      "action": "Denunciar",
+      "accessibilityLabel": "Denunciar a sugestão “{description}”"
     }
   },
   "myWishes": {
@@ -104,6 +108,10 @@
     "announcement": {
       "saved": "Sugestão salva",
       "removed": "Sugestão removida"
+    },
+    "terms": {
+      "notice": "Ao adicionar sugestões, você concorda com os",
+      "link": "Termos de uso"
     }
   },
   "wishForm": {
@@ -139,7 +147,8 @@
       }
     },
     "error": {
-      "notFound": "Esta sugestão não existe mais."
+      "notFound": "Esta sugestão não existe mais.",
+      "offensive": "Este texto tem palavras impróprias. Escreva de outro jeito."
     }
   },
   "validation": {
@@ -147,5 +156,9 @@
       "one": "Use no máximo {count} caractere.",
       "other": "Use no máximo {count} caracteres."
     }
+  },
+  "wishReport": {
+    "subject": "Denúncia de conteúdo no Sortix",
+    "body": "Quero denunciar uma sugestão de presente imprópria.\n\nPessoa: {name}\nSugestão: {description}\nCódigo do grupo: {group}\n\nMotivo (opcional):\n"
   }
 }

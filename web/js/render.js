@@ -37,8 +37,11 @@ function siteName(link) {
   }
 }
 
-/** A suggestion card, the same layout on the reveal and on "Minhas sugestões". */
-export function wishCard(wish) {
+/**
+ * A suggestion card, the same layout on the reveal and on "Minhas sugestões". Someone else's
+ * suggestion gets `reportHref`, which adds the "Denunciar" link (BR-62).
+ */
+export function wishCard(wish, { reportHref } = {}) {
   const card = element("article", { className: "wish-card" });
   card.append(element("p", { className: "wish-title", text: wish.description }));
 
@@ -66,6 +69,12 @@ export function wishCard(wish) {
     anchor.setAttribute("aria-label", t("wish.link.accessibilityLabel", { site }));
     anchor.append(element("span", { className: "wish-link-arrow", text: " ↗" }));
     card.append(anchor);
+  }
+  if (reportHref) {
+    const report = element("a", { className: "wish-report small", text: t("wish.report.action") });
+    report.href = reportHref;
+    report.setAttribute("aria-label", t("wish.report.accessibilityLabel", { description: wish.description }));
+    card.append(report);
   }
   return card;
 }

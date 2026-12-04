@@ -77,6 +77,31 @@ final class FirebaseWishService: WishServiceProtocol, @unchecked Sendable {
         try await change(.remove(wishID), token: token)
     }
 
+    func removeMemberWish(_ wishID: WishID, of participantID: ParticipantID, in groupID: GroupID) async throws {
+        do {
+            _ = try await authService.ensureSignedIn()
+            let listReference = firestore.document(FirestorePaths.wishList(of: participantID, in: groupID))
+            _ = try await firestore.runTransaction { transaction, errorPointer in
+                do {
+                    let list = try transaction.getDocument(listReference)
+                    var wishes = list.get("wishes") as? [String: Any] ?? [:]
+                    guard wishes[wishID.rawValue] != nil else { return nil }
+                    wishes[wishID.rawValue] = nil
+                    // `expiresAt` keeps its stored value, as the rules require.
+                    transaction.updateData([
+                        "wishes": wishes,
+                        "updatedAt": FieldValue.serverTimestamp()
+                    ], forDocument: listReference)
+                } catch {
+                    errorPointer?.pointee = error as NSError
+                }
+                return nil
+            }
+        } catch {
+            throw FirebaseErrorMapper.serviceError(from: error, operation: .moderateWish)
+        }
+    }
+
     // MARK: - Transaction
 
     private func change(_ change: WishChange, token: AccessToken) async throws {

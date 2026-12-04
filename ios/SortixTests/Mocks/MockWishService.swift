@@ -13,6 +13,8 @@ final class MockWishService: WishServiceProtocol {
         var addedDrafts: [WishDraft] = []
         var updatedWishes: [(wish: Wish, draft: WishDraft)] = []
         var removedIDs: [WishID] = []
+        var removedMemberWishIDs: [WishID] = []
+        var removeMemberWishResult: Result<Void, ServiceError> = .success(())
         var requestedMemberIDs: [ParticipantID] = []
     }
 
@@ -43,6 +45,14 @@ final class MockWishService: WishServiceProtocol {
 
     var removedIDs: [WishID] {
         lockedState.withLock { $0.removedIDs }
+    }
+
+    var removedMemberWishIDs: [WishID] {
+        lockedState.withLock { $0.removedMemberWishIDs }
+    }
+
+    func setRemoveMemberWishResult(_ result: Result<Void, ServiceError>) {
+        lockedState.withLock { $0.removeMemberWishResult = result }
     }
 
     func myWishes(token: AccessToken) async throws -> [Wish] {
@@ -85,6 +95,14 @@ final class MockWishService: WishServiceProtocol {
         let result = lockedState.withLock { state in
             state.removedIDs.append(wishID)
             return state.removeResult
+        }
+        try result.get()
+    }
+
+    func removeMemberWish(_ wishID: WishID, of participantID: ParticipantID, in groupID: GroupID) async throws {
+        let result = lockedState.withLock { state in
+            state.removedMemberWishIDs.append(wishID)
+            return state.removeMemberWishResult
         }
         try result.get()
     }

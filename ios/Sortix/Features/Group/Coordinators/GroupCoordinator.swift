@@ -119,10 +119,15 @@ final class GroupCoordinator: Coordinator {
         return MyWishesViewController(viewModel: viewModel)
     }
 
-    private func makeGroupMembersScene(for members: [GroupAccess.Member], in groupID: GroupID) -> UIViewController {
+    private func makeGroupMembersScene(
+        for members: [GroupAccess.Member],
+        in groupID: GroupID,
+        isOrganizer: Bool
+    ) -> UIViewController {
         let viewModel = GroupMembersViewModel(
             members: members,
             groupID: groupID,
+            isOrganizer: isOrganizer,
             wishService: dependencies.wishService
         )
         viewModel.onNavigation = { [weak self] navigation in
@@ -131,10 +136,15 @@ final class GroupCoordinator: Coordinator {
         return GroupMembersViewController(viewModel: viewModel)
     }
 
-    private func makeMemberWishesScene(for member: GroupAccess.Member, in groupID: GroupID) -> UIViewController {
+    private func makeMemberWishesScene(
+        for member: GroupAccess.Member,
+        in groupID: GroupID,
+        isOrganizer: Bool
+    ) -> UIViewController {
         let viewModel = MemberWishesViewModel(
             member: member,
             groupID: groupID,
+            isOrganizer: isOrganizer,
             wishService: dependencies.wishService,
             crashReporter: dependencies.crashReporter
         )
@@ -217,8 +227,9 @@ final class GroupCoordinator: Coordinator {
             router.push(makeRevealScene(for: token), animated: true, onPop: nil)
         case .myWishes(let token):
             router.push(makeMyWishesScene(for: token), animated: true, onPop: nil)
-        case .groupMembers(let members, let groupID):
-            router.push(makeGroupMembersScene(for: members, in: groupID), animated: true, onPop: nil)
+        case .groupMembers(let members, let groupID, let isOrganizer):
+            let scene = makeGroupMembersScene(for: members, in: groupID, isOrganizer: isOrganizer)
+            router.push(scene, animated: true, onPop: nil)
         case .groupStatus(let groupID):
             if isAboveStatus {
                 router.pop(animated: true)
@@ -230,8 +241,9 @@ final class GroupCoordinator: Coordinator {
 
     private func handle(_ navigation: GroupMembersViewModel.Navigation) {
         switch navigation {
-        case .memberWishes(let member, let groupID):
-            router.push(makeMemberWishesScene(for: member, in: groupID), animated: true, onPop: nil)
+        case .memberWishes(let member, let groupID, let isOrganizer):
+            let scene = makeMemberWishesScene(for: member, in: groupID, isOrganizer: isOrganizer)
+            router.push(scene, animated: true, onPop: nil)
         }
     }
 
@@ -239,6 +251,8 @@ final class GroupCoordinator: Coordinator {
         switch navigation {
         case .openLink(let url):
             presentSafari(for: url)
+        case .reportWish(let report):
+            openReportEmail(for: report)
         }
     }
 
@@ -246,6 +260,8 @@ final class GroupCoordinator: Coordinator {
         switch navigation {
         case .openLink(let url):
             presentSafari(for: url)
+        case .reportWish(let report):
+            openReportEmail(for: report)
         }
     }
 
@@ -257,6 +273,8 @@ final class GroupCoordinator: Coordinator {
             router.present(makeWishFormScene(mode: .edit(wish), token: token), animated: true)
         case .openLink(let url):
             presentSafari(for: url)
+        case .openTerms:
+            presentSafari(for: WebPage.terms.url)
         }
     }
 
@@ -276,6 +294,19 @@ final class GroupCoordinator: Coordinator {
         let safari = SFSafariViewController(url: url)
         safari.preferredControlTintColor = ColorToken.accent
         router.present(safari, animated: true)
+    }
+
+    /// Opens the mail app with the report filled in (BR-62). Without a mail app, the support page
+    /// shows the address instead.
+    private func openReportEmail(for report: WishReport) {
+        guard let url = SupportEmail.reportURL(for: report) else {
+            presentSafari(for: WebPage.support.url)
+            return
+        }
+        UIApplication.shared.open(url) { [weak self] opened in
+            guard !opened else { return }
+            self?.presentSafari(for: WebPage.support.url)
+        }
     }
 
     /// `wa.me` opens WhatsApp when it is installed, otherwise its page in Safari (BR-60).

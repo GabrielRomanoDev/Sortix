@@ -9,6 +9,7 @@ enum IconToken: String, CaseIterable {
     case selectionOff = "circle"
     case selectionOn = "checkmark.circle.fill"
     case trash = "trash"
+    case report = "flag"
     case person = "person"
     case participating = "person.2"
     case disclosure = "chevron.right"

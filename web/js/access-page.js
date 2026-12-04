@@ -3,6 +3,7 @@ import { Reason } from "./errors.js";
 import { formatDate, formatDateTime, formatMoney, loadMessages, t, tPlural } from "./i18n.js";
 import { LIMITS } from "./limits.js";
 import { applyStaticTexts, byId, element, wishCard } from "./render.js";
+import { reportHref } from "./report.js";
 import { createWishesSection } from "./wishes.js";
 
 // The participant page at /g/<token> (flows 4.6, 4.7 and 4.8): access, reveal and own suggestions.
@@ -156,7 +157,8 @@ async function loadMember(member, groupId, panel) {
     const list = element("ul", { className: "wish-list" });
     memberWishes.forEach((wish) => {
       const item = element("li");
-      item.append(wishCard(wish));
+      const href = reportHref({ groupId, memberName: member.name, description: wish.description });
+      item.append(wishCard(wish, { reportHref: href }));
       list.append(item);
     });
     panel.replaceChildren(list);
@@ -200,7 +202,12 @@ function renderReveal(result) {
   const list = byId("receiver-wishes");
   list.replaceChildren(...result.wishes.map((wish) => {
     const item = element("li");
-    item.append(wishCard(wish));
+    const href = reportHref({
+      groupId: result.groupId,
+      memberName: result.receiverName,
+      description: wish.description,
+    });
+    item.append(wishCard(wish, { reportHref: href }));
     return item;
   }));
   const empty = byId("receiver-wishes-empty");

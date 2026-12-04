@@ -37,6 +37,18 @@
         }
       }
     },
+    "about.menu.terms": {
+      "comment": "About menu item that opens the terms of use page.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termos de uso"
+          }
+        }
+      }
+    },
     "about.menu.version": {
       "comment": "Disabled About menu item showing the app version. %@ is the version number, such as 1.0.",
       "extractionState": "manual",
@@ -1769,6 +1781,18 @@
         }
       }
     },
+    "memberWishes.remove.message": {
+      "comment": "Message of the confirmation before the organizer removes someone else's suggestion. %1$@ is the suggestion description; %2$@ is the person's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@”, de %2$@, deixará de aparecer para todo o grupo."
+          }
+        }
+      }
+    },
     "memberWishes.section.title": {
       "comment": "Section title above someone else's gift suggestions, below their name.",
       "extractionState": "manual",
@@ -1897,6 +1921,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remover sugestão?"
+          }
+        }
+      }
+    },
+    "myWishes.termsNotice": {
+      "comment": "Tappable line below the suggestions that opens the terms of use page.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ao adicionar sugestões, você concorda com os Termos de uso."
           }
         }
       }
@@ -2645,6 +2681,42 @@
         }
       }
     },
+    "wishCard.options.accessibilityLabel": {
+      "comment": "Accessibility label of the options button on someone else's suggestion card.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opções da sugestão"
+          }
+        }
+      }
+    },
+    "wishCard.options.remove": {
+      "comment": "Menu item, only for the organizer, that removes someone else's offensive suggestion.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover sugestão"
+          }
+        }
+      }
+    },
+    "wishCard.options.report": {
+      "comment": "Menu item on someone else's suggestion that prepares an email to report offensive content.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denunciar"
+          }
+        }
+      }
+    },
     "wishForm.color.label": {
       "comment": "Label of the optional color field.",
       "extractionState": "manual",
@@ -2725,6 +2797,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esta sugestão não existe mais."
+          }
+        }
+      }
+    },
+    "wishForm.error.offensive": {
+      "comment": "Error below a suggestion field whose text has an offensive word.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este texto tem palavras impróprias. Escreva de outro jeito."
           }
         }
       }
@@ -2833,6 +2917,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Editar sugestão"
+          }
+        }
+      }
+    },
+    "wishReport.email.body": {
+      "comment": "Body of the email that reports an offensive suggestion. %1$@ is the person's name, %2$@ the suggestion description and %3$@ the group's technical code.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quero denunciar uma sugestão de presente imprópria.\n\nPessoa: %1$@\nSugestão: %2$@\nCódigo do grupo: %3$@\n\nMotivo (opcional):\n"
+          }
+        }
+      }
+    },
+    "wishReport.email.subject": {
+      "comment": "Subject of the email that reports an offensive suggestion to support.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denúncia de conteúdo no Sortix"
           }
         }
       }

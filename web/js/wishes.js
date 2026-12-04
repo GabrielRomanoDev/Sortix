@@ -135,6 +135,8 @@ export function createWishesSection(operations) {
         return t("wishForm.description.error.empty");
       case "invalidLink":
         return t("wishForm.link.error.invalid");
+      case "offensiveContent":
+        return t("wishForm.error.offensive");
       default:
         return tPlural("validation.tooLong", error.limit);
     }

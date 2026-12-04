@@ -17,4 +17,9 @@ protocol WishServiceProtocol: Sendable {
 
     /// Removing a suggestion that no longer exists counts as success.
     func removeWish(_ wishID: WishID, token: AccessToken) async throws
+
+    /// The organizer removes someone else's suggestion that is offensive (BR-63). The rules accept
+    /// it only from the organizer's device and only when exactly one suggestion goes away. A
+    /// suggestion that no longer exists counts as success.
+    func removeMemberWish(_ wishID: WishID, of participantID: ParticipantID, in groupID: GroupID) async throws
 }

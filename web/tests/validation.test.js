@@ -41,6 +41,11 @@ describe("validateWish", () => {
     expect(hasErrors(validateWish(wish()))).toBe(false);
   });
 
+  test("rejects offensive words in the text fields", () => {
+    expect(validateWish(wish({ description: "Presente de merda" })).description).toEqual({ reason: "offensiveContent" });
+    expect(validateWish(wish({ notes: "Seu arrombado" })).notes).toEqual({ reason: "offensiveContent" });
+  });
+
   test("requires a description", () => {
     expect(validateWish(wish({ description: "   " })).description).toEqual({ reason: "empty" });
   });

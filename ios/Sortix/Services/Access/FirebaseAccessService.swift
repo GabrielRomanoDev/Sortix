@@ -61,6 +61,7 @@ final class FirebaseAccessService: AccessServiceProtocol, @unchecked Sendable {
                 .getDocument()
                 .data(as: AssignmentDTO.self)
             return RevealResult(
+                groupID: GroupID(rawValue: link.groupId),
                 receiverName: assignment.receiverName,
                 rules: link.rules.rules,
                 wishes: try await wishes(of: ParticipantID(rawValue: assignment.receiverId), in: link)

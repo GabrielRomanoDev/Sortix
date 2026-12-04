@@ -75,6 +75,16 @@ service cloud.firestore {
         && request.resource.data.expiresAt == link.expiresAt;
     }
 
+    // Moderation (BR-63): the organizer removes exactly one suggestion and changes nothing else.
+    function isOrganizerRemovingOneWish(groupId) {
+      let wishesDiff = request.resource.data.wishes.diff(resource.data.wishes);
+      return isOrganizerOf(groupId)
+        && request.resource.data.expiresAt == resource.data.expiresAt
+        && wishesDiff.addedKeys().size() == 0
+        && wishesDiff.changedKeys().size() == 0
+        && wishesDiff.removedKeys().size() == 1;
+    }
+
     match /groups/{groupId} {
       allow get: if isSignedIn() && resource.data.organizerUid == uid();
       allow list: if false;
@@ -117,11 +127,16 @@ service cloud.firestore {
       match /wishLists/{participantId} {
         allow get: if isSignedIn();
         allow list: if false;
-        allow create, update: if isSignedIn()
+        allow create: if isSignedIn()
           && request.resource.data.keys().hasOnly(['wishes', 'updatedAt', 'expiresAt'])
           && request.resource.data.updatedAt == request.time
           && isValidWishMap(request.resource.data.wishes)
           && isWishListOwner(groupId, participantId);
+        allow update: if isSignedIn()
+          && request.resource.data.keys().hasOnly(['wishes', 'updatedAt', 'expiresAt'])
+          && request.resource.data.updatedAt == request.time
+          && isValidWishMap(request.resource.data.wishes)
+          && (isWishListOwner(groupId, participantId) || isOrganizerRemovingOneWish(groupId));
         allow delete: if isSignedIn() && isOrganizerOf(groupId);
       }
     }

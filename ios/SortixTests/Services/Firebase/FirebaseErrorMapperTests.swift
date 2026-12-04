@@ -56,6 +56,7 @@ struct FirebaseErrorMapperTests {
         (.observeGroup, .notOrganizer),
         (.markLinkShared, .notOrganizer),
         (.deleteGroup, .notOrganizer),
+        (.moderateWish, .notOrganizer),
         (.createGroup, .unknown),
         (.claimGroup, .unknown)
     ])

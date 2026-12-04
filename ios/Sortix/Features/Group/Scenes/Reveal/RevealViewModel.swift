@@ -9,6 +9,8 @@ final class RevealViewModel {
     enum Navigation {
         /// A suggestion's link, opened in Safari.
         case openLink(URL)
+        /// An email to support about an offensive suggestion (BR-62).
+        case reportWish(WishReport)
     }
 
     var onStateChange: ((RevealState) -> Void)?
@@ -19,6 +21,8 @@ final class RevealViewModel {
     private(set) var loadingTask: Task<Void, Never>?
 
     private let token: AccessToken
+    /// Known once the reveal loads, for content reports.
+    private var groupID: GroupID?
     private let accessService: any AccessServiceProtocol
     private let crashReporter: any CrashReporterProtocol
     private let calendar: Calendar
@@ -62,6 +66,12 @@ final class RevealViewModel {
         onNavigation?(.openLink(link))
     }
 
+    func didTapReport(of wishID: WishID) {
+        guard let groupID, let wish = state.wishes.first(where: { $0.id == wishID }) else { return }
+        let report = WishReport(groupID: groupID, memberName: state.receiverName, wishDescription: wish.description)
+        onNavigation?(.reportWish(report))
+    }
+
     // MARK: - Loading
 
     private func load(isRefresh: Bool) {
@@ -86,6 +96,7 @@ final class RevealViewModel {
     private func didLoad(_ result: RevealResult) {
         state.phase = .loaded
         state.isRefreshing = false
+        groupID = result.groupID
         state.receiverName = result.receiverName
         state.rulesSummary = rulesSummary(for: result.rules)
         state.wishes = result.wishes.map(WishItem.init)

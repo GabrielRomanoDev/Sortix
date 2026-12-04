@@ -1,6 +1,7 @@
 import { LIMITS } from "./limits.js";
+import { containsOffensiveWord } from "./offensive-words.js";
 
-// Suggestion validation (BR-38 and BR-39), the same rules as `WishValidator` in the app.
+// Suggestion validation (BR-38, BR-39 and BR-61), the same rules as `WishValidator` in the app.
 
 const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 
@@ -42,7 +43,10 @@ function validateText(text, limit, isRequired) {
   if (!trimmed) {
     return isRequired ? { reason: "empty" } : null;
   }
-  return countCharacters(trimmed) > limit ? { reason: "tooLong", limit } : null;
+  if (countCharacters(trimmed) > limit) {
+    return { reason: "tooLong", limit };
+  }
+  return containsOffensiveWord(trimmed) ? { reason: "offensiveContent" } : null;
 }
 
 function validateLink(text) {

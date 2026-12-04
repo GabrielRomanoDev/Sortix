@@ -25,6 +25,19 @@ struct WishValidatorTests {
         #expect(WishValidator.validateLink("   ") == nil)
     }
 
+    @Test func textFieldsRejectOffensiveWords() {
+        #expect(WishValidator.validateDescription("Presente de merda") == .offensiveContent)
+        #expect(WishValidator.validateSize("porra") == .offensiveContent)
+        #expect(WishValidator.validateColor("Cor de babaca") == .offensiveContent)
+        #expect(WishValidator.validateNotes("Seu arrombado") == .offensiveContent)
+        #expect(!WishValidator.isValid(WishDraft(description: "Livro", notes: "fuck")))
+    }
+
+    @Test func tooLongWinsOverOffensive() {
+        let text = "merda " + String(repeating: "a", count: 100)
+        #expect(WishValidator.validateDescription(text) == .tooLong(limit: 100))
+    }
+
     @Test func descriptionOnlyAndAllFieldsAreValid() {
         #expect(WishValidator.isValid(WishDraft(description: "Livro")))
         #expect(WishValidator.isValid(WishDraft(

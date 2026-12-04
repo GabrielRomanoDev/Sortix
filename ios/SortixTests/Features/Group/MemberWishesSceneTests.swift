@@ -10,12 +10,14 @@ struct MemberWishesSceneTests {
 
     private func makeViewModel(
         results: [Result<[Wish], ServiceError>],
+        isOrganizer: Bool = false,
         crashReporter: MockCrashReporter = MockCrashReporter()
     ) -> (MemberWishesViewModel, MockWishService) {
         let wishService = MockWishService(loadResults: results)
         let viewModel = MemberWishesViewModel(
             member: member,
             groupID: groupID,
+            isOrganizer: isOrganizer,
             wishService: wishService,
             crashReporter: crashReporter
         )
@@ -76,6 +78,71 @@ struct MemberWishesSceneTests {
         viewModel.didTapLink(of: WishID(rawValue: "Livro"))
 
         #expect(openedURL?.absoluteString == link)
+    }
+
+    @Test func reportingASuggestionNamesTheGroupAndThePerson() async {
+        let (viewModel, _) = makeViewModel(results: [.success([wish("Livro")])])
+        await load(viewModel)
+        var report: WishReport?
+        viewModel.onNavigation = { navigation in
+            if case .reportWish(let sentReport) = navigation {
+                report = sentReport
+            }
+        }
+
+        viewModel.didTapReport(of: WishID(rawValue: "Livro"))
+
+        #expect(report == WishReport(groupID: groupID, memberName: "Carla", wishDescription: "Livro"))
+    }
+
+    @Test func onlyTheOrganizerCanRemove() async {
+        let (participantViewModel, participantService) = makeViewModel(results: [.success([wish("Livro")])])
+        await load(participantViewModel)
+
+        participantViewModel.didConfirmRemoval(of: WishID(rawValue: "Livro"))
+        await participantViewModel.removalTask?.value
+
+        #expect(!participantViewModel.state.canRemoveWishes)
+        #expect(participantService.removedMemberWishIDs.isEmpty)
+        #expect(participantViewModel.state.wishes.count == 1)
+    }
+
+    @Test func organizerRemovesASuggestion() async {
+        let (viewModel, wishService) = makeViewModel(
+            results: [.success([wish("Livro"), wish("Caneca")])],
+            isOrganizer: true
+        )
+        await load(viewModel)
+        var announced = false
+        viewModel.onWishRemoved = { announced = true }
+
+        viewModel.didConfirmRemoval(of: WishID(rawValue: "Livro"))
+        await viewModel.removalTask?.value
+
+        #expect(wishService.removedMemberWishIDs == [WishID(rawValue: "Livro")])
+        #expect(viewModel.state.wishes.map(\.description) == ["Caneca"])
+        #expect(announced)
+    }
+
+    @Test func failedRemovalKeepsTheSuggestionAndShowsTheError() async {
+        let crashReporter = MockCrashReporter()
+        let (viewModel, wishService) = makeViewModel(
+            results: [.success([wish("Livro")])],
+            isOrganizer: true,
+            crashReporter: crashReporter
+        )
+        wishService.setRemoveMemberWishResult(.failure(.notOrganizer))
+        await load(viewModel)
+
+        viewModel.didConfirmRemoval(of: WishID(rawValue: "Livro"))
+        await viewModel.removalTask?.value
+
+        #expect(viewModel.state.wishes.count == 1)
+        #expect(viewModel.state.removalError == .notOrganizer)
+        #expect(crashReporter.records.first?.context["operation"] == "moderateWish")
+
+        viewModel.didDismissRemovalError()
+        #expect(viewModel.state.removalError == nil)
     }
 
     @Test func refreshKeepsTheContentWhenItFails() async {

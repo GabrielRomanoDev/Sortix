@@ -94,11 +94,14 @@ final class GroupListViewController: UIViewController {
         let support = UIAction(title: String(localized: .aboutMenuSupport)) { [weak self] _ in
             self?.viewModel.didTapSupport()
         }
+        let terms = UIAction(title: String(localized: .aboutMenuTerms)) { [weak self] _ in
+            self?.viewModel.didTapTerms()
+        }
         let version = UIAction(
             title: String(localized: .aboutMenuVersion(viewModel.appVersion)),
             attributes: .disabled
         ) { _ in }
-        return UIMenu(children: [privacy, support, version])
+        return UIMenu(children: [privacy, terms, support, version])
     }
 
     // MARK: - Rendering

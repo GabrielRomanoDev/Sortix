@@ -3,6 +3,8 @@ import UIKit
 final class MemberWishesViewController: UIViewController {
     private let viewModel: MemberWishesViewModel
     private let wishesView = MemberWishesView()
+    /// Keeps a failed removal from showing its alert twice.
+    private var renderedState: MemberWishesState?
 
     init(viewModel: MemberWishesViewModel) {
         self.viewModel = viewModel
@@ -29,6 +31,9 @@ final class MemberWishesViewController: UIViewController {
         viewModel.onStateChange = { [weak self] state in
             self?.render(state)
         }
+        viewModel.onWishRemoved = {
+            UIAccessibility.post(notification: .announcement, argument: String(localized: .myWishesAnnouncementRemoved))
+        }
         render(viewModel.state)
         viewModel.viewDidLoad()
     }
@@ -49,6 +54,10 @@ final class MemberWishesViewController: UIViewController {
         if !state.isRefreshing {
             wishesView.refreshControl.endRefreshing()
         }
+        if let error = state.removalError, renderedState?.removalError == nil {
+            presentRemovalError(error)
+        }
+        renderedState = state
     }
 
     private func configureContent(with state: MemberWishesState) {
@@ -61,15 +70,50 @@ final class MemberWishesViewController: UIViewController {
                 )
             ])
         } else {
-            wishesView.setCards(state.wishes.map(makeCard(for:)))
+            wishesView.setCards(state.wishes.map { makeCard(for: $0, canRemove: state.canRemoveWishes) })
         }
         UIAccessibility.post(notification: .layoutChanged, argument: wishesView.titleLabel)
     }
 
-    private func makeCard(for wish: WishItem) -> UIView {
+    private func makeCard(for wish: WishItem, canRemove: Bool) -> UIView {
         let card = WishCardView()
         card.configure(with: wish, onOpenLink: { [weak self] in self?.viewModel.didTapLink(of: wish.id) })
+        card.setOptions(
+            onReport: { [weak self] in self?.viewModel.didTapReport(of: wish.id) },
+            onRemove: canRemove ? { [weak self] in self?.confirmRemoval(of: wish.id) } : nil
+        )
         return card
+    }
+
+    // MARK: - Removal
+
+    private func confirmRemoval(of id: WishID) {
+        let alert = UIAlertController(
+            title: String(localized: .myWishesRemoveTitle),
+            message: String(localized: .memberWishesRemoveMessage(
+                viewModel.description(of: id) ?? "",
+                viewModel.state.memberName
+            )),
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: String(localized: .commonActionCancel), style: .cancel))
+        let removeTitle = String(localized: .myWishesActionRemove)
+        alert.addAction(UIAlertAction(title: removeTitle, style: .destructive) { [weak self] _ in
+            self?.viewModel.didConfirmRemoval(of: id)
+        })
+        present(alert, animated: true)
+    }
+
+    private func presentRemovalError(_ error: ServiceError) {
+        let alert = UIAlertController(
+            title: ErrorMessageMapper.title(for: error).map { String(localized: $0) },
+            message: String(localized: ErrorMessageMapper.message(for: error)),
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: String(localized: .commonActionDone), style: .default) { [weak self] _ in
+            self?.viewModel.didDismissRemovalError()
+        })
+        present(alert, animated: true)
     }
 
     private func makeErrorConfiguration(for error: ServiceError) -> UIContentUnavailableConfiguration {

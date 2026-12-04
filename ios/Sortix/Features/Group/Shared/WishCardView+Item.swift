@@ -17,4 +17,27 @@ extension WishCardView {
             onOpenLink: onOpenLink
         )
     }
+
+    /// Adds the options of someone else's suggestion: "Denunciar" always and "Remover sugestão"
+    /// only when `onRemove` is given (BR-62, BR-63). Assign both closures with `[weak self]`.
+    func setOptions(onReport: @escaping @MainActor () -> Void, onRemove: (@MainActor () -> Void)?) {
+        var actions = [
+            UIAction(title: String(localized: .wishCardOptionsReport), image: IconToken.report.image) { _ in
+                onReport()
+            }
+        ]
+        if let onRemove {
+            actions.append(UIAction(
+                title: String(localized: .wishCardOptionsRemove),
+                image: IconToken.trash.image,
+                attributes: .destructive
+            ) { _ in
+                onRemove()
+            })
+        }
+        setOptionsMenu(
+            UIMenu(children: actions),
+            accessibilityLabel: String(localized: .wishCardOptionsAccessibilityLabel)
+        )
+    }
 }

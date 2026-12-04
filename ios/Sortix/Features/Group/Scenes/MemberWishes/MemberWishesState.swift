@@ -9,6 +9,10 @@ struct MemberWishesState: Equatable {
     var phase: Phase = .loading
     var memberName = ""
     var wishes: [WishItem] = []
+    /// Only the organizer can remove someone else's suggestion (BR-63).
+    var canRemoveWishes = false
+    /// A removal that failed, shown in an alert until dismissed.
+    var removalError: ServiceError?
     /// Pull to refresh is running; the content stays on screen.
     var isRefreshing = false
 }

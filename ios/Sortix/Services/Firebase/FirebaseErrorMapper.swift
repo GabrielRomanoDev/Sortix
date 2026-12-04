@@ -59,7 +59,7 @@ enum FirebaseErrorMapper {
         switch operation {
         case .openLink, .reveal, .loadWishes, .changeWish:
             .organizerLinkBlocked
-        case .markLinkShared, .observeGroup, .deleteGroup:
+        case .markLinkShared, .observeGroup, .deleteGroup, .moderateWish:
             .notOrganizer
         case .signIn, .draw, .createGroup, .observeMemberships, .removeMembership, .recoveryPreview, .claimGroup:
             .unknown
@@ -70,7 +70,7 @@ enum FirebaseErrorMapper {
         switch operation {
         case .openLink, .reveal, .loadWishes, .changeWish, .recoveryPreview, .claimGroup:
             .linkNotFound
-        case .markLinkShared, .observeGroup, .deleteGroup:
+        case .markLinkShared, .observeGroup, .deleteGroup, .moderateWish:
             .groupNotFound
         case .signIn, .draw, .createGroup, .observeMemberships, .removeMembership:
             .unknown

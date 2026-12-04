@@ -349,6 +349,58 @@ describe("wish lists", () => {
     await assertFails(saveWishes(wishes(1, "javascript:alert(1)")));
   });
 
+  function removeWishAs(uid: string, remaining: Record<string, unknown>, changes: Record<string, unknown> = {}) {
+    const firestore = db(uid);
+    return updateDoc(doc(firestore, "groups", GROUP_ID, "wishLists", participantId(1)), {
+      wishes: remaining,
+      updatedAt: serverTimestamp(),
+      ...changes,
+    });
+  }
+
+  async function seedWishList(entries: Record<string, unknown>) {
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      await setDoc(doc(context.firestore(), "groups", GROUP_ID, "wishLists", participantId(1)), {
+        wishes: entries,
+        updatedAt: Timestamp.now(),
+        expiresAt: EXPIRES_AT,
+      });
+    });
+  }
+
+  it("lets the organizer remove one suggestion of someone else", async () => {
+    await seedGroup();
+    const entries = wishes(3);
+    await seedWishList(entries);
+    const { "wish-0": _removed, ...remaining } = entries;
+
+    await assertSucceeds(removeWishAs(ORGANIZER, remaining));
+  });
+
+  it("refuses a removal by anyone but the organizer", async () => {
+    await seedGroup();
+    const entries = wishes(2);
+    await seedWishList(entries);
+    const { "wish-0": _removed, ...remaining } = entries;
+
+    await assertFails(removeWishAs(STRANGER, remaining));
+  });
+
+  it("refuses an organizer change that is more than removing one suggestion", async () => {
+    await seedGroup();
+    const entries = wishes(3);
+    await seedWishList(entries);
+    const { "wish-0": _first, "wish-1": _second, ...lastOnly } = entries;
+    const { "wish-0": _removed, ...remaining } = entries;
+    const edited = { ...remaining, "wish-1": { ...(remaining["wish-1"] as object), description: "Outra coisa" } };
+    const added = { ...remaining, "wish-9": entries["wish-0"] };
+
+    await assertFails(removeWishAs(ORGANIZER, lastOnly));
+    await assertFails(removeWishAs(ORGANIZER, edited));
+    await assertFails(removeWishAs(ORGANIZER, added));
+    await assertFails(removeWishAs(ORGANIZER, remaining, { expiresAt: Timestamp.fromMillis(Date.now() + 1000) }));
+  });
+
   it("lets anyone signed in get a wish list by its path, but not list them", async () => {
     await seedGroup();
     await saveWishes(wishes(1));

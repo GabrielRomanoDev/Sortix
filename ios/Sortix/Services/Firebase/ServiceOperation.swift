@@ -12,6 +12,8 @@ enum ServiceOperation: String, Sendable {
     case reveal
     case loadWishes
     case changeWish
+    /// The organizer removes someone else's suggestion (BR-63).
+    case moderateWish
     case markLinkShared
     case observeGroup
     case deleteGroup

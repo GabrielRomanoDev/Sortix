@@ -118,7 +118,7 @@ export function reveal(token) {
     }
     const { receiverId, receiverName } = assignment.data();
     const list = await getDoc(doc(db, paths.wishList(link.groupId, receiverId)));
-    return { receiverName, rules: link.rules, wishes: sortWishes(list.data()?.wishes) };
+    return { groupId: link.groupId, receiverName, rules: link.rules, wishes: sortWishes(list.data()?.wishes) };
   }, { deniedMeansBlocked: true });
 }
 

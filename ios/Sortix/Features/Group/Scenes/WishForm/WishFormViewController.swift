@@ -109,10 +109,10 @@ final class WishFormViewController: UIViewController {
             text: state.draft.description,
             errorMessage: descriptionMessage(for: state.descriptionError)
         )
-        formView.sizeRow.configure(text: state.draft.size, errorMessage: tooLongMessage(for: state.sizeError))
-        formView.colorRow.configure(text: state.draft.color, errorMessage: tooLongMessage(for: state.colorError))
+        formView.sizeRow.configure(text: state.draft.size, errorMessage: textMessage(for: state.sizeError))
+        formView.colorRow.configure(text: state.draft.color, errorMessage: textMessage(for: state.colorError))
         formView.linkRow.configure(text: state.draft.link, errorMessage: linkMessage(for: state.linkError))
-        formView.notesRow.configure(text: state.draft.notes, errorMessage: tooLongMessage(for: state.notesError))
+        formView.notesRow.configure(text: state.draft.notes, errorMessage: textMessage(for: state.notesError))
 
         saveItem.isEnabled = state.isSaveEnabled
         navigationItem.rightBarButtonItem = state.isSaving ? savingItem : saveItem
@@ -133,19 +133,23 @@ final class WishFormViewController: UIViewController {
         if error == .empty {
             return String(localized: .wishFormDescriptionErrorEmpty)
         }
-        return tooLongMessage(for: error)
+        return textMessage(for: error)
     }
 
     private func linkMessage(for error: ValidationError?) -> String? {
         if error == .invalidLink {
             return String(localized: .wishFormLinkErrorInvalid)
         }
-        return tooLongMessage(for: error)
+        return textMessage(for: error)
     }
 
-    private func tooLongMessage(for error: ValidationError?) -> String? {
-        guard case .tooLong(let limit) = error else { return nil }
-        return String(localized: .validationTooLong(limit))
+    /// The errors every text field can have: too long or offensive (BR-61).
+    private func textMessage(for error: ValidationError?) -> String? {
+        switch error {
+        case .tooLong(let limit): String(localized: .validationTooLong(limit))
+        case .offensiveContent: String(localized: .wishFormErrorOffensive)
+        default: nil
+        }
     }
 
     private func presentSaveError(_ error: ServiceError) {

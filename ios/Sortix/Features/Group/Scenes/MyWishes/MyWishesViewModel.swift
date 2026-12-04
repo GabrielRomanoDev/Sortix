@@ -9,6 +9,8 @@ final class MyWishesViewModel {
         case editWish(Wish)
         /// A suggestion's link, opened in Safari.
         case openLink(URL)
+        /// The terms of use, which people accept by adding suggestions (guideline 1.2).
+        case openTerms
     }
 
     /// What VoiceOver announces after a change (section 5.9).
@@ -68,6 +70,10 @@ final class MyWishesViewModel {
     func didTapLink(of wishID: WishID) {
         guard let link = wishes.first(where: { $0.id == wishID })?.link else { return }
         onNavigation?(.openLink(link))
+    }
+
+    func didTapTerms() {
+        onNavigation?(.openTerms)
     }
 
     /// The description shown in the remove confirmation.

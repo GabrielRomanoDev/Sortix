@@ -9,8 +9,9 @@ final class GroupAccessViewModel {
         case reveal(AccessToken)
         /// The owner's own suggestions.
         case myWishes(AccessToken)
-        /// The other participants, each opening their suggestions (BR-57).
-        case groupMembers([GroupAccess.Member], groupID: GroupID)
+        /// The other participants, each opening their suggestions (BR-57). The organizer can also
+        /// remove suggestions there (BR-63).
+        case groupMembers([GroupAccess.Member], groupID: GroupID, isOrganizer: Bool)
         /// The status screen, where the organizer sends the links again (section 5.6).
         case groupStatus(GroupID)
     }
@@ -80,7 +81,7 @@ final class GroupAccessViewModel {
 
     func didTapMembers() {
         guard state.phase == .loaded, let groupID, !state.members.isEmpty else { return }
-        onNavigation?(.groupMembers(state.members, groupID: groupID))
+        onNavigation?(.groupMembers(state.members, groupID: groupID, isOrganizer: state.isOrganizer))
     }
 
     /// The send button in the bar, only on the organizer's own link.

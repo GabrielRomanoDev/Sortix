@@ -6,6 +6,8 @@ import Foundation
 enum WebPage: Equatable, Sendable {
     case privacy
     case support
+    /// The rules for suggestions and the zero tolerance for abuse (guideline 1.2).
+    case terms
 
     var url: URL {
         guard let url = URL(string: "https://sortixamigosecreto.com.br\(path)") else {
@@ -18,6 +20,7 @@ enum WebPage: Equatable, Sendable {
         switch self {
         case .privacy: "/privacidade"
         case .support: "/suporte"
+        case .terms: "/termos"
         }
     }
 }

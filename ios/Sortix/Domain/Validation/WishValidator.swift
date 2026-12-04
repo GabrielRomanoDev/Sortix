@@ -1,4 +1,4 @@
-/// Validates a gift suggestion (BR-38 and BR-39). Each method checks one field, so the form can
+/// Validates a gift suggestion (BR-38, BR-39 and BR-61). Each method checks one field, so the form can
 /// show the error next to it.
 enum WishValidator {
     static func validateDescription(_ text: String) -> ValidationError? {
@@ -44,6 +44,9 @@ enum WishValidator {
         if trimmed.isEmpty {
             return isRequired ? .empty : nil
         }
-        return trimmed.count > limit ? .tooLong(limit: limit) : nil
+        if trimmed.count > limit {
+            return .tooLong(limit: limit)
+        }
+        return OffensiveContentFilter.containsOffensiveWord(trimmed) ? .offensiveContent : nil
     }
 }

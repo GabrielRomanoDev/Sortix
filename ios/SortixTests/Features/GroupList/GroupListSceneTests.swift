@@ -250,7 +250,8 @@ struct GroupListSceneTests {
 
         viewModel.didTapPrivacyPolicy()
         viewModel.didTapSupport()
+        viewModel.didTapTerms()
 
-        #expect(pages == [.privacy, .support])
+        #expect(pages == [.privacy, .support, .terms])
     }
 }

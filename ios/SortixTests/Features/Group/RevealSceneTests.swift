@@ -41,7 +41,7 @@ struct RevealSceneTests {
     }
 
     private func result(wishes: [Wish] = [], rules: GroupRules = GroupRules()) -> RevealResult {
-        RevealResult(receiverName: "Carla", rules: rules, wishes: wishes)
+        RevealResult(groupID: GroupID(rawValue: "group"), receiverName: "Carla", rules: rules, wishes: wishes)
     }
 
     private func load(_ viewModel: RevealViewModel) async {
@@ -113,6 +113,22 @@ struct RevealSceneTests {
         viewModel.didTapLink(of: WishID(rawValue: "Livro"))
 
         #expect(openedURL?.absoluteString == link)
+    }
+
+    @Test func reportingASuggestionNamesTheGroupAndThePerson() async {
+        let (viewModel, _) = makeViewModel(results: [.success(result(wishes: [wish("Livro")]))])
+        await load(viewModel)
+        var report: WishReport?
+        viewModel.onNavigation = { navigation in
+            if case .reportWish(let sentReport) = navigation {
+                report = sentReport
+            }
+        }
+
+        viewModel.didTapReport(of: WishID(rawValue: "Livro"))
+
+        let expected = WishReport(groupID: GroupID(rawValue: "group"), memberName: "Carla", wishDescription: "Livro")
+        #expect(report == expected)
     }
 
     @Test func refreshReadsAgainAndKeepsTheContentWhenItFails() async {

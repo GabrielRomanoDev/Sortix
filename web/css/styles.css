@@ -361,6 +361,17 @@ textarea:focus-visible {
   text-decoration: none;
 }
 
+.wish-report {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--text-secondary);
+}
+
+.terms-notice {
+  margin-top: 12px;
+  text-align: center;
+}
+
 .wish-actions {
   display: flex;
   gap: 8px;

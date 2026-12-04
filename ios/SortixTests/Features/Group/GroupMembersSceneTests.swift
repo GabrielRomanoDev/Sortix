@@ -27,7 +27,7 @@ struct GroupMembersSceneTests {
         members: [GroupAccess.Member],
         wishService: MockWishService = MockWishService()
     ) -> GroupMembersViewModel {
-        GroupMembersViewModel(members: members, groupID: groupID, wishService: wishService)
+        GroupMembersViewModel(members: members, groupID: groupID, isOrganizer: true, wishService: wishService)
     }
 
     @Test func sceneIsReleased() {
@@ -70,10 +70,10 @@ struct GroupMembersSceneTests {
 
     @Test func selectingAMemberOpensTheirSuggestions() {
         let viewModel = makeViewModel(members: [member("Ana"), member("Carla")])
-        var opened: (GroupAccess.Member, GroupID)?
+        var opened: (GroupAccess.Member, GroupID, Bool)?
         viewModel.onNavigation = { navigation in
-            if case .memberWishes(let member, let groupID) = navigation {
-                opened = (member, groupID)
+            if case .memberWishes(let member, let groupID, let isOrganizer) = navigation {
+                opened = (member, groupID, isOrganizer)
             }
         }
 
@@ -81,6 +81,7 @@ struct GroupMembersSceneTests {
 
         #expect(opened?.0 == member("Carla"))
         #expect(opened?.1 == groupID)
+        #expect(opened?.2 == true)
     }
 
     @Test func selectingAnUnknownMemberDoesNothing() {

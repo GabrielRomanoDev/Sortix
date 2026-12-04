@@ -99,6 +99,18 @@ struct MyWishesSceneTests {
         #expect(editedWish == livro)
     }
 
+    @Test func termsLineOpensTheTerms() {
+        let viewModel = makeViewModel(service: MockWishService())
+        var openedTerms = false
+        viewModel.onNavigation = { navigation in
+            if case .openTerms = navigation { openedTerms = true }
+        }
+
+        viewModel.didTapTerms()
+
+        #expect(openedTerms)
+    }
+
     @Test func savedWishIsAddedInOrderAndAnnounced() async {
         let viewModel = makeViewModel(service: MockWishService(loadResults: [.success([wish("Livro")])]))
         var announcements: [MyWishesViewModel.Announcement] = []

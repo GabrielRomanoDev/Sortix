@@ -5,8 +5,8 @@ import Foundation
 @MainActor
 final class GroupMembersViewModel {
     enum Navigation {
-        /// Someone else's suggestions, read only.
-        case memberWishes(GroupAccess.Member, groupID: GroupID)
+        /// Someone else's suggestions, read only except for the organizer's removal (BR-63).
+        case memberWishes(GroupAccess.Member, groupID: GroupID, isOrganizer: Bool)
     }
 
     var onStateChange: ((GroupMembersState) -> Void)?
@@ -17,12 +17,21 @@ final class GroupMembersViewModel {
     private(set) var loadingTask: Task<Void, Never>?
 
     private let groupID: GroupID
+    private let isOrganizer: Bool
     private let wishService: any WishServiceProtocol
 
-    /// - Parameter members: Everyone except the link owner, in display order.
-    init(members: [GroupAccess.Member], groupID: GroupID, wishService: any WishServiceProtocol) {
+    /// - Parameters:
+    ///   - members: Everyone except the link owner, in display order.
+    ///   - isOrganizer: The link owner organizes the group.
+    init(
+        members: [GroupAccess.Member],
+        groupID: GroupID,
+        isOrganizer: Bool,
+        wishService: any WishServiceProtocol
+    ) {
         state = GroupMembersState(rows: members.map { GroupMembersState.Row(member: $0) })
         self.groupID = groupID
+        self.isOrganizer = isOrganizer
         self.wishService = wishService
     }
 
@@ -36,7 +45,7 @@ final class GroupMembersViewModel {
 
     func didSelectMember(_ participantID: ParticipantID) {
         guard let row = state.rows.first(where: { $0.member.id == participantID }) else { return }
-        onNavigation?(.memberWishes(row.member, groupID: groupID))
+        onNavigation?(.memberWishes(row.member, groupID: groupID, isOrganizer: isOrganizer))
     }
 
     // MARK: - Loading

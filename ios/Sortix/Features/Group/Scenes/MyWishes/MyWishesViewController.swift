@@ -9,7 +9,8 @@ final class MyWishesViewController: UIViewController {
     private let viewModel: MyWishesViewModel
     private lazy var wishesView = MyWishesView(
         layout: makeLayout(),
-        onAdd: { [weak self] in self?.viewModel.didTapAdd() }
+        onAdd: { [weak self] in self?.viewModel.didTapAdd() },
+        onTerms: { [weak self] in self?.viewModel.didTapTerms() }
     )
     private lazy var dataSource = makeDataSource()
     /// The last state shown. Cells read their content from it.
@@ -48,7 +49,8 @@ final class MyWishesViewController: UIViewController {
         navigationItem.title = String(localized: .myWishesTitle)
         wishesView.setTexts(
             addTitle: String(localized: .myWishesButtonAdd),
-            limitMessage: String(localized: .myWishesLimitReached(FieldLimits.maxWishes))
+            limitMessage: String(localized: .myWishesLimitReached(FieldLimits.maxWishes)),
+            termsTitle: String(localized: .myWishesTermsNotice)
         )
     }
 

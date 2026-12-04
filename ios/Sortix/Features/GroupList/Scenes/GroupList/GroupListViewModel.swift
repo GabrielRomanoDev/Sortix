@@ -92,6 +92,10 @@ final class GroupListViewModel {
         onNavigation?(.openWebPage(.support))
     }
 
+    func didTapTerms() {
+        onNavigation?(.openWebPage(.terms))
+    }
+
     // MARK: - Loading
 
     private func loadGroups(showsLoading: Bool) {

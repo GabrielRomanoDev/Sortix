@@ -217,6 +217,9 @@ Size limits are centralized in `FieldLimits` (app) and `web/js/limits.js` (websi
 - **BR-43** While the drawn person has no suggestions, the reveal shows a default message.
 - **BR-44** Each person changes only their own suggestions, identified by the token.
 - **BR-57** Anyone with a link of the group sees everyone's suggestions, read only, in the "Sugestões do grupo" card of the access screen (app and website). This lets someone help a person who cannot buy or choose a gift alone, such as an elderly relative. Suggestions never reveal who drew whom.
+- **BR-61** Suggestion texts (description, size, color and notes) with a word from the offensive word list are refused before saving, in the app and on the website, with "Este texto tem palavras impróprias. Escreva de outro jeito." The check is word by word after lowercasing and removing accents. The list lives in `OffensiveContentFilter` (app) and `web/js/offensive-words.js` (website), identical, and the cases in `shared/test-vectors/offensive-content.json` (App Store guideline 1.2).
+- **BR-62** Anyone can report someone else's suggestion: "Denunciar" (the options button of the card in the app, a link below the card on the website) opens an email to `sortixamigosecreto@gmail.com` with the person's name, the suggestion and the group ID filled in. It never carries a token. Reports are answered within 24 hours, as the terms of use promise. Without a mail app, the app opens the support page.
+- **BR-63** The organizer can remove someone else's suggestion from screen 8c ("Remover sugestão" in the card options, after confirmation). The rules accept it only from the organizer's device and only when exactly one suggestion goes away. Adding suggestions means accepting the terms of use (`/termos`), linked below the list on screen 8 and on the website.
 - **BR-58** A participant can open another participant's link (to help them reveal or add suggestions) and everything works normally. Only the organizer's device is blocked from other people's links (P3). In the app, the group list keeps the device's first link of the group.
 
 ### 3.7 Organizer and recovery
@@ -547,7 +550,7 @@ sequenceDiagram
 - "+" or "Criar novo grupo" → `AppCoordinator` starts the `CreateGroupCoordinator` (modal).
 - Organized group → `GroupCoordinator(.organizer(groupId))` → screen 5.
 - Joined group → `GroupCoordinator(.participant(token))` → screen 6.
-- "About" menu items → `SFSafariViewController` with `/privacidade` or `/suporte`.
+- "About" menu items → `SFSafariViewController` with `/privacidade`, `/termos` or `/suporte`.
 
 **Accessibility:** "+" button labeled "Criar grupo"; info button labeled "Sobre o app"; section headers with the `.header` trait (native to the header configuration); cells read as a single element (native to `UIListContentConfiguration`).
 
@@ -1114,7 +1117,7 @@ There is no loading: the screen does not access the network.
 
 **Scene:** `MemberWishes`
 
-**Goal:** show someone else's suggestions, read only, so a person can help buy a gift (BR-57).
+**Goal:** show someone else's suggestions, read only, so a person can help buy a gift (BR-57). Each card has an options button with "Denunciar" (BR-62) and, on the organizer's device, "Remover sugestão" (BR-63). The reveal (screen 7) has the same options button with "Denunciar" only.
 
 **Components:** the member's name as a large title in the content (`TypographyToken.title`, `.header` trait), below a plain navigation bar; the section title "SUGESTÕES DE PRESENTE", without a count; one `WishCardView` per suggestion (same layout as screen 7) or the sleeping mascot with `reveal.wishes.empty`; pull to refresh.
 
@@ -1122,7 +1125,7 @@ There is no loading: the screen does not access the network.
 
 **Localization keys:** `memberWishes.section.title` ("Sugestões de presente"); reuses `reveal.wishes.empty`. The card on screen 6 uses `groupAccess.section.memberWishes` ("Sugestões dos outros participantes") and `groupAccess.memberWishes.footer` ("Veja o que cada pessoa quer ganhar"); the rows of screen 6.1 use `groupAccess.member.accessibilityHint` ("Mostra as sugestões de presente").
 
-**Navigation:** suggestion link → `SFSafariViewController`; Back → screen 6.1.
+**Navigation:** suggestion link → `SFSafariViewController`; "Denunciar" → the mail app with the report (BR-62); "Remover sugestão" → confirmation alert ("Remover sugestão?", `memberWishes.remove.message`) → removal (section 13.3.5a); Back → screen 6.1.
 
 ### 5.11 Website screens
 
@@ -1134,10 +1137,11 @@ The website mirrors screens 6, 7, 8 and 8b in a single page (`access.html`) with
 | Access | `/g/<token>` → `access.html` | Access section (screen 6) with the "Sugestões do grupo" card, whose members open their suggestions in place (screen 8c), reveal section (screen 7) and "Minhas sugestões" section with the form (screens 8 and 8b) |
 | Recovery | `/r/<token>` → `recovery.html` | Explains that the link must be opened on the iPhone with the app, how to use it and that it must not be shared, and shows the App Store button. Reads no data. |
 | Privacy | `/privacidade` → `privacidade.html` | Privacy policy (section 17.4) |
+| Terms of use | `/termos` → `termos.html` | Rules for suggestions, zero tolerance for offensive content and abusive users, how moderation works (filter, report, organizer removal, answer within 24 hours) and contact (guideline 1.2) |
 | Support | `/suporte` → `suporte.html` | FAQ (draw rules, organizer privacy, link opening in Safari, lost link, recovery, deletion, reporting content) and the contact email `sortixamigosecreto@gmail.com` |
 | Not found | `404.html` | Message and link to the home page |
 
-Static pages (home, recovery, support, privacy and 404) are plain HTML written in pt-BR, with a shared footer linking home, support and privacy. Website rules for the dynamic page: all text through `i18n.js` and inserted with `textContent`; suggestion links with `rel="noopener noreferrer"` and `target="_blank"`; light and dark theme through `prefers-color-scheme`; single-column layout with a maximum width of 600 px; visible focus on every control; `<html lang>` set from the loaded language. The public routes `/privacidade` and `/suporte` are user-facing URLs and stay in pt-BR.
+Static pages (home, recovery, support, privacy, terms and 404) are plain HTML written in pt-BR, with a shared footer linking home, support, privacy and terms. Website rules for the dynamic page: all text through `i18n.js` and inserted with `textContent`; suggestion links with `rel="noopener noreferrer"` and `target="_blank"`; light and dark theme through `prefers-color-scheme`; single-column layout with a maximum width of 600 px; visible focus on every control; `<html lang>` set from the loaded language. The public routes `/privacidade`, `/termos` and `/suporte` are user-facing URLs and stay in pt-BR.
 
 ### 5.12 Shared keys
 
@@ -1585,6 +1589,7 @@ sortix/
 ├── shared/
 │   └── test-vectors/
 │       ├── normalization.json       ← read by the Swift tests
+│       ├── offensive-content.json   ← BR-61 cases, read by the website tests and repeated in the Swift tests
 │       ├── grapheme-count.json      ← read by the Swift and website tests
 │       └── wish-validation.json
 ├── ios/
@@ -1808,6 +1813,7 @@ sortix/
     ├── 404.html
     ├── privacidade.html            ← served at /privacidade (cleanUrls)
     ├── suporte.html                ← served at /suporte (cleanUrls)
+    ├── termos.html                 ← served at /termos (cleanUrls)
     ├── .well-known/apple-app-site-association
     ├── css/styles.css
     ├── js/
@@ -1819,9 +1825,11 @@ sortix/
     │   ├── limits.js
     │   ├── i18n.js
     │   ├── validation.js
+    │   ├── offensive-words.js    ← word list of BR-61, identical to OffensiveContentFilter
+    │   ├── report.js             ← "Denunciar" email (BR-62)
     │   ├── render.js
     │   └── wishes.js
-    ├── tests/                    ← Vitest for validation.js and i18n.js (shared vectors)
+    ├── tests/                    ← Vitest for validation.js, offensive-words.js and i18n.js (shared vectors)
     ├── package.json              ← test tooling only; the website itself has no build step
     └── locales/
         └── pt-BR.json
@@ -2697,11 +2705,16 @@ service cloud.firestore {
       match /wishLists/{participantId} {
         allow get: if isSignedIn();
         allow list: if false;
-        allow create, update: if isSignedIn()
+        allow create: if isSignedIn()
           && request.resource.data.keys().hasOnly(['wishes', 'updatedAt', 'expiresAt'])
           && request.resource.data.updatedAt == request.time
           && isValidWishMap(request.resource.data.wishes)
           && isWishListOwner(groupId, participantId);
+        allow update: if isSignedIn()
+          && request.resource.data.keys().hasOnly(['wishes', 'updatedAt', 'expiresAt'])
+          && request.resource.data.updatedAt == request.time
+          && isValidWishMap(request.resource.data.wishes)
+          && (isWishListOwner(groupId, participantId) || isOrganizerRemovingOneWish(groupId));
         allow delete: if isSignedIn() && isOrganizerOf(groupId);
       }
     }
@@ -2807,6 +2820,7 @@ With `@firebase/rules-unit-testing` and Vitest on the Firestore emulator (`backe
 - The organizer's UID is refused another participant's link and result, and reads their own.
 - `revealedAt` can be set once, only together with the token document, and never changed again.
 - A wish list write is accepted only with the token proof; a sixth suggestion and a non-`http(s)` link are refused.
+- The organizer removes exactly one suggestion of someone else (BR-63); removing two, editing, adding or changing `expiresAt` is refused, and so is a removal by anyone else.
 - `linkSharedAt` is written only by the organizer and only on other participants.
 - Recovery: the batch that changes both `recoveryTokens` and the group is accepted; changing the group alone is refused.
 - A user reads and writes only their own memberships, and a participant membership needs a valid token.
@@ -2891,6 +2905,14 @@ All three use one transaction:
 - App: before the transaction, `tokens/{token}` is read from the server (`source: .server`), so an offline change fails at once. `expiresAt` is copied as the stored `Timestamp`, never through `Date`, so it matches the link exactly as the rules require. The transaction edits the raw `wishes` map, so the other entries keep their stored values.
 - **Output:** the updated list on the website. The app returns the saved suggestion and updates its own list (screen 8), reading it again only after `WISH_LIMIT_REACHED` or `WISH_NOT_FOUND`.
 - **Errors:** `WISH_LIMIT_REACHED`, `WISH_NOT_FOUND`, `LINK_NOT_FOUND`, `NETWORK`.
+
+#### 13.3.5a Remove someone else's suggestion (app, organizer)
+
+`WishService.removeMemberWish(_:of:in:)` (BR-63), one transaction:
+
+1. Read `groups/{g}/wishLists/{p}`. If the suggestion is already gone, stop: that counts as success.
+2. Update the list with the entry removed and `updatedAt = serverTimestamp()`, keeping `expiresAt`. There is no token proof: the rules accept the change through `isOrganizerRemovingOneWish`.
+- **Errors:** `NOT_ORGANIZER` (`permission-denied`), `NETWORK`. Unexpected errors go to Crashlytics with the operation `moderateWish`.
 
 #### 13.3.6 Mark a link as sent (app, organizer)
 
@@ -3438,7 +3460,7 @@ Store-facing values (name, subtitle, keywords) are user-facing texts and stay in
 | 4.3 — Spam / saturated categories | There are many Secret Santa apps; Apple rejects apps that look like copies of others | Clear differentiators, explained in the description and the notes: (1) one-way restrictions designed around who buys the gift; (2) draw without mutual pairs and with a clear explanation when it is impossible; (3) participants without an iPhone join through the website with the same link, without sign-up or install; (4) the organizer takes part without seeing the result; (5) structured, editable suggestions; (6) recovery by link, without login; (7) native, accessible, no ads and no purchases |
 | 2.3.7 — Name | Generic name or one similar to another app | Own brand (Sortix) followed by the descriptor |
 | 2.1 — Completeness | Reviewer unable to test the reveal | Notes with step-by-step instructions and a participant link from a demo group |
-| 1.2 — User-generated content | Texts and links visible to another person | Content is only seen by whoever drew the person, inside a closed group created by someone they know; there is no public feed; the support page has a contact for reports; the organizer can delete the group |
+| 1.2 — User-generated content | Texts and links visible to another person | Content is only seen inside a closed group created by someone the participants know; there is no public feed. Filter of offensive words (BR-61), "Denunciar" on every suggestion with answers within 24 hours (BR-62), organizer removal of a suggestion and group deletion (BR-63, BR-50), terms of use with zero tolerance accepted when adding suggestions (`/termos`), and published contact |
 | 5.1.1 — Privacy | Policy missing in the app or incomplete declarations | 17.4 |
 | 4.2 — Minimum functionality | App seen as a website wrapper | Creation, draw, restrictions, contacts, sharing and Universal Links are native; the website only covers the participant side |
 
@@ -3450,8 +3472,8 @@ Sortix organizes Secret Santa ("amigo secreto") draws without accounts.
 How to test:
 1. Tap "+" and create a group with at least 3 names (contacts are optional).
 2. Optionally open a participant and set who cannot draw them.
-3. Tap "Revisar", then "Sortear".
-4. On the group screen, tap "Ver meu sorteio" to see the organizer's own result,
+3. Tap "Revisar e sortear", then "Sortear".
+4. On the group screen, tap "Meu sorteio" to see the organizer's own result,
    or tap "Enviar" on any participant and choose "Copy" to open that link in Safari.
 
 Demo group (participant link, opens in the app or in Safari):
@@ -3462,6 +3484,17 @@ Notes:
   does not apply. Organizers can delete a group, and all data expires automatically.
 - The organizer is also a participant and, by design, cannot see who drew whom.
 - People without an iPhone use the same link on the website.
+
+User-generated content (guideline 1.2):
+- Gift suggestions are only visible inside a private group created by the organizer.
+- Suggestions with offensive words are refused in the app and on the website.
+- Every suggestion of someone else has "Denunciar" (options button on the card),
+  which opens a pre-filled email to our support. Reports are handled within 24 hours.
+- The organizer can remove any suggestion ("Remover sugestão" on the card, under
+  "Sugestões dos outros participantes") or delete the whole group.
+- Adding suggestions means accepting the terms of use, which state zero tolerance
+  for objectionable content and abusive users:
+  https://sortixamigosecreto.com.br/termos
 ```
 
 ### 17.7 TestFlight
@@ -3479,7 +3512,7 @@ Notes:
 - [ ] Firestore rules and indexes deployed; rules tests passing.
 - [ ] Daily cleanup workflow enabled and one manual run checked.
 - [ ] Browser API key restricted to the domain; domain in Auth's authorized domains.
-- [ ] Privacy and support pages published.
+- [ ] Privacy, support and terms pages published.
 - [ ] Demo group created and link included in the notes.
 
 ---

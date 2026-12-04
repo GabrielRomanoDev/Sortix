@@ -6,6 +6,8 @@ enum ValidationError: Error, Equatable, Sendable {
     case outOfRange
     case dateInPast
     case invalidLink
+    /// The text has a word from the offensive word list (BR-61).
+    case offensiveContent
     /// The organizer is missing from the participants or appears more than once (BR-11).
     case invalidOrganizer
     /// A restriction mentions a participant that does not exist or the participant themselves.

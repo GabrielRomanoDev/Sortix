@@ -1,9 +1,11 @@
 import UIKit
 
 /// One gift suggestion as a card: the description in bold, size and color as pills, the notes and
-/// the link's site, which opens the link.
+/// the link's site, which opens the link. Someone else's suggestion also gets an options button
+/// with "Denunciar" and, for the organizer, "Remover sugestão" (BR-62, BR-63).
 final class WishCardView: UIView {
     private let descriptionLabel = UILabel()
+    private let optionsButton = UIButton(configuration: .plain())
     private let pillsStack = UIStackView()
     /// The pills plus an empty view after them, so the pills keep their own width.
     private lazy var pillsRow = UIStackView(arrangedSubviews: [pillsStack, UIView()])
@@ -16,6 +18,7 @@ final class WishCardView: UIView {
         setUpCard()
         setUpLabels()
         setUpLinkButton()
+        setUpOptionsButton()
         setUpLayout()
     }
 
@@ -44,6 +47,14 @@ final class WishCardView: UIView {
         linkButton.isHidden = linkDomain == nil
         linkButton.accessibilityHint = linkAccessibilityHint
         self.onOpenLink = onOpenLink
+    }
+
+    /// Shows the options button with `menu`, or hides it when `menu` is `nil`.
+    /// - Parameter accessibilityLabel: "Opções da sugestão".
+    func setOptionsMenu(_ menu: UIMenu?, accessibilityLabel: String) {
+        optionsButton.menu = menu
+        optionsButton.isHidden = menu == nil
+        optionsButton.accessibilityLabel = accessibilityLabel
     }
 
     // MARK: - Content
@@ -114,11 +125,27 @@ final class WishCardView: UIView {
         }, for: .primaryActionTriggered)
     }
 
+    private func setUpOptionsButton() {
+        var configuration = UIButton.Configuration.plain()
+        configuration.image = IconToken.options.image
+        configuration.baseForegroundColor = ColorToken.textSecondary
+        configuration.contentInsets = .zero
+        optionsButton.configuration = configuration
+        optionsButton.showsMenuAsPrimaryAction = true
+        optionsButton.isHidden = true
+        optionsButton.setContentHuggingPriority(.required, for: .horizontal)
+        optionsButton.setContentCompressionResistancePriority(.required, for: .horizontal)
+    }
+
     private func setUpLayout() {
         pillsStack.spacing = SpacingToken.xSmall
         pillsStack.alignment = .leading
 
-        let stack = UIStackView(arrangedSubviews: [descriptionLabel, pillsRow, notesLabel, linkButton])
+        let titleRow = UIStackView(arrangedSubviews: [descriptionLabel, optionsButton])
+        titleRow.spacing = SpacingToken.xSmall
+        titleRow.alignment = .top
+
+        let stack = UIStackView(arrangedSubviews: [titleRow, pillsRow, notesLabel, linkButton])
         stack.axis = .vertical
         stack.spacing = SpacingToken.xSmall
         stack.alignment = .fill
@@ -130,7 +157,9 @@ final class WishCardView: UIView {
             trailing: SpacingToken.medium
         )
         NSLayoutConstraint.activate(stack.constraintsPinningEdges(to: self, insets: insets) + [
-            linkButton.heightAnchor.constraint(greaterThanOrEqualToConstant: SizeToken.minimumTouchTarget)
+            linkButton.heightAnchor.constraint(greaterThanOrEqualToConstant: SizeToken.minimumTouchTarget),
+            optionsButton.widthAnchor.constraint(greaterThanOrEqualToConstant: SizeToken.minimumTouchTarget),
+            optionsButton.heightAnchor.constraint(greaterThanOrEqualToConstant: SizeToken.minimumTouchTarget)
         ])
     }
 }
