@@ -1,21 +1,20 @@
 import UIKit
 
 /// A single secondary text, such as "Carla ainda não adicionou sugestões.". Plain, it sits in a
-/// card. With an illustration, it is a centered waiting state led by the mascot on a tinted
-/// circle, without the card, as in the mockups.
+/// card. With an illustration, it is a centered waiting state led by the mascot, without the card,
+/// as in the mockups.
 final class MessageCardView: UIView {
     private let messageLabel = UILabel()
     private let mascotView = UIImageView()
 
     /// - Parameters:
-    ///   - illustration: Shown above the message on `backdrop`. `nil` keeps the plain card.
-    ///   - backdrop: Color of the circle behind the mascot.
-    init(message: String, illustration: IllustrationToken? = nil, backdrop: UIColor = ColorToken.accentSoft) {
+    /// - Parameter illustration: Shown above the message. `nil` keeps the plain card.
+    init(message: String, illustration: IllustrationToken? = nil) {
         super.init(frame: .zero)
         setUpLabel()
         setTexts(message: message)
         if let illustration {
-            setUpMascotLayout(illustration: illustration, backdrop: backdrop)
+            setUpMascotLayout(illustration: illustration)
         } else {
             setUpCard()
             setUpCardLayout()
@@ -55,8 +54,8 @@ final class MessageCardView: UIView {
         NSLayoutConstraint.activate(messageLabel.constraintsPinningEdges(to: self, insets: insets))
     }
 
-    private func setUpMascotLayout(illustration: IllustrationToken, backdrop: UIColor) {
-        mascotView.image = illustration.imageOnBackdrop(backdrop)
+    private func setUpMascotLayout(illustration: IllustrationToken) {
+        mascotView.image = illustration.image
         mascotView.contentMode = .scaleAspectFit
         messageLabel.font = TypographyToken.callout
         messageLabel.textAlignment = .center
@@ -73,8 +72,8 @@ final class MessageCardView: UIView {
             trailing: SpacingToken.medium
         )
         NSLayoutConstraint.activate(stack.constraintsPinningEdges(to: self, insets: insets) + [
-            mascotView.widthAnchor.constraint(equalToConstant: SizeToken.mascotBackdrop),
-            mascotView.heightAnchor.constraint(equalToConstant: SizeToken.mascotBackdrop)
+            mascotView.widthAnchor.constraint(equalToConstant: SizeToken.mascotState),
+            mascotView.heightAnchor.constraint(equalToConstant: SizeToken.mascotState)
         ])
     }
 }

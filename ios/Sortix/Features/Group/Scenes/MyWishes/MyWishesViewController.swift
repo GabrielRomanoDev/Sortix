@@ -214,7 +214,7 @@ final class MyWishesViewController: UIViewController {
     // MARK: - States
 
     private func makeEmptyConfiguration() -> UIContentUnavailableConfiguration {
-        var configuration = UIContentUnavailableConfiguration.mascot(.thinking, backdrop: ColorToken.warningSoft)
+        var configuration = UIContentUnavailableConfiguration.mascot(.thinking)
         configuration.text = String(localized: .myWishesEmpty)
         configuration.secondaryText = String(localized: .myWishesIntro)
         var button = UIButton.Configuration.filled()

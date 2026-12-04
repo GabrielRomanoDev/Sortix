@@ -209,10 +209,7 @@ final class GroupListViewController: UIViewController {
 
     /// The "Criar novo grupo" button below already offers the way out, so the state has no button.
     private func makeEmptyConfiguration() -> UIContentUnavailableConfiguration {
-        var configuration = UIContentUnavailableConfiguration.mascot(
-            .confused,
-            backdrop: ColorToken.mascotBackdropPink
-        )
+        var configuration = UIContentUnavailableConfiguration.mascot(.confused)
         configuration.text = String(localized: .groupListEmptyTitle)
         configuration.secondaryText = String(localized: .groupListEmptyMessage)
         return configuration

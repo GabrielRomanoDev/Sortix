@@ -517,8 +517,8 @@ sequenceDiagram
 | State | What shows |
 |---|---|
 | Loading | `UIContentUnavailableConfiguration.loading()` |
-| Empty | Confused mascot (`IllustrationToken.confused`) on a pink circle, title and text (the bottom button already creates a group) |
-| Error | Offline mascot on an `accentSoft` circle for network errors, dizzy mascot on a pink circle otherwise (`UIContentUnavailableConfiguration.mascot(for:)`), message and "Tentar novamente" button |
+| Empty | Confused mascot (`IllustrationToken.confused`), title and text (the bottom button already creates a group) |
+| Error | Offline mascot for network errors, dizzy mascot otherwise (`UIContentUnavailableConfiguration.mascot(for:)`), message and "Tentar novamente" button |
 | Success | List with the sections that have items |
 
 **Localization keys**
@@ -913,7 +913,7 @@ There is no loading: the screen does not access the network.
 | State | What shows |
 |---|---|
 | Loading | `UIContentUnavailableConfiguration.loading()` |
-| Invalid link | Confused mascot on a pink circle (`UIContentUnavailableConfiguration.invalidLink()`), title "Link inválido" and the BR-52 message |
+| Invalid link | Confused mascot (`UIContentUnavailableConfiguration.invalidLink()`), title "Link inválido" and the BR-52 message |
 | Organizer's device, someone else's link | `eye.slash` symbol, title "Link de outra pessoa" and a message explaining that the organizer cannot open other participants' links on this iPhone (`ORGANIZER_LINK_BLOCKED`) |
 | Connection error | Message and "Tentar novamente" |
 | Success | Full content |
@@ -1025,7 +1025,7 @@ There is no loading: the screen does not access the network.
 | State | What shows |
 |---|---|
 | Loading | `UIContentUnavailableConfiguration.loading()` |
-| Empty | Thinking mascot on a `warningSoft` circle, "O que você quer ganhar?", the intro text and the "Adicionar sugestão" button |
+| Empty | Thinking mascot, "O que você quer ganhar?", the intro text and the "Adicionar sugestão" button |
 | Invalid link / someone else's link | Same as screen 6 |
 | Limit reached | Cards and the limit message instead of the button |
 | Error | Message and "Tentar novamente" |
@@ -1511,13 +1511,13 @@ Visual values exist only in `DesignSystem/Tokens`. Screens and components use th
 
 | Token | Content |
 |---|---|
-| `ColorToken` | Asset Catalog colors, light / dark: `accent` (`#2F62E8` / `#7C9CFF`), `onAccent` (`#FFFFFF` / `#000000`), `onAccentSecondary` (`#EEF2FF` / `#0E1E4D`), `accentSoft` (`#E7EDFE` / `#1A2547`), `accentStrong` (`#1E46B8` / `#A9BEFF`, text on `accentSoft`), `background` (`#F4F5FB` / `#000000`), `surface` (`#FFFFFF` / `#1C1C1E`), `separator` (`#E6E7F2` / `#38383A`), `pill` (`#F4F5FB` / `#2C2C2E`), `textPrimary` (`#1A1530` / `#F2F1F7`), `textSecondary` (`#5B5873` / `#A3A1B8`), `warning` (`#8F6200` / `#F2C46D`), `warningStrong` (`#5E4300` / `#F7D88F`, text on `warningSoft`), `warningSoft` (`#FFF2C7` / `#3A2E0A`), `mascotBackdropPink` (`#FCE7F3` / `#3D1A2C`). System colors: `inactive` (`systemGray4`), `textTertiary` (`tertiaryLabel`, decorative glyphs only), `dimming` (black at 40%). Status colors: `destructive` (`#C42B2B` / `#FF6B6B`) and `restriction` (`#A33A1F` / `#FF8A6B`). `avatarPalette`: six background / foreground pairs for participant initials (green, amber, blue, pink, purple, coral), picked with `avatarColors(at:)` |
+| `ColorToken` | Asset Catalog colors, light / dark: `accent` (`#2F62E8` / `#7C9CFF`), `onAccent` (`#FFFFFF` / `#000000`), `onAccentSecondary` (`#EEF2FF` / `#0E1E4D`), `accentSoft` (`#E7EDFE` / `#1A2547`), `accentStrong` (`#1E46B8` / `#A9BEFF`, text on `accentSoft`), `background` (`#F4F5FB` / `#000000`), `surface` (`#FFFFFF` / `#1C1C1E`), `separator` (`#E6E7F2` / `#38383A`), `pill` (`#F4F5FB` / `#2C2C2E`), `textPrimary` (`#1A1530` / `#F2F1F7`), `textSecondary` (`#5B5873` / `#A3A1B8`), `warning` (`#8F6200` / `#F2C46D`), `warningStrong` (`#5E4300` / `#F7D88F`, text on `warningSoft`), `warningSoft` (`#FFF2C7` / `#3A2E0A`). System colors: `inactive` (`systemGray4`), `textTertiary` (`tertiaryLabel`, decorative glyphs only), `dimming` (black at 40%). Status colors: `destructive` (`#C42B2B` / `#FF6B6B`) and `restriction` (`#A33A1F` / `#FF8A6B`). `avatarPalette`: six background / foreground pairs for participant initials (green, amber, blue, pink, purple, coral), picked with `avatarColors(at:)` |
 | `TypographyToken` | One static property per style: `largeTitle` (34 bold), `title` (28 bold), `stateTitle` (24 bold), `cardTitle` (20 bold), `headline` (17 semibold), `body` (17), `callout` (16), `subheadline` (15), `footnote` (13), `sectionHeader` (13 semibold), `caption` (12 semibold) and `revealName` (48 heavy). Each one is a system font scaled with `UIFontMetrics` for the matching text style (`revealName` uses `largeTitle`) |
 | `SpacingToken` | `xxSmall` 4, `xSmall` 8, `small` 12, `medium` 16, `large` 24, `xLarge` 32, `screenMargin` 20 |
 | `RadiusToken` | `tag` 8, `field` 12, `banner` 14, `card` 16, `button` 16, `hero` 22, `revealHeader` 28, `popup` 30, always with `cornerCurve = .continuous` |
-| `SizeToken` | `minimumTouchTarget` 44, `primaryButtonMinHeight` 54, `rowMinHeight` 50, `fieldButton` 50, `avatarMini` 20, `avatarSmall` 32, `avatarMedium` 36, `iconTile` 48, `mascotBackdrop` 236, `mascotState` 200, `mascotHeader` 132, `mascotCard` 96, `mascotBanner` 56, `separatorThickness` 0.5, `progressBarHeight` 4. Heights of views with text are minimums (`greaterThanOrEqualTo`) |
+| `SizeToken` | `minimumTouchTarget` 44, `primaryButtonMinHeight` 54, `rowMinHeight` 50, `fieldButton` 50, `avatarMini` 20, `avatarSmall` 32, `avatarMedium` 36, `iconTile` 48, `mascotState` 200, `mascotHeader` 132, `mascotCard` 96, `mascotBanner` 56, `separatorThickness` 0.5, `progressBarHeight` 4. Heights of views with text are minimums (`greaterThanOrEqualTo`) |
 | `IconToken` | Names of the SF Symbols used (technical constants, not user-facing text) |
-| `IllustrationToken` | The mascot, a gift box character, in eight moods (`celebrating`, `confused`, `dizzy`, `idle`, `offline`, `sleeping`, `thinking`, `thumbsUp`), stored as images in the Asset Catalog. `imageOnBackdrop(_:)` draws it on a `mascotBackdrop` circle for light and dark mode; `UIContentUnavailableConfiguration.mascot(_:backdrop:)` builds empty, error and waiting states with it. Always decorative for VoiceOver |
+| `IllustrationToken` | The mascot, a gift box character, in eight moods (`celebrating`, `confused`, `dizzy`, `idle`, `offline`, `sleeping`, `thinking`, `thumbsUp`), stored as images in the Asset Catalog, shown without a background shape. `UIContentUnavailableConfiguration.mascot(_:)` builds empty, error and waiting states with it. Always decorative for VoiceOver |
 
 The palette follows the screen mockups ("Amigo Secreto – Telas v1" design canvas): a vivid blue accent with soft tinted backgrounds, a warm amber for the reveal, white cards over a light lavender-gray background, SF Pro in the system text styles and the gift box mascot in empty, error and celebration moments.
 

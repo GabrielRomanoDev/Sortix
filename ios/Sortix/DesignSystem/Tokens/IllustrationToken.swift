@@ -25,40 +25,6 @@ enum IllustrationToken: CaseIterable {
         UIImage(resource: resource)
     }
 
-    /// The mascot centered on a `mascotBackdrop` circle, as in the empty, error and waiting
-    /// states. It is drawn once per appearance, and both drawings share a `UIImageAsset`, so an
-    /// image view switches between them when dark mode changes.
-    @MainActor
-    func imageOnBackdrop(_ backdrop: UIColor) -> UIImage {
-        let canvas = CGRect(x: 0, y: 0, width: SizeToken.mascotBackdrop, height: SizeToken.mascotBackdrop)
-        let margin = (SizeToken.mascotBackdrop - SizeToken.mascotState) / 2
-        let artwork = image
-        let artworkFrame = Self.aspectFitFrame(for: artwork.size, in: canvas.insetBy(dx: margin, dy: margin))
-        let asset = UIImageAsset()
-        for style in [UIUserInterfaceStyle.light, .dark] {
-            let traits = UITraitCollection(userInterfaceStyle: style)
-            let drawing = UIGraphicsImageRenderer(bounds: canvas).image { _ in
-                backdrop.resolvedColor(with: traits).setFill()
-                UIBezierPath(ovalIn: canvas).fill()
-                artwork.draw(in: artworkFrame)
-            }
-            asset.register(drawing, with: traits)
-        }
-        return asset.image(with: UITraitCollection.current)
-    }
-
-    private static func aspectFitFrame(for size: CGSize, in bounds: CGRect) -> CGRect {
-        guard size.width > 0, size.height > 0 else { return bounds }
-        let scale = min(bounds.width / size.width, bounds.height / size.height)
-        let fitted = CGSize(width: size.width * scale, height: size.height * scale)
-        return CGRect(
-            x: bounds.midX - fitted.width / 2,
-            y: bounds.midY - fitted.height / 2,
-            width: fitted.width,
-            height: fitted.height
-        )
-    }
-
     private var resource: ImageResource {
         switch self {
         case .celebrating: .mascotCelebrating

@@ -1,19 +1,18 @@
 import UIKit
 
 extension UIContentUnavailableConfiguration {
-    /// The mascot state for a failed load: offline on blue for network errors, dizzy on pink for
-    /// everything else. Callers set the texts and the retry button.
+    /// The mascot state for a failed load: offline for network errors, dizzy for everything else. Callers set the texts and the retry button.
     @MainActor
     static func mascot(for error: ServiceError) -> UIContentUnavailableConfiguration {
         error == .network
-            ? .mascot(.offline, backdrop: ColorToken.accentSoft)
-            : .mascot(.dizzy, backdrop: ColorToken.mascotBackdropPink)
+            ? .mascot(.offline)
+            : .mascot(.dizzy)
     }
 
-    /// Mistyped link, or a deleted or expired group (BR-52): the confused mascot on pink.
+    /// Mistyped link, or a deleted or expired group (BR-52): the confused mascot.
     @MainActor
     static func invalidLink() -> UIContentUnavailableConfiguration {
-        var configuration = UIContentUnavailableConfiguration.mascot(.confused, backdrop: ColorToken.mascotBackdropPink)
+        var configuration = UIContentUnavailableConfiguration.mascot(.confused)
         configuration.text = String(localized: .commonInvalidLinkTitle)
         configuration.secondaryText = String(localized: .commonInvalidLinkMessage)
         return configuration

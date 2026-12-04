@@ -21,9 +21,7 @@ enum SizeToken {
     static let avatarMedium: CGFloat = 36
     /// Side of the rounded square that holds a group's icon.
     static let iconTile: CGFloat = 48
-    /// Diameter of the tinted circle behind the mascot in empty, error and waiting states.
-    static let mascotBackdrop: CGFloat = 236
-    /// Side of the mascot inside the `mascotBackdrop` circle.
+    /// Side of the mascot in empty, error and waiting states.
     static let mascotState: CGFloat = 200
     /// Side of the mascot at the top of a screen, such as "Sorteio feito!".
     static let mascotHeader: CGFloat = 132

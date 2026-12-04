@@ -72,11 +72,6 @@ enum ColorToken {
     /// The "cannot draw" label of a participant's restrictions.
     static var restriction: UIColor { UIColor(resource: .restriction) }
 
-    // MARK: - Illustrations
-
-    /// Pink circle behind the mascot in the empty-list and generic error states.
-    static var mascotBackdropPink: UIColor { UIColor(resource: .mascotBackdropPink) }
-
     // MARK: - Avatars
 
     /// Background and foreground pairs used for participant initials, in display order.
