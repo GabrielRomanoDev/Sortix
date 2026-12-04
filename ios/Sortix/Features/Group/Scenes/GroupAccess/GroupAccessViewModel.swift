@@ -106,14 +106,22 @@ final class GroupAccessViewModel {
         state.phase = .loaded
         state.groupName = access.groupName
         state.ownerName = access.participantName
-        state.participantCount = access.participantCount
-        state.ruleItems = GroupRuleItem.items(for: access.rules, locale: locale, calendar: calendar)
+        state.location = access.rules.location
+        state.eventDate = access.rules.eventDate.flatMap(formattedEventDate(_:))
         state.notes = access.rules.notes
         state.firstReveal = access.revealedAt.map(firstReveal(at:))
         state.members = access.members
             .filter { $0.id != access.participantID }
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
         updateState(state)
+    }
+
+    /// Abbreviated, as in the group card of the mockups: "20 de dez. de 2026".
+    private func formattedEventDate(_ eventDate: CalendarDate) -> String? {
+        guard let date = eventDate.date(in: calendar) else { return nil }
+        let style = Date.FormatStyle(date: .abbreviated, time: .omitted, locale: locale, calendar: calendar,
+                                     timeZone: calendar.timeZone)
+        return date.formatted(style)
     }
 
     private func handleError(_ error: ServiceError) {

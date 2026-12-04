@@ -517,8 +517,8 @@ sequenceDiagram
 | State | What shows |
 |---|---|
 | Loading | `UIContentUnavailableConfiguration.loading()` |
-| Empty | `gift` symbol in the accent color, title and text (the bottom button already creates a group) |
-| Error | `wifi.exclamationmark` or `exclamationmark.triangle` symbol, message and "Tentar novamente" button |
+| Empty | Confused mascot (`IllustrationToken.confused`) on a pink circle, title and text (the bottom button already creates a group) |
+| Error | Offline mascot on an `accentSoft` circle for network errors, dizzy mascot on a pink circle otherwise (`UIContentUnavailableConfiguration.mascot(for:)`), message and "Tentar novamente" button |
 | Success | List with the sections that have items |
 
 **Localization keys**
@@ -533,8 +533,8 @@ sequenceDiagram
 | `groupList.section.participating` | Participando |
 | `groupList.cell.subtitle` | %1$@ · %#@participants@ (`participants` substitution on the 2nd argument, plural: "%arg participante" / "%arg participantes"; %1$@ is the date or `groupList.cell.noDate`) |
 | `groupList.cell.noDate` | Sem data definida |
-| `groupList.empty.title` | Nenhum grupo ainda |
-| `groupList.empty.message` | Crie um amigo secreto ou abra o link que você recebeu. |
+| `groupList.empty.title` | Nenhum grupo por aqui |
+| `groupList.empty.message` | Crie um grupo para sortear o amigo secreto, ou abra o link que alguém mandou para você. |
 | `groupList.createButton.accessibilityLabel` | Criar grupo |
 | `groupList.error.message` | Não foi possível carregar seus grupos. |
 | `about.button.accessibilityLabel` | Sobre o app |
@@ -735,7 +735,7 @@ There is no loading: the screen does not access the network.
 - `FormScrollView` with:
   - Summary card (`GroupSummaryCardView`): group name with the "Editar" button (back to step 1), the filled-in rules in two columns (formatted value, formatted date, location) and the notes below them.
   - Counts card: "Participantes" and "Restrições" with their numbers (each "X não pode tirar Y" counts once).
-  - Feasibility notice (`NoticeBannerView`): green with `checkmark.circle` when the draw is possible; amber with `exclamationmark.triangle.fill` and the reason (section 10.5) when it is impossible. Hidden while checking.
+  - Feasibility notice (`NoticeBannerView`): blue with the thumbs-up mascot (`IllustrationToken.thumbsUp`) when the draw is possible; amber with `exclamationmark.triangle.fill` and the reason (section 10.5) when it is impossible. Hidden while checking.
   - Amber notice with `lock`: participants and restrictions are locked after the draw.
   - Amber notice with `eye.slash`, only with 3 participants: the possibility of deduction (BR-24).
 - `PrimaryButton` "Sortear" with the `shuffle` symbol, pinned at the bottom.
@@ -790,7 +790,7 @@ There is no loading: the screen does not access the network.
 
 - Navigation bar: Back ("Grupos") and, on the right, an `info.circle` button labeled "Ver regras do grupo" that shows the filled-in rules and notes in an alert. Next to it, a `key` button labeled "Link de recuperação" opens an alert with the recovery card texts, "Cancelar" and "Guardar link" (share sheet with the recovery text). An `ellipsis.circle` button labeled "Opções do grupo" opens a `UIMenu` with "Mensagem de envio" (`text.bubble`, screen 5.6a) and "Excluir grupo" (`.destructive` attribute).
 - `UICollectionView` as an `insetGrouped` list with a single section:
-  - Header: gift symbol in an `accentSoft` circle, "Sorteio feito!", the message "Envie o link de cada pessoa. Só ela vai ver quem tirou." and the list title: the group name in uppercase with "2 de 4 enviados" on the trailing side (sent links over everyone except the organizer).
+  - Header: the celebrating mascot (`IllustrationToken.celebrating`), "Sorteio feito!", the message "Envie o link de cada pessoa. Só ela vai ver quem tirou." and the list title: the group name in uppercase with "2 de 4 enviados" on the trailing side (sent links over everyone except the organizer).
   - Rows: organizer first, then the others in alphabetical order (compared with `localizedStandardCompare`). Each row has the avatar with the initial, the name and the status as secondary text.
     - Organizer row: "Gabriel (você)", "Seu link está pronto" and a filled "Meu sorteio" capsule button.
     - Other rows: "Link não enviado" with an outlined "Enviar" button, "Link enviado" with "Reenviar", or "Já revelou" without a button.
@@ -901,10 +901,9 @@ There is no loading: the screen does not access the network.
 
 **Components** (`FormScrollView`, as the content is fixed)
 
-- Header: the group name as the title and "5 participantes" below it.
+- Group card (`GroupInfoCardView`, `surface`, `hero` radius): the group name as the title; below it the location (`mappin.and.ellipse`) and the date (`calendar`, abbreviated, such as "20 de dez. de 2026"); then, below a hairline, the organizer's notes. Only the filled-in details are shown. Location and date share one line, location on the leading side and date on the trailing side, while both fit; otherwise each takes a line of its own, on the leading side. Whichever of the two is shown alone stays on the leading side. The maximum gift value is not repeated here: it is on the reveal header (screen 7).
 - Amber notice with the `eye.slash` symbol: "Este link é de Bruno. Não é você? Não revele: o sorteio é secreto." (BR-32).
-- Reveal card (`warningSoft`, the whole card is one button): gift symbol, "Revelar quem você tirou" and "Veja o nome e as sugestões de presente". After the first reveal: "Ver quem você tirou" and "Revelado pela primeira vez em 12 de dezembro às 20:14." (BR-34).
-- "Regras do grupo" card: only the filled-in rules (label and value), the notes as a paragraph, or "O organizador não definiu regras."
+- Reveal card (`warningSoft`, the whole card is one button): the idle mascot (`IllustrationToken.idle`), "Revelar quem você tirou" and "Veja o nome e as sugestões de presente". After the first reveal: "Ver quem você tirou" and "Revelado pela primeira vez em 12 de dezembro às 20:14." (BR-34).
 - "Sugestões do grupo" card (BR-57): one row per other member, by name, with a chevron, opening screen 8c. Footer "Veja o que cada pessoa gostaria de ganhar." Hidden when the link has no member list.
 - Pinned outlined `PrimaryButton`: "Minhas sugestões de presente".
 
@@ -913,7 +912,7 @@ There is no loading: the screen does not access the network.
 | State | What shows |
 |---|---|
 | Loading | `UIContentUnavailableConfiguration.loading()` |
-| Invalid link | `xmark.circle` symbol, title "Link inválido" and the BR-52 message |
+| Invalid link | Confused mascot on a pink circle (`UIContentUnavailableConfiguration.invalidLink()`), title "Link inválido" and the BR-52 message |
 | Organizer's device, someone else's link | `eye.slash` symbol, title "Link de outra pessoa" and a message explaining that the organizer cannot open other participants' links on this iPhone (`ORGANIZER_LINK_BLOCKED`) |
 | Connection error | Message and "Tentar novamente" |
 | Success | Full content |
@@ -922,14 +921,11 @@ There is no loading: the screen does not access the network.
 
 | Key | pt-BR text |
 |---|---|
-| `groupAccess.subtitle` | %lld participante(s) (plural variation) |
 | `groupAccess.ownerNotice` | Este link é de %@. Não é você? Não revele: o sorteio é secreto. |
 | `groupAccess.reveal.title` | Revelar quem você tirou |
 | `groupAccess.reveal.titleAgain` | Ver quem você tirou |
 | `groupAccess.reveal.message` | Veja o nome e as sugestões de presente |
 | `groupAccess.revealedAt` | Revelado pela primeira vez em %1$@ às %2$@. |
-| `groupAccess.section.rules` | Regras do grupo |
-| `groupAccess.rules.empty` | O organizador não definiu regras. |
 | `groupAccess.myWishes` | Minhas sugestões de presente |
 | `groupAccess.organizerBlocked.title` | Link de outra pessoa |
 | `groupAccess.organizerBlocked.message` | Este link é de outro participante. Como você organiza este grupo, ele não abre neste iPhone para manter o sorteio secreto. |
@@ -1005,7 +1001,7 @@ There is no loading: the screen does not access the network.
 | State | What shows |
 |---|---|
 | Loading | `UIContentUnavailableConfiguration.loading()` |
-| Empty | Gift symbol, "Você ainda não adicionou sugestões.", the intro text and the "Adicionar sugestão" button |
+| Empty | Thinking mascot on a `warningSoft` circle, "O que você quer ganhar?", the intro text and the "Adicionar sugestão" button |
 | Invalid link / someone else's link | Same as screen 6 |
 | Limit reached | Cards and the limit message instead of the button |
 | Error | Message and "Tentar novamente" |
@@ -1017,7 +1013,7 @@ There is no loading: the screen does not access the network.
 |---|---|
 | `myWishes.title` | Minhas sugestões |
 | `myWishes.intro` | Quem tirar você verá estas sugestões. |
-| `myWishes.empty` | Você ainda não adicionou sugestões. |
+| `myWishes.empty` | O que você quer ganhar? |
 | `myWishes.button.add` | Adicionar sugestão |
 | `myWishes.limitReached` | Você já tem %lld sugestões. Para incluir outra, edite ou remova uma. |
 | `myWishes.action.edit` | Editar |
@@ -1120,7 +1116,7 @@ Website rules: all text through `i18n.js` and inserted with `textContent`; sugge
 | `common.discardChanges.title` | Descartar alterações? |
 | `common.discardChanges.confirm` | Descartar |
 | `common.error.network.title` | Sem conexão |
-| `common.error.network.message` | Verifique sua internet e tente de novo. |
+| `common.error.network.message` | Verifique o Wi-Fi ou os dados móveis e tente de novo. |
 | `common.error.generic.message` | Algo deu errado. Tente de novo em instantes. |
 | `common.invalidLink.title` | Link inválido |
 | `common.invalidLink.message` | Este link não é mais válido. Ele pode ter sido digitado errado ou o grupo foi excluído pelo organizador. |
@@ -1491,16 +1487,17 @@ Visual values exist only in `DesignSystem/Tokens`. Screens and components use th
 
 | Token | Content |
 |---|---|
-| `ColorToken` | Brand colors in the Asset Catalog, light / dark: `accent` (`#1E6B52` / `#4CC38A`), `onAccent` (`#FFFFFF` / `#000000`), `onAccentSecondary` (`#D6EBE2` / `#103826`), `accentSoft` (`#E3F0EA` / `#1B3329`), `textSecondary` (`#5F5F66` / `#A1A1A8`), `warning` (`#8A5A12` / `#F2C46D`), `warningSoft` (`#FDF1DC` / `#3A2A10`). System colors: `background` (`systemGroupedBackground`), `surface` (`secondarySystemGroupedBackground`), `separator` (`separator`), `inactive` (`systemGray4`), `textPrimary` (`label`), `textTertiary` (`tertiaryLabel`, decorative glyphs only), `pill` (`tertiarySystemFill`), `dimming` (black at 40%). Asset Catalog status colors: `destructive` (`#C42B2B` / `#FF6B6B`) and `restriction` (`#A33A1F` / `#FF8A6B`). `avatarPalette`: six background / foreground pairs for participant initials (green, amber, blue, pink, purple, coral), picked with `avatarColors(at:)` |
-| `TypographyToken` | One static property per style: `largeTitle` (34 bold), `title` (28 bold), `cardTitle` (20 bold), `headline` (17 semibold), `body` (17), `callout` (16), `subheadline` (15), `footnote` (13), `sectionHeader` (13 semibold), `caption` (12 semibold) and `revealName` (48 heavy). Each one is a system font scaled with `UIFontMetrics` for the matching text style (`revealName` uses `largeTitle`) |
+| `ColorToken` | Asset Catalog colors, light / dark: `accent` (`#2F62E8` / `#7C9CFF`), `onAccent` (`#FFFFFF` / `#000000`), `onAccentSecondary` (`#EEF2FF` / `#0E1E4D`), `accentSoft` (`#E7EDFE` / `#1A2547`), `accentStrong` (`#1E46B8` / `#A9BEFF`, text on `accentSoft`), `background` (`#F4F5FB` / `#000000`), `surface` (`#FFFFFF` / `#1C1C1E`), `separator` (`#E6E7F2` / `#38383A`), `pill` (`#F4F5FB` / `#2C2C2E`), `textPrimary` (`#1A1530` / `#F2F1F7`), `textSecondary` (`#5B5873` / `#A3A1B8`), `warning` (`#8F6200` / `#F2C46D`), `warningStrong` (`#5E4300` / `#F7D88F`, text on `warningSoft`), `warningSoft` (`#FFF2C7` / `#3A2E0A`), `mascotBackdropPink` (`#FCE7F3` / `#3D1A2C`). System colors: `inactive` (`systemGray4`), `textTertiary` (`tertiaryLabel`, decorative glyphs only), `dimming` (black at 40%). Status colors: `destructive` (`#C42B2B` / `#FF6B6B`) and `restriction` (`#A33A1F` / `#FF8A6B`). `avatarPalette`: six background / foreground pairs for participant initials (green, amber, blue, pink, purple, coral), picked with `avatarColors(at:)` |
+| `TypographyToken` | One static property per style: `largeTitle` (34 bold), `title` (28 bold), `stateTitle` (24 bold), `cardTitle` (20 bold), `headline` (17 semibold), `body` (17), `callout` (16), `subheadline` (15), `footnote` (13), `sectionHeader` (13 semibold), `caption` (12 semibold) and `revealName` (48 heavy). Each one is a system font scaled with `UIFontMetrics` for the matching text style (`revealName` uses `largeTitle`) |
 | `SpacingToken` | `xxSmall` 4, `xSmall` 8, `small` 12, `medium` 16, `large` 24, `xLarge` 32, `screenMargin` 20 |
 | `RadiusToken` | `tag` 8, `field` 12, `banner` 14, `card` 16, `button` 16, `hero` 22, `revealHeader` 28, `popup` 30, always with `cornerCurve = .continuous` |
-| `SizeToken` | `minimumTouchTarget` 44, `primaryButtonMinHeight` 54, `rowMinHeight` 50, `fieldButton` 50, `avatarMini` 20, `avatarSmall` 32, `avatarMedium` 36, `iconTile` 48, `heroIcon` 72, `separatorThickness` 0.5, `progressBarHeight` 4. Heights of views with text are minimums (`greaterThanOrEqualTo`) |
+| `SizeToken` | `minimumTouchTarget` 44, `primaryButtonMinHeight` 54, `rowMinHeight` 50, `fieldButton` 50, `avatarMini` 20, `avatarSmall` 32, `avatarMedium` 36, `iconTile` 48, `mascotBackdrop` 236, `mascotState` 200, `mascotHeader` 132, `mascotCard` 96, `mascotBanner` 56, `separatorThickness` 0.5, `progressBarHeight` 4. Heights of views with text are minimums (`greaterThanOrEqualTo`) |
 | `IconToken` | Names of the SF Symbols used (technical constants, not user-facing text) |
+| `IllustrationToken` | The mascot, a gift box character, in eight moods (`celebrating`, `confused`, `dizzy`, `idle`, `offline`, `sleeping`, `thinking`, `thumbsUp`), stored as images in the Asset Catalog. `imageOnBackdrop(_:)` draws it on a `mascotBackdrop` circle for light and dark mode; `UIContentUnavailableConfiguration.mascot(_:backdrop:)` builds empty, error and waiting states with it. Always decorative for VoiceOver |
 
-The palette follows the screen mockups ("Amigo Secreto – Telas v1" design canvas): a deep green accent with soft tinted backgrounds, cards over the grouped background and SF Pro in the system text styles.
+The palette follows the screen mockups ("Amigo Secreto – Telas v1" design canvas): a vivid blue accent with soft tinted backgrounds, a warm amber for the reveal, white cards over a light lavender-gray background, SF Pro in the system text styles and the gift box mascot in empty, error and celebration moments.
 
-Contrast checked (WCAG AA minimum 4.5:1). Light: `accent` on white 6.40:1 and on `#F2F2F7` 5.74:1; `accent` on `accentSoft` 5.46:1; `textSecondary` on white 6.33:1 and on `#F2F2F7` 5.68:1; `warning` on `warningSoft` 5.29:1; `onAccentSecondary` on `accent` 5.13:1. Dark: `accent` on `#1C1C1E` 7.68:1 and on `#2C2C2E` 6.29:1; `accent` on `accentSoft` 6.11:1; `textSecondary` on `#1C1C1E` 6.63:1; `warning` on `warningSoft` 8.49:1; `onAccentSecondary` on `accent` 5.87:1. `destructive` on white 5.63:1 and on `#F2F2F7` 5.05:1, dark on `#1C1C1E` 6.13:1; `restriction` on white 6.60:1 and on the pill 5.74:1, dark on `#1C1C1E` 7.37:1. In dark mode, text on the accent color is black (9.48:1), because white on `#4CC38A` would fall below the minimum. Every avatar pair is above 5.2:1 in both appearances. Asset Catalog colors are accessed through the symbols Xcode generates (`UIColor(resource: .accent)`), without strings.
+Contrast checked (WCAG AA minimum 4.5:1). Light: `accent` on white 5.21:1 and on `background` 4.79:1; `accentStrong` on `accentSoft` 6.84:1 (`accent` there is 4.45:1, so text uses `accentStrong`); `onAccentSecondary` on `accent` 4.66:1; `textPrimary` on `background` 16.17:1; `textSecondary` on white 6.80:1 and on `background` 6.25:1; `warning` on `warningSoft` 4.80:1 and on white 5.36:1; `warningStrong` on `warningSoft` 8.24:1. Dark: `accent` on `#1C1C1E` 6.53:1 and on black 8.06:1; `accentStrong` on `accentSoft` 8.21:1; `textSecondary` on `#1C1C1E` 6.76:1; `warning` on `warningSoft` 8.19:1. `destructive` on white 5.63:1 and on `background` 5.18:1, dark on `#1C1C1E` 6.13:1; `restriction` on the pill 6.06:1. In dark mode, text on the accent color is black (8.06:1). Every avatar pair is above 5.2:1 in both appearances. Asset Catalog colors and images are accessed through the symbols Xcode generates (`UIColor(resource: .accent)`, `UIImage(resource: .mascotIdle)`), without strings.
 
 ### 6.10 Accessibility: practical rules
 

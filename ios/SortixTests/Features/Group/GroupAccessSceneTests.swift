@@ -81,7 +81,6 @@ struct GroupAccessSceneTests {
         #expect(viewModel.state.phase == .loaded)
         #expect(viewModel.state.ownerName == "Bruno")
         #expect(viewModel.state.groupName == "Família 2026")
-        #expect(viewModel.state.participantCount == 5)
         #expect(viewModel.state.firstReveal == nil)
         #expect(accessService.openedTokens == [token])
     }
@@ -92,7 +91,8 @@ struct GroupAccessSceneTests {
 
         await load(viewModel)
 
-        #expect(viewModel.state.ruleItems.map(\.value) == ["20/12/2026", "Casa da vó"])
+        #expect(viewModel.state.eventDate == "20 de dez. de 2026")
+        #expect(viewModel.state.location == "Casa da vó")
         #expect(viewModel.state.notes == nil)
     }
 

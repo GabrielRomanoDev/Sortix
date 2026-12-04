@@ -67,6 +67,7 @@ final class ParticipantDetailViewController: UIViewController {
 
     private func makeLayout() -> UICollectionViewLayout {
         var configuration = UICollectionLayoutListConfiguration(appearance: .insetGrouped)
+        configuration.separatorConfiguration.color = ColorToken.separator
         configuration.headerMode = .supplementary
         configuration.footerMode = .supplementary
         return UICollectionViewCompositionalLayout.list(using: configuration)

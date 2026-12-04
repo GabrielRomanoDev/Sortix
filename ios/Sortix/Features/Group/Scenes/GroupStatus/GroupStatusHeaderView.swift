@@ -1,10 +1,9 @@
 import UIKit
 
-/// The top of the status list: the gift in a circle, "Sorteio feito!" with its message, and the
+/// The top of the status list: the celebrating mascot, "Sorteio feito!" with its message, and the
 /// list title with the group name and how many links were sent.
 final class GroupStatusHeaderView: UICollectionReusableView {
-    private let iconCircle = UIView()
-    private let iconView = UIImageView(image: IconToken.gift.image)
+    private let mascotView = UIImageView(image: IllustrationToken.celebrating.image)
     private let titleLabel = UILabel()
     private let messageLabel = UILabel()
     private let groupNameLabel = UILabel()
@@ -12,7 +11,7 @@ final class GroupStatusHeaderView: UICollectionReusableView {
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-        setUpIcon()
+        setUpMascot()
         setUpLabels()
         setUpLayout()
     }
@@ -35,13 +34,9 @@ final class GroupStatusHeaderView: UICollectionReusableView {
 
     // MARK: - Setup
 
-    private func setUpIcon() {
-        iconCircle.backgroundColor = ColorToken.accentSoft
-        iconCircle.layer.cornerRadius = SizeToken.heroIcon / 2
-        iconView.tintColor = ColorToken.accent
-        iconView.contentMode = .center
-        iconView.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: SizeToken.heroSymbol)
-        iconCircle.isAccessibilityElement = false
+    private func setUpMascot() {
+        mascotView.contentMode = .scaleAspectFit
+        mascotView.isAccessibilityElement = false
     }
 
     private func setUpLabels() {
@@ -67,13 +62,13 @@ final class GroupStatusHeaderView: UICollectionReusableView {
     }
 
     private func setUpLayout() {
-        iconCircle.addSubviewsForAutoLayout(iconView)
-        NSLayoutConstraint.activate(iconView.constraintsPinningEdges(to: iconCircle) + [
-            iconCircle.widthAnchor.constraint(equalToConstant: SizeToken.heroIcon),
-            iconCircle.heightAnchor.constraint(equalToConstant: SizeToken.heroIcon)
+        mascotView.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            mascotView.widthAnchor.constraint(equalToConstant: SizeToken.mascotHeader),
+            mascotView.heightAnchor.constraint(equalToConstant: SizeToken.mascotHeader)
         ])
 
-        let heroStack = UIStackView(arrangedSubviews: [iconCircle, titleLabel, messageLabel])
+        let heroStack = UIStackView(arrangedSubviews: [mascotView, titleLabel, messageLabel])
         heroStack.axis = .vertical
         heroStack.alignment = .center
         heroStack.spacing = SpacingToken.small

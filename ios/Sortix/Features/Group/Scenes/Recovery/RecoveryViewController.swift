@@ -42,11 +42,7 @@ final class RecoveryViewController: UIViewController {
         case .loading, .claiming, .confirming, .alreadyOrganizer:
             contentUnavailableConfiguration = UIContentUnavailableConfiguration.loading()
         case .invalidLink:
-            var configuration = UIContentUnavailableConfiguration.empty()
-            configuration.image = IconToken.invalidLink.image
-            configuration.text = String(localized: .commonInvalidLinkTitle)
-            configuration.secondaryText = String(localized: .commonInvalidLinkMessage)
-            contentUnavailableConfiguration = configuration
+            contentUnavailableConfiguration = UIContentUnavailableConfiguration.invalidLink()
         case .failed(let error):
             contentUnavailableConfiguration = makeErrorConfiguration(for: error)
         }
@@ -100,8 +96,7 @@ final class RecoveryViewController: UIViewController {
     // MARK: - States
 
     private func makeErrorConfiguration(for error: ServiceError) -> UIContentUnavailableConfiguration {
-        var configuration = UIContentUnavailableConfiguration.empty()
-        configuration.image = error == .network ? IconToken.networkError.image : IconToken.genericError.image
+        var configuration = UIContentUnavailableConfiguration.mascot(for: error)
         configuration.text = ErrorMessageMapper.title(for: error).map { String(localized: $0) }
         configuration.secondaryText = String(localized: ErrorMessageMapper.message(for: error))
         var button = UIButton.Configuration.filled()

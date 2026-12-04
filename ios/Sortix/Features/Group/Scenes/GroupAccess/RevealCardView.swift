@@ -1,9 +1,9 @@
 import UIKit
 
-/// The large amber card that leads to the reveal: a gift, "Revelar quem você tirou" and a short
+/// The large amber card that leads to the reveal: the mascot, "Revelar quem você tirou" and a short
 /// message below it. The whole card is one button.
 final class RevealCardView: UIControl {
-    private let iconView = UIImageView(image: IconToken.gift.image)
+    private let mascotView = UIImageView(image: IllustrationToken.idle.image)
     private let titleLabel = UILabel()
     private let messageLabel = UILabel()
 
@@ -40,16 +40,14 @@ final class RevealCardView: UIControl {
         backgroundColor = ColorToken.warningSoft
         layer.cornerRadius = RadiusToken.hero
         layer.cornerCurve = .continuous
-        iconView.tintColor = ColorToken.warning
-        iconView.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: SizeToken.heroSymbol)
-        iconView.contentMode = .center
+        mascotView.contentMode = .scaleAspectFit
     }
 
     private func setUpLabels() {
         titleLabel.font = TypographyToken.cardTitle
         messageLabel.font = TypographyToken.subheadline
         [titleLabel, messageLabel].forEach { label in
-            label.textColor = ColorToken.warning
+            label.textColor = ColorToken.warningStrong
             label.textAlignment = .center
             label.adjustsFontForContentSizeCategory = true
             label.numberOfLines = 0
@@ -57,7 +55,7 @@ final class RevealCardView: UIControl {
     }
 
     private func setUpLayout() {
-        let stack = UIStackView(arrangedSubviews: [iconView, titleLabel, messageLabel])
+        let stack = UIStackView(arrangedSubviews: [mascotView, titleLabel, messageLabel])
         stack.axis = .vertical
         stack.alignment = .center
         stack.spacing = SpacingToken.small
@@ -65,11 +63,14 @@ final class RevealCardView: UIControl {
         stack.isUserInteractionEnabled = false
         addSubviewsForAutoLayout(stack)
         let insets = NSDirectionalEdgeInsets(
-            top: SpacingToken.xLarge,
+            top: SpacingToken.large,
             leading: SpacingToken.medium,
-            bottom: SpacingToken.xLarge,
+            bottom: SpacingToken.large,
             trailing: SpacingToken.medium
         )
-        NSLayoutConstraint.activate(stack.constraintsPinningEdges(to: self, insets: insets))
+        NSLayoutConstraint.activate(stack.constraintsPinningEdges(to: self, insets: insets) + [
+            mascotView.widthAnchor.constraint(equalToConstant: SizeToken.mascotCard),
+            mascotView.heightAnchor.constraint(equalToConstant: SizeToken.mascotCard)
+        ])
     }
 }

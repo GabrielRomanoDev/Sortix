@@ -15,6 +15,10 @@ enum ColorToken {
     /// Text and icons placed on `accent`: white in light mode, black in dark mode.
     static var onAccent: UIColor { UIColor(resource: .onAccent) }
 
+    /// Text placed on `accentSoft`, such as the positive notice banner. `accent` itself falls just
+    /// below 4.5:1 on that background in light mode.
+    static var accentStrong: UIColor { UIColor(resource: .accentStrong) }
+
     /// Supporting text placed on `accent`, such as the subtitle of the reveal header.
     static var onAccentSecondary: UIColor { UIColor(resource: .onAccentSecondary) }
 
@@ -24,26 +28,26 @@ enum ColorToken {
     // MARK: - Surfaces
 
     /// Screen background behind grouped content.
-    static var background: UIColor { .systemGroupedBackground }
+    static var background: UIColor { UIColor(resource: .background) }
 
     /// Cards, grouped rows and fields placed on `background`.
-    static var surface: UIColor { .secondarySystemGroupedBackground }
+    static var surface: UIColor { UIColor(resource: .surface) }
 
     /// Hairlines between rows of a grouped container.
-    static var separator: UIColor { .separator }
+    static var separator: UIColor { UIColor(resource: .separatorLine) }
 
     /// Inactive progress segments and other neutral fills.
     static var inactive: UIColor { .systemGray4 }
 
     /// Capsule behind a person's name inside a card, such as a restriction.
-    static var pill: UIColor { .tertiarySystemFill }
+    static var pill: UIColor { UIColor(resource: .pill) }
 
     /// Dims the screen behind a centered popup.
     static var dimming: UIColor { UIColor.black.withAlphaComponent(0.4) }
 
     // MARK: - Text
 
-    static var textPrimary: UIColor { .label }
+    static var textPrimary: UIColor { UIColor(resource: .textPrimary) }
 
     /// Secondary text. Darker than `secondaryLabel` so small text stays above 4.5:1.
     static var textSecondary: UIColor { UIColor(resource: .textSecondary) }
@@ -53,8 +57,11 @@ enum ColorToken {
 
     // MARK: - Status
 
-    /// Text and icons of cautionary notices; pair it with `warningSoft`.
+    /// Icons of cautionary notices and amber accents placed on `surface`.
     static var warning: UIColor { UIColor(resource: .warning) }
+
+    /// Text placed on `warningSoft`, such as cautionary notices and the reveal call to action.
+    static var warningStrong: UIColor { UIColor(resource: .warningStrong) }
 
     /// Tinted background of cautionary notices and of the reveal call to action.
     static var warningSoft: UIColor { UIColor(resource: .warningSoft) }
@@ -64,6 +71,11 @@ enum ColorToken {
 
     /// The "cannot draw" label of a participant's restrictions.
     static var restriction: UIColor { UIColor(resource: .restriction) }
+
+    // MARK: - Illustrations
+
+    /// Pink circle behind the mascot in the empty-list and generic error states.
+    static var mascotBackdropPink: UIColor { UIColor(resource: .mascotBackdropPink) }
 
     // MARK: - Avatars
 

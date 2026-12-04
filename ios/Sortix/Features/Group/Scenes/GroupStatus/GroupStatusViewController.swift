@@ -82,6 +82,7 @@ final class GroupStatusViewController: UIViewController {
 
     private func makeLayout() -> UICollectionViewLayout {
         var configuration = UICollectionLayoutListConfiguration(appearance: .insetGrouped)
+        configuration.separatorConfiguration.color = ColorToken.separator
         configuration.headerMode = .supplementary
         configuration.backgroundColor = ColorToken.background
         return UICollectionViewCompositionalLayout.list(using: configuration)
@@ -359,8 +360,7 @@ final class GroupStatusViewController: UIViewController {
     }
 
     private func makeErrorConfiguration(for error: ServiceError) -> UIContentUnavailableConfiguration {
-        var configuration = UIContentUnavailableConfiguration.empty()
-        configuration.image = error == .network ? IconToken.networkError.image : IconToken.genericError.image
+        var configuration = UIContentUnavailableConfiguration.mascot(for: error)
         configuration.text = ErrorMessageMapper.title(for: error).map { String(localized: $0) }
         configuration.secondaryText = String(localized: ErrorMessageMapper.message(for: error))
         configuration.button = makeFilledButton(title: String(localized: .commonActionRetry))

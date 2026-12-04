@@ -1,6 +1,6 @@
 import UIKit
 
-/// The reveal screen: the green header at the top and, below it, the suggestions in a scroll
+/// The reveal screen: the blue header at the top and, below it, the suggestions in a scroll
 /// view that can be pulled to refresh.
 final class RevealView: UIView {
     let headerView = RevealHeaderView()

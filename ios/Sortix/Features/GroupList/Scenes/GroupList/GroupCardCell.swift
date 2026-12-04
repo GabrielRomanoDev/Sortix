@@ -4,7 +4,7 @@ import UIKit
 /// participants, and a chevron.
 final class GroupCardCell: UICollectionViewListCell {
     enum Style {
-        /// Gift on green, for groups this device organizes.
+        /// Gift on blue, for groups this device organizes.
         case organized
         /// People on amber, for groups this device takes part in.
         case participating

@@ -72,6 +72,7 @@ final class GroupListViewController: UIViewController {
         UICollectionViewCompositionalLayout { [weak self] sectionIndex, environment in
             let hasHeader = self?.headerTitle(forSection: sectionIndex) != nil
             var configuration = UICollectionLayoutListConfiguration(appearance: .insetGrouped)
+            configuration.separatorConfiguration.color = ColorToken.separator
             configuration.headerMode = hasHeader ? .supplementary : .none
             let section = NSCollectionLayoutSection.list(using: configuration, layoutEnvironment: environment)
             section.contentInsets.top = hasHeader ? SpacingToken.xxSmall : 0
@@ -208,16 +209,17 @@ final class GroupListViewController: UIViewController {
 
     /// The "Criar novo grupo" button below already offers the way out, so the state has no button.
     private func makeEmptyConfiguration() -> UIContentUnavailableConfiguration {
-        var configuration = UIContentUnavailableConfiguration.empty()
-        configuration.image = IconToken.gift.image
-        configuration.imageProperties.tintColor = ColorToken.accent
+        var configuration = UIContentUnavailableConfiguration.mascot(
+            .confused,
+            backdrop: ColorToken.mascotBackdropPink
+        )
         configuration.text = String(localized: .groupListEmptyTitle)
         configuration.secondaryText = String(localized: .groupListEmptyMessage)
         return configuration
     }
 
     private func makeErrorConfiguration(for error: ServiceError) -> UIContentUnavailableConfiguration {
-        var configuration = UIContentUnavailableConfiguration.empty()
+        var configuration = UIContentUnavailableConfiguration.mascot(for: error)
         setErrorTexts(for: error, in: &configuration)
         configuration.button = makeFilledButton(title: String(localized: .commonActionRetry))
         configuration.buttonProperties.primaryAction = UIAction { [weak self] _ in
@@ -228,11 +230,9 @@ final class GroupListViewController: UIViewController {
 
     private func setErrorTexts(for error: ServiceError, in configuration: inout UIContentUnavailableConfiguration) {
         if error == .network {
-            configuration.image = IconToken.networkError.image
             configuration.text = String(localized: .commonErrorNetworkTitle)
             configuration.secondaryText = String(localized: .commonErrorNetworkMessage)
         } else {
-            configuration.image = IconToken.genericError.image
             configuration.text = String(localized: .groupListErrorMessage)
             configuration.secondaryText = String(localized: ErrorMessageMapper.message(for: error))
         }

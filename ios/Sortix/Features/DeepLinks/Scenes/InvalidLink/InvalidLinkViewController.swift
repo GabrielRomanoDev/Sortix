@@ -7,14 +7,6 @@ final class InvalidLinkViewController: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = ColorToken.background
         navigationItem.applyPlainAppearance()
-        contentUnavailableConfiguration = makeConfiguration()
-    }
-
-    private func makeConfiguration() -> UIContentUnavailableConfiguration {
-        var configuration = UIContentUnavailableConfiguration.empty()
-        configuration.image = IconToken.invalidLink.image
-        configuration.text = String(localized: .commonInvalidLinkTitle)
-        configuration.secondaryText = String(localized: .commonInvalidLinkMessage)
-        return configuration
+        contentUnavailableConfiguration = UIContentUnavailableConfiguration.invalidLink()
     }
 }

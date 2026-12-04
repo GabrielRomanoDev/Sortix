@@ -1,15 +1,14 @@
 import UIKit
 
-/// The access screen: group name and size, the link owner notice, the reveal card, the rules, the
-/// other members' suggestions and "Minhas sugestões de presente" pinned to the bottom.
+/// The access screen: the group card (name, location, date and notes), the link owner notice, the
+/// reveal card, the other members' suggestions and "Minhas sugestões de presente" pinned to the bottom.
 final class GroupAccessView: UIView {
-    let headerView = ScreenHeaderView()
+    let infoCard = GroupInfoCardView()
     let formView = FormScrollView()
     let ownerBanner = NoticeBannerView(style: .warning)
     let revealCard = RevealCardView()
     let myWishesButton: PrimaryButton
 
-    private let rulesContainer = UIStackView()
     private let membersContainer = UIStackView()
     private let footerView: FooterActionView
 
@@ -27,12 +26,6 @@ final class GroupAccessView: UIView {
         fatalError("init(coder:) is not supported; GroupAccessView is built in code.")
     }
 
-    /// Replaces the rules card. Built again on each call, because the number of rows changes.
-    func setRules(_ section: FormSectionView) {
-        rulesContainer.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        rulesContainer.addArrangedSubview(section)
-    }
-
     /// Replaces the group suggestions card, or hides it when `section` is `nil`.
     func setMembers(_ section: FormSectionView?) {
         membersContainer.arrangedSubviews.forEach { $0.removeFromSuperview() }
@@ -44,21 +37,20 @@ final class GroupAccessView: UIView {
 
     /// Hides everything while the screen shows a loading, error or blocked state.
     func setContentHidden(_ isHidden: Bool) {
-        [headerView, formView, footerView].forEach { $0.isHidden = isHidden }
+        [formView, footerView].forEach { $0.isHidden = isHidden }
     }
 
     // MARK: - Setup
 
     private func setUpSections() {
-        rulesContainer.axis = .vertical
         membersContainer.axis = .vertical
-        formView.sectionSpacing = SpacingToken.large
-        [ownerBanner, revealCard, rulesContainer, membersContainer].forEach { formView.addArrangedSubview($0) }
+        formView.sectionSpacing = SpacingToken.medium
+        [infoCard, ownerBanner, revealCard, membersContainer].forEach { formView.addArrangedSubview($0) }
     }
 
     private func setUpLayout() {
         backgroundColor = ColorToken.background
-        let stack = UIStackView(arrangedSubviews: [headerView, formView, footerView])
+        let stack = UIStackView(arrangedSubviews: [formView, footerView])
         stack.axis = .vertical
         addSubviewsForAutoLayout(stack)
         NSLayoutConstraint.activate([

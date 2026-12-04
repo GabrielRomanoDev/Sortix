@@ -1,15 +1,25 @@
 import UIKit
 
-/// A card with a single secondary text, such as "Carla ainda não adicionou sugestões.".
+/// A single secondary text, such as "Carla ainda não adicionou sugestões.". Plain, it sits in a
+/// card. With an illustration, it is a centered waiting state led by the mascot on a tinted
+/// circle, without the card, as in the mockups.
 final class MessageCardView: UIView {
     private let messageLabel = UILabel()
+    private let mascotView = UIImageView()
 
-    init(message: String) {
+    /// - Parameters:
+    ///   - illustration: Shown above the message on `backdrop`. `nil` keeps the plain card.
+    ///   - backdrop: Color of the circle behind the mascot.
+    init(message: String, illustration: IllustrationToken? = nil, backdrop: UIColor = ColorToken.accentSoft) {
         super.init(frame: .zero)
-        setUpCard()
         setUpLabel()
         setTexts(message: message)
-        setUpLayout()
+        if let illustration {
+            setUpMascotLayout(illustration: illustration, backdrop: backdrop)
+        } else {
+            setUpCard()
+            setUpCardLayout()
+        }
     }
 
     @available(*, unavailable)
@@ -34,7 +44,7 @@ final class MessageCardView: UIView {
         messageLabel.numberOfLines = 0
     }
 
-    private func setUpLayout() {
+    private func setUpCardLayout() {
         addSubviewsForAutoLayout(messageLabel)
         let insets = NSDirectionalEdgeInsets(
             top: SpacingToken.medium,
@@ -43,5 +53,28 @@ final class MessageCardView: UIView {
             trailing: SpacingToken.medium
         )
         NSLayoutConstraint.activate(messageLabel.constraintsPinningEdges(to: self, insets: insets))
+    }
+
+    private func setUpMascotLayout(illustration: IllustrationToken, backdrop: UIColor) {
+        mascotView.image = illustration.imageOnBackdrop(backdrop)
+        mascotView.contentMode = .scaleAspectFit
+        messageLabel.font = TypographyToken.callout
+        messageLabel.textAlignment = .center
+
+        let stack = UIStackView(arrangedSubviews: [mascotView, messageLabel])
+        stack.axis = .vertical
+        stack.alignment = .center
+        stack.spacing = SpacingToken.large
+        addSubviewsForAutoLayout(stack)
+        let insets = NSDirectionalEdgeInsets(
+            top: SpacingToken.large,
+            leading: SpacingToken.medium,
+            bottom: SpacingToken.large,
+            trailing: SpacingToken.medium
+        )
+        NSLayoutConstraint.activate(stack.constraintsPinningEdges(to: self, insets: insets) + [
+            mascotView.widthAnchor.constraint(equalToConstant: SizeToken.mascotBackdrop),
+            mascotView.heightAnchor.constraint(equalToConstant: SizeToken.mascotBackdrop)
+        ])
     }
 }

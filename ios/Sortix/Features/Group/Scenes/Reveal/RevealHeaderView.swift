@@ -1,6 +1,6 @@
 import UIKit
 
-/// The green top of the reveal: "VOCÊ TIROU", the drawn name in large type and the rules line.
+/// The blue top of the reveal: "VOCÊ TIROU", the drawn name in large type and the rules line.
 /// It runs under the navigation bar to the top of the screen, with rounded bottom corners.
 ///
 /// VoiceOver reads it as one element, "Você tirou Carla", the first on the screen.
@@ -36,7 +36,7 @@ final class RevealHeaderView: UIView {
         accessibilityValue = summary
     }
 
-    /// Keeps the text below the navigation bar while the green fills the space behind it.
+    /// Keeps the text below the navigation bar while the blue fills the space behind it.
     func pinContent(below guide: UILayoutGuide) {
         contentStack.topAnchor.constraint(equalTo: guide.topAnchor, constant: SpacingToken.xSmall).isActive = true
     }

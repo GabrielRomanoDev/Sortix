@@ -58,7 +58,12 @@ final class MemberWishesViewController: UIViewController {
                 : String(localized: .revealSectionCount(state.wishes.count, FieldLimits.maxWishes))
         )
         if state.wishes.isEmpty {
-            wishesView.setCards([MessageCardView(message: String(localized: .revealWishesEmpty(state.memberName)))])
+            wishesView.setCards([
+                MessageCardView(
+                    message: String(localized: .revealWishesEmpty(state.memberName)),
+                    illustration: .sleeping
+                )
+            ])
         } else {
             wishesView.setCards(state.wishes.map(makeCard(for:)))
         }
@@ -72,8 +77,7 @@ final class MemberWishesViewController: UIViewController {
     }
 
     private func makeErrorConfiguration(for error: ServiceError) -> UIContentUnavailableConfiguration {
-        var configuration = UIContentUnavailableConfiguration.empty()
-        configuration.image = error == .network ? IconToken.networkError.image : IconToken.genericError.image
+        var configuration = UIContentUnavailableConfiguration.mascot(for: error)
         configuration.text = ErrorMessageMapper.title(for: error).map { String(localized: $0) }
         configuration.secondaryText = String(localized: ErrorMessageMapper.message(for: error))
         var button = UIButton.Configuration.filled()

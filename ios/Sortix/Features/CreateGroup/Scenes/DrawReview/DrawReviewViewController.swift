@@ -85,7 +85,7 @@ final class DrawReviewViewController: UIViewController {
             banner.isHidden = true
         case .possible:
             banner.apply(.positive)
-            banner.configure(icon: .success, message: String(localized: .drawReviewFeasible))
+            banner.configure(illustration: .thumbsUp, message: String(localized: .drawReviewFeasible))
             banner.isHidden = false
         case .impossible(let problem):
             banner.apply(.warning)

@@ -8,6 +8,8 @@ enum TypographyToken {
     static var largeTitle: UIFont { scaled(34, .bold, .largeTitle) }
     /// 28 pt bold. Titles of the other screens and of empty and success states.
     static var title: UIFont { scaled(28, .bold, .title1) }
+    /// 24 pt bold. Title of empty, error and waiting states, and of centered popups.
+    static var stateTitle: UIFont { scaled(24, .bold, .title2) }
     /// 20 pt bold. Title inside a summary card.
     static var cardTitle: UIFont { scaled(20, .bold, .title3) }
     /// 17 pt semibold. Row titles, emphasized values and button titles.

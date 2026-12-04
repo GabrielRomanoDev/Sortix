@@ -86,6 +86,7 @@ final class ParticipantsViewController: UIViewController {
         UICollectionViewCompositionalLayout { [weak self] sectionIndex, environment in
             let hasHeader = sectionIndex == 0
             var configuration = UICollectionLayoutListConfiguration(appearance: .insetGrouped)
+            configuration.separatorConfiguration.color = ColorToken.separator
             configuration.headerMode = hasHeader ? .supplementary : .none
             configuration.footerMode = self?.isLastSection(sectionIndex) == true ? .supplementary : .none
             configuration.trailingSwipeActionsConfigurationProvider = { [weak self] indexPath in

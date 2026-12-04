@@ -36,7 +36,7 @@ final class RevealViewController: UIViewController {
         refreshBarAppearance(overHeader: false)
     }
 
-    /// Over the green header the bar is clear with light buttons. In the other states the screen is
+    /// Over the blue header the bar is clear with light buttons. In the other states the screen is
     /// gray, so the bar goes back to its default look and the buttons stay visible.
     private func refreshBarAppearance(overHeader: Bool) {
         guard overHeader else {
@@ -68,11 +68,7 @@ final class RevealViewController: UIViewController {
             contentUnavailableConfiguration = nil
             configureContent(with: state)
         case .invalidLink:
-            contentUnavailableConfiguration = makeMessageConfiguration(
-                icon: .invalidLink,
-                title: String(localized: .commonInvalidLinkTitle),
-                message: String(localized: .commonInvalidLinkMessage)
-            )
+            contentUnavailableConfiguration = UIContentUnavailableConfiguration.invalidLink()
         case .organizerBlocked:
             contentUnavailableConfiguration = makeMessageConfiguration(
                 icon: .privacy,
@@ -103,7 +99,12 @@ final class RevealViewController: UIViewController {
                 : String(localized: .revealSectionCount(state.wishes.count, FieldLimits.maxWishes))
         )
         if state.wishes.isEmpty {
-            revealView.setCards([MessageCardView(message: String(localized: .revealWishesEmpty(state.receiverName)))])
+            revealView.setCards([
+                MessageCardView(
+                    message: String(localized: .revealWishesEmpty(state.receiverName)),
+                    illustration: .sleeping
+                )
+            ])
         } else {
             revealView.setCards(state.wishes.map(makeCard(for:)))
         }
@@ -142,8 +143,7 @@ final class RevealViewController: UIViewController {
     }
 
     private func makeErrorConfiguration(for error: ServiceError) -> UIContentUnavailableConfiguration {
-        var configuration = UIContentUnavailableConfiguration.empty()
-        configuration.image = error == .network ? IconToken.networkError.image : IconToken.genericError.image
+        var configuration = UIContentUnavailableConfiguration.mascot(for: error)
         configuration.text = ErrorMessageMapper.title(for: error).map { String(localized: $0) }
         configuration.secondaryText = String(localized: ErrorMessageMapper.message(for: error))
         var button = UIButton.Configuration.filled()

@@ -59,6 +59,7 @@ final class MyWishesViewController: UIViewController {
         return UICollectionViewCompositionalLayout { [weak self] sectionIndex, environment in
             let hasHeader = sectionIndex == 0
             var configuration = UICollectionLayoutListConfiguration(appearance: .insetGrouped)
+            configuration.separatorConfiguration.color = ColorToken.separator
             configuration.headerMode = hasHeader ? .supplementary : .none
             configuration.backgroundColor = backgroundColor
             configuration.trailingSwipeActionsConfigurationProvider = { [weak self] indexPath in
@@ -121,11 +122,7 @@ final class MyWishesViewController: UIViewController {
         case .loaded:
             contentUnavailableConfiguration = state.wishes.isEmpty ? makeEmptyConfiguration() : nil
         case .invalidLink:
-            contentUnavailableConfiguration = makeMessageConfiguration(
-                icon: .invalidLink,
-                title: String(localized: .commonInvalidLinkTitle),
-                message: String(localized: .commonInvalidLinkMessage)
-            )
+            contentUnavailableConfiguration = UIContentUnavailableConfiguration.invalidLink()
         case .organizerBlocked:
             contentUnavailableConfiguration = makeMessageConfiguration(
                 icon: .privacy,
@@ -217,8 +214,7 @@ final class MyWishesViewController: UIViewController {
     // MARK: - States
 
     private func makeEmptyConfiguration() -> UIContentUnavailableConfiguration {
-        var configuration = UIContentUnavailableConfiguration.empty()
-        configuration.image = IconToken.gift.image
+        var configuration = UIContentUnavailableConfiguration.mascot(.thinking, backdrop: ColorToken.warningSoft)
         configuration.text = String(localized: .myWishesEmpty)
         configuration.secondaryText = String(localized: .myWishesIntro)
         var button = UIButton.Configuration.filled()
@@ -247,8 +243,7 @@ final class MyWishesViewController: UIViewController {
     }
 
     private func makeErrorConfiguration(for error: ServiceError) -> UIContentUnavailableConfiguration {
-        var configuration = UIContentUnavailableConfiguration.empty()
-        configuration.image = error == .network ? IconToken.networkError.image : IconToken.genericError.image
+        var configuration = UIContentUnavailableConfiguration.mascot(for: error)
         configuration.text = ErrorMessageMapper.title(for: error).map { String(localized: $0) }
         configuration.secondaryText = String(localized: ErrorMessageMapper.message(for: error))
         var button = UIButton.Configuration.filled()

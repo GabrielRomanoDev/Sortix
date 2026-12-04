@@ -21,8 +21,10 @@ struct GroupAccessState: Equatable {
     var phase: Phase = .loading
     var groupName = ""
     var ownerName = ""
-    var participantCount = 0
-    var ruleItems: [GroupRuleItem] = []
+    /// `nil` when the organizer left it empty.
+    var location: String?
+    /// Formatted with the screen's locale, such as "20 de dez. de 2026". `nil` when not set.
+    var eventDate: String?
     var notes: String?
     /// `nil` while the owner has not revealed.
     var firstReveal: FirstReveal?

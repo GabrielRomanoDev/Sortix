@@ -58,11 +58,7 @@ final class GroupAccessViewController: UIViewController {
             contentUnavailableConfiguration = nil
             configureContent(with: state)
         case .invalidLink:
-            contentUnavailableConfiguration = makeMessageConfiguration(
-                icon: .invalidLink,
-                title: String(localized: .commonInvalidLinkTitle),
-                message: String(localized: .commonInvalidLinkMessage)
-            )
+            contentUnavailableConfiguration = UIContentUnavailableConfiguration.invalidLink()
         case .organizerBlocked:
             contentUnavailableConfiguration = makeMessageConfiguration(
                 icon: .privacy,
@@ -76,18 +72,19 @@ final class GroupAccessViewController: UIViewController {
     }
 
     private func configureContent(with state: GroupAccessState) {
-        accessView.headerView.setTexts(
+        accessView.infoCard.configure(
             title: state.groupName,
-            subtitle: String(localized: .groupAccessSubtitle(participants: state.participantCount))
+            location: state.location,
+            date: state.eventDate,
+            notes: state.notes
         )
         accessView.ownerBanner.configure(
             icon: .privacy,
             message: String(localized: .groupAccessOwnerNotice(state.ownerName))
         )
         configureRevealCard(with: state.firstReveal)
-        accessView.setRules(makeRulesSection(with: state))
         accessView.setMembers(makeMembersSection(with: state.members))
-        UIAccessibility.post(notification: .layoutChanged, argument: accessView.headerView)
+        UIAccessibility.post(notification: .layoutChanged, argument: accessView.infoCard.titleView)
     }
 
     private func configureRevealCard(with firstReveal: GroupAccessState.FirstReveal?) {
@@ -102,43 +99,6 @@ final class GroupAccessViewController: UIViewController {
                 message: String(localized: .groupAccessRevealMessage)
             )
         }
-    }
-
-    // MARK: - Rules
-
-    private func makeRulesSection(with state: GroupAccessState) -> FormSectionView {
-        let section = FormSectionView(header: String(localized: .groupAccessSectionRules))
-        for rule in state.ruleItems {
-            section.addRow(makeRuleRow(label: label(for: rule.kind), value: rule.value))
-        }
-        if let notes = state.notes {
-            section.addRow(makeParagraphRow(notes))
-        }
-        if section.rowCount == 0 {
-            section.addRow(makeParagraphRow(String(localized: .groupAccessRulesEmpty)))
-        }
-        return section
-    }
-
-    private func makeRuleRow(label: String, value: String) -> UIView {
-        var configuration = UIListContentConfiguration.valueCell()
-        configuration.text = label
-        configuration.secondaryText = value
-        configuration.textProperties.font = TypographyToken.callout
-        configuration.textProperties.color = ColorToken.textPrimary
-        configuration.secondaryTextProperties.font = TypographyToken.headline
-        configuration.secondaryTextProperties.color = ColorToken.textPrimary
-        configuration.directionalLayoutMargins = rowMargins
-        return UIListContentView(configuration: configuration)
-    }
-
-    private func makeParagraphRow(_ text: String) -> UIView {
-        var configuration = UIListContentConfiguration.cell()
-        configuration.text = text
-        configuration.textProperties.font = TypographyToken.subheadline
-        configuration.textProperties.color = ColorToken.textPrimary
-        configuration.directionalLayoutMargins = rowMargins
-        return UIListContentView(configuration: configuration)
     }
 
     // MARK: - Members
@@ -182,14 +142,6 @@ final class GroupAccessViewController: UIViewController {
         )
     }
 
-    private func label(for kind: GroupRuleItem.Kind) -> String {
-        switch kind {
-        case .maxGiftValue: String(localized: .groupRulesMaxValue)
-        case .eventDate: String(localized: .groupRulesEventDate)
-        case .location: String(localized: .groupRulesLocation)
-        }
-    }
-
     // MARK: - States
 
     private func makeMessageConfiguration(
@@ -205,8 +157,7 @@ final class GroupAccessViewController: UIViewController {
     }
 
     private func makeErrorConfiguration(for error: ServiceError) -> UIContentUnavailableConfiguration {
-        var configuration = UIContentUnavailableConfiguration.empty()
-        configuration.image = error == .network ? IconToken.networkError.image : IconToken.genericError.image
+        var configuration = UIContentUnavailableConfiguration.mascot(for: error)
         configuration.text = ErrorMessageMapper.title(for: error).map { String(localized: $0) }
         configuration.secondaryText = String(localized: ErrorMessageMapper.message(for: error))
         var button = UIButton.Configuration.filled()

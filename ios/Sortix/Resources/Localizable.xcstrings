@@ -176,7 +176,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verifique sua internet e tente de novo."
+            "value": "Verifique o Wi-Fi ou os dados móveis e tente de novo."
           }
         }
       }
@@ -637,18 +637,6 @@
         }
       }
     },
-    "groupAccess.rules.empty": {
-      "comment": "Shown in the rules card when the group has no rules.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O organizador não definiu regras."
-          }
-        }
-      }
-    },
     "groupAccess.section.memberWishes": {
       "comment": "Header of the card listing the other members on the access screen.",
       "extractionState": "manual",
@@ -657,52 +645,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sugestões do grupo"
-          }
-        }
-      }
-    },
-    "groupAccess.section.rules": {
-      "comment": "Header of the rules card on the access screen.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Regras do grupo"
-          }
-        }
-      }
-    },
-    "groupAccess.subtitle": {
-      "comment": "Subtitle below the group name on the access screen. The argument is the number of participants.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%#@participants@"
-          },
-          "substitutions": {
-            "participants": {
-              "argNum": 1,
-              "formatSpecifier": "lld",
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "%arg participante"
-                    }
-                  },
-                  "other": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "%arg participantes"
-                    }
-                  }
-                }
-              }
-            }
           }
         }
       }
@@ -796,7 +738,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Crie um amigo secreto ou abra o link que você recebeu."
+            "value": "Crie um grupo para sortear o amigo secreto, ou abra o link que alguém mandou para você."
           }
         }
       }
@@ -808,7 +750,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nenhum grupo ainda"
+            "value": "Nenhum grupo por aqui"
           }
         }
       }
@@ -1660,7 +1602,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Você ainda não adicionou sugestões."
+            "value": "O que você quer ganhar?"
           }
         }
       }
