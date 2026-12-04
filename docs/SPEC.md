@@ -905,7 +905,7 @@ There is no loading: the screen does not access the network.
 - Group card (`GroupInfoCardView`, `surface`, `hero` radius): the group name as the title; below it the location (`mappin.and.ellipse`) and the date (`calendar`, abbreviated, such as "20 de dez. de 2026"); then, below a hairline, the organizer's notes. Only the filled-in details are shown. Location and date share one line, location on the leading side and date on the trailing side, while both fit; otherwise each takes a line of its own, on the leading side. Whichever of the two is shown alone stays on the leading side. The maximum gift value is not repeated here: it is on the reveal header (screen 7).
 - Amber notice with the `eye.slash` symbol: "Este link é de Bruno. Não é você? Não revele: o sorteio é secreto." (BR-32).
 - Reveal card (`warningSoft`, the whole card is one button): the idle mascot (`IllustrationToken.idle`), "Revelar quem você tirou" and "Veja o nome e as sugestões de presente". After the first reveal: "Ver quem você tirou" and "Revelado pela primeira vez em 12 de dezembro às 20:14." (BR-34).
-- "Sugestões do grupo" card (BR-57): one row per other member, by name, with a chevron, opening screen 8c. Footer "Veja o que cada pessoa gostaria de ganhar." Hidden when the link has no member list.
+- "Sugestões dos outros participantes" card (BR-57; the website keeps "Sugestões do grupo"): one row per other member, by name, with a chevron, opening screen 8c. Footer "Veja o que cada pessoa gostaria de ganhar." Hidden when the link has no member list.
 - Pinned outlined `PrimaryButton`: "Minhas sugestões de presente".
 
 **States**
@@ -1085,7 +1085,7 @@ There is no loading: the screen does not access the network.
 
 **States:** loading, empty, error with "Tentar novamente" (a failed refresh keeps the content), success.
 
-**Localization keys:** reuses `reveal.section.wishes`, `reveal.section.count` and `reveal.wishes.empty`. The card on screen 6 uses `groupAccess.section.memberWishes` ("Sugestões do grupo"), `groupAccess.memberWishes.footer` ("Veja o que cada pessoa gostaria de ganhar.") and `groupAccess.member.accessibilityHint` ("Mostra as sugestões de presente").
+**Localization keys:** reuses `reveal.section.wishes`, `reveal.section.count` and `reveal.wishes.empty`. The card on screen 6 uses `groupAccess.section.memberWishes` ("Sugestões dos outros participantes"), `groupAccess.memberWishes.footer` ("Veja o que cada pessoa gostaria de ganhar.") and `groupAccess.member.accessibilityHint` ("Mostra as sugestões de presente").
 
 **Navigation:** suggestion link → `SFSafariViewController`; Back → screen 6.
 
