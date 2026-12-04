@@ -479,3 +479,45 @@ textarea:focus-visible {
 .member-panel .wish-card {
   background: var(--background);
 }
+
+/* Static pages: home, recovery, support and privacy */
+
+.steps {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.steps li + li {
+  margin-top: 8px;
+}
+
+.store-note {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.faq h2,
+.policy h2 {
+  margin-top: 28px;
+}
+
+.policy ul {
+  padding-left: 1.25em;
+}
+
+.policy li + li {
+  margin-top: 8px;
+}
+
+.site-footer {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--separator);
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 8px;
+}

@@ -1130,14 +1130,14 @@ The website mirrors screens 6, 7, 8 and 8b in a single page (`access.html`) with
 
 | Page | Route | Content |
 |---|---|---|
-| Home | `/` | What Sortix is, App Store button, links to privacy and support |
+| Home | `/` | What Sortix is, how it works, the App Store button (a "Em breve na App Store" note until the App Store ID exists) and links to privacy and support |
 | Access | `/g/<token>` → `access.html` | Access section (screen 6) with the "Sugestões do grupo" card, whose members open their suggestions in place (screen 8c), reveal section (screen 7) and "Minhas sugestões" section with the form (screens 8 and 8b) |
-| Recovery | `/r/<token>` → `recovery.html` | Explains that the link must be opened on the iPhone with the app and shows the App Store button. Reads no data. |
-| Privacy | `/privacidade` | Privacy policy (section 17.4) |
-| Support | `/suporte` | FAQ and contact email |
+| Recovery | `/r/<token>` → `recovery.html` | Explains that the link must be opened on the iPhone with the app, how to use it and that it must not be shared, and shows the App Store button. Reads no data. |
+| Privacy | `/privacidade` → `privacidade.html` | Privacy policy (section 17.4) |
+| Support | `/suporte` → `suporte.html` | FAQ (draw rules, organizer privacy, link opening in Safari, lost link, recovery, deletion, reporting content) and contact email |
 | Not found | `404.html` | Message and link to the home page |
 
-Website rules: all text through `i18n.js` and inserted with `textContent`; suggestion links with `rel="noopener noreferrer"` and `target="_blank"`; light and dark theme through `prefers-color-scheme`; single-column layout with a maximum width of 600 px; visible focus on every control; `<html lang>` set from the loaded language. The public routes `/privacidade` and `/suporte` are user-facing URLs and stay in pt-BR.
+Static pages (home, recovery, support, privacy and 404) are plain HTML written in pt-BR, with a shared footer linking home, support and privacy. Website rules for the dynamic page: all text through `i18n.js` and inserted with `textContent`; suggestion links with `rel="noopener noreferrer"` and `target="_blank"`; light and dark theme through `prefers-color-scheme`; single-column layout with a maximum width of 600 px; visible focus on every control; `<html lang>` set from the loaded language. The public routes `/privacidade` and `/suporte` are user-facing URLs and stay in pt-BR.
 
 ### 5.12 Shared keys
 
@@ -1806,8 +1806,8 @@ sortix/
     ├── access.html
     ├── recovery.html
     ├── 404.html
-    ├── privacidade/index.html
-    ├── suporte/index.html
+    ├── privacidade.html            ← served at /privacidade (cleanUrls)
+    ├── suporte.html                ← served at /suporte (cleanUrls)
     ├── .well-known/apple-app-site-association
     ├── css/styles.css
     ├── js/
@@ -3424,8 +3424,8 @@ Store-facing values (name, subtitle, keywords) are user-facing texts and stay in
 
 ### 17.4 Privacy
 
-- [ ] **Privacy policy** at `/privacidade`, covering: what data is collected (typed names, suggestions, anonymous identifier, crash data), purpose (app operation), who processes it (Google Firebase as processor), retention (event date + 60 days or creation + 120 days), deletion by the organizer, absence of tracking and ads, rights under the LGPD (Brazil's data protection law) and contact email. The policy text is user-facing and written in pt-BR.
-- [ ] **Link to the policy inside the app** (the group list's "About" menu), required by guideline 5.1.1.
+- [x] **Privacy policy** at `/privacidade` (`web/privacidade.html`), covering: what data is collected (typed names, suggestions, anonymous identifier, crash data), purpose (app operation), who processes it (Google Firebase as processor), retention (event date + 60 days or creation + 120 days), deletion by the organizer, absence of tracking and ads, rights under the LGPD (Brazil's data protection law) and contact email. The policy text is user-facing and written in pt-BR.
+- [x] **Link to the policy inside the app** (the group list's "About" menu), required by guideline 5.1.1.
 - [ ] **Privacy details in App Store Connect**, checked against each Firebase SDK's privacy documentation. Planned conservative declaration: User Content (other content), Identifiers (user ID and device ID) and Diagnostics (crash data), all for app functionality and linked to the user; tracking: no.
 - [x] **App `PrivacyInfo.xcprivacy`** (`Resources/PrivacyInfo.xcprivacy`): `NSPrivacyTracking = false`; `UserDefaults` usage with reason `CA92.1`; collected data types matching the declared ones. The Firebase SDKs ship their own manifests.
 - [x] **Encryption:** `ITSAppUsesNonExemptEncryption = NO` in Info.plist (standard HTTPS only).
