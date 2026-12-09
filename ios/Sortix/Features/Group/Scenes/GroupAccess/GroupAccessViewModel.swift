@@ -7,11 +7,11 @@ final class GroupAccessViewModel {
     enum Navigation {
         /// The reveal screen.
         case reveal(AccessToken)
-        /// The owner's own suggestions.
-        case myWishes(AccessToken)
+        /// The owner's own suggestions, with the group's gift value as a guide.
+        case myWishes(AccessToken, giftValue: GiftValueRange?)
         /// The other participants, each opening their suggestions (BR-57). The organizer can also
         /// remove suggestions there (BR-63).
-        case groupMembers([GroupAccess.Member], groupID: GroupID, isOrganizer: Bool)
+        case groupMembers([GroupAccess.Member], groupID: GroupID, isOrganizer: Bool, giftValue: GiftValueRange?)
         /// The status screen, where the organizer sends the links again (section 5.6).
         case groupStatus(GroupID)
     }
@@ -26,6 +26,8 @@ final class GroupAccessViewModel {
     private let token: AccessToken
     /// Known once the link is open.
     private var groupID: GroupID?
+    /// Known once the link is open. The suggestion screens show it, since the access screen does not.
+    private var giftValue: GiftValueRange?
     private let accessService: any AccessServiceProtocol
     private let wishService: any WishServiceProtocol
     private let crashReporter: any CrashReporterProtocol
@@ -76,12 +78,18 @@ final class GroupAccessViewModel {
 
     func didTapMyWishes() {
         guard state.phase == .loaded else { return }
-        onNavigation?(.myWishes(token))
+        onNavigation?(.myWishes(token, giftValue: giftValue))
     }
 
     func didTapMembers() {
         guard state.phase == .loaded, let groupID, !state.members.isEmpty else { return }
-        onNavigation?(.groupMembers(state.members, groupID: groupID, isOrganizer: state.isOrganizer))
+        let navigation = Navigation.groupMembers(
+            state.members,
+            groupID: groupID,
+            isOrganizer: state.isOrganizer,
+            giftValue: giftValue
+        )
+        onNavigation?(navigation)
     }
 
     /// The send button in the bar, only on the organizer's own link.
@@ -114,6 +122,7 @@ final class GroupAccessViewModel {
 
     private func didLoad(_ access: GroupAccess, myWishCount: Int?) {
         groupID = access.groupID
+        giftValue = GiftValueRange(rules: access.rules, locale: locale)
         state.phase = .loaded
         state.groupName = access.groupName
         state.ownerName = access.participantName

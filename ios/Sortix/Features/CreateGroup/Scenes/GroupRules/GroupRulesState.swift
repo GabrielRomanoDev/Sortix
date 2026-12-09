@@ -4,6 +4,7 @@ import Foundation
 /// shows what was typed before.
 struct GroupRulesState: Equatable {
     var name = ""
+    var minGiftValue: Money?
     var maxGiftValue: Money?
     /// The event date as a `Date` for the picker, or `nil` while the toggle is off.
     var eventDate: Date?
@@ -11,6 +12,7 @@ struct GroupRulesState: Equatable {
     var notes = ""
 
     var nameError: ValidationError?
+    var minGiftValueError: ValidationError?
     var maxGiftValueError: ValidationError?
     var eventDateError: ValidationError?
     var locationError: ValidationError?

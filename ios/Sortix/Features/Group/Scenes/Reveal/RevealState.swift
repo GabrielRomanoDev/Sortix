@@ -10,11 +10,11 @@ struct RevealState: Equatable {
         case failed(ServiceError)
     }
 
-    /// The short rules line below the name, such as "Até R$ 100,00 · troca em 20/12".
+    /// The short rules line below the name, such as "Valor: até R$ 100,00 · troca em 20/12".
     enum RulesSummary: Equatable {
-        case maxValue(String)
+        case giftValue(GiftValueRange)
         case eventDate(String)
-        case both(maxValue: String, eventDate: String)
+        case both(giftValue: GiftValueRange, eventDate: String)
     }
 
     var phase: Phase = .loading

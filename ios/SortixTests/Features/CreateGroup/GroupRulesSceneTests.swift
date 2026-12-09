@@ -80,6 +80,25 @@ struct GroupRulesSceneTests {
         #expect(viewModel.state.isNextEnabled == false)
     }
 
+    @Test func minGiftValueAboveTheMaximumBlocksNext() {
+        let store = CreateGroupDraftStore()
+        let viewModel = makeViewModel(store: store)
+        viewModel.viewDidLoad()
+        viewModel.didChangeName("Família")
+
+        viewModel.didChangeMaxGiftValue(5_000)
+        viewModel.didChangeMinGiftValue(10_000)
+
+        #expect(store.draft.rules.minGiftValue == Money(amountMinor: 10_000, currencyCode: "BRL"))
+        #expect(viewModel.state.minGiftValueError == .aboveMaximum)
+        #expect(viewModel.state.isNextEnabled == false)
+
+        viewModel.didChangeMaxGiftValue(nil)
+
+        #expect(viewModel.state.minGiftValueError == nil)
+        #expect(viewModel.state.isNextEnabled)
+    }
+
     @Test func clearingTheMaxGiftValueRemovesIt() {
         let store = CreateGroupDraftStore()
         let viewModel = makeViewModel(store: store)

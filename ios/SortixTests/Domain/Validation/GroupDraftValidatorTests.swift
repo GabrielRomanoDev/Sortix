@@ -27,6 +27,33 @@ struct GroupDraftValidatorTests {
         #expect((error == nil) == isValid)
     }
 
+    @Test func minGiftValueUsesTheSameLimitsAsTheMaximum() {
+        let zero = Money(amountMinor: 0, currencyCode: "BRL")
+        let tooHigh = Money(amountMinor: 10_000_001, currencyCode: "BRL")
+
+        #expect(GroupDraftValidator.validateMinGiftValue(zero, max: nil) == .outOfRange)
+        #expect(GroupDraftValidator.validateMinGiftValue(tooHigh, max: nil) == .outOfRange)
+        #expect(GroupDraftValidator.validateMinGiftValue(nil, max: nil) == nil)
+    }
+
+    /// The maximum is R$ 100,00; equal values mean an exact amount.
+    @Test(arguments: [(5_000, true), (10_000, true), (10_001, false)])
+    func minGiftValueCannotGoAboveTheMaximum(minMinor: Int, isValid: Bool) {
+        let error = GroupDraftValidator.validateMinGiftValue(
+            Money(amountMinor: minMinor, currencyCode: "BRL"),
+            max: Money(amountMinor: 10_000, currencyCode: "BRL")
+        )
+        #expect(error == (isValid ? nil : .aboveMaximum))
+    }
+
+    @Test func aMinimumAboveAnInvalidMaximumOnlyFlagsTheMaximum() {
+        let error = GroupDraftValidator.validateMinGiftValue(
+            Money(amountMinor: 5_000, currencyCode: "BRL"),
+            max: Money(amountMinor: 0, currencyCode: "BRL")
+        )
+        #expect(error == nil)
+    }
+
     @Test func eventDateCannotBeInThePast() {
         let yesterday = CalendarDate(year: 2026, month: 12, day: 9)
         let tomorrow = CalendarDate(year: 2026, month: 12, day: 11)

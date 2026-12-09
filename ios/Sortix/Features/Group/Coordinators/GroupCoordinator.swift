@@ -106,9 +106,10 @@ final class GroupCoordinator: Coordinator {
         return RecoveryViewController(viewModel: viewModel)
     }
 
-    private func makeMyWishesScene(for token: AccessToken) -> UIViewController {
+    private func makeMyWishesScene(for token: AccessToken, giftValue: GiftValueRange?) -> UIViewController {
         let viewModel = MyWishesViewModel(
             token: token,
+            giftValue: giftValue,
             wishService: dependencies.wishService,
             crashReporter: dependencies.crashReporter
         )
@@ -122,12 +123,14 @@ final class GroupCoordinator: Coordinator {
     private func makeGroupMembersScene(
         for members: [GroupAccess.Member],
         in groupID: GroupID,
-        isOrganizer: Bool
+        isOrganizer: Bool,
+        giftValue: GiftValueRange?
     ) -> UIViewController {
         let viewModel = GroupMembersViewModel(
             members: members,
             groupID: groupID,
             isOrganizer: isOrganizer,
+            giftValue: giftValue,
             wishService: dependencies.wishService
         )
         viewModel.onNavigation = { [weak self] navigation in
@@ -139,12 +142,14 @@ final class GroupCoordinator: Coordinator {
     private func makeMemberWishesScene(
         for member: GroupAccess.Member,
         in groupID: GroupID,
-        isOrganizer: Bool
+        isOrganizer: Bool,
+        giftValue: GiftValueRange?
     ) -> UIViewController {
         let viewModel = MemberWishesViewModel(
             member: member,
             groupID: groupID,
             isOrganizer: isOrganizer,
+            giftValue: giftValue,
             wishService: dependencies.wishService,
             crashReporter: dependencies.crashReporter
         )
@@ -225,10 +230,15 @@ final class GroupCoordinator: Coordinator {
         switch navigation {
         case .reveal(let token):
             router.push(makeRevealScene(for: token), animated: true, onPop: nil)
-        case .myWishes(let token):
-            router.push(makeMyWishesScene(for: token), animated: true, onPop: nil)
-        case .groupMembers(let members, let groupID, let isOrganizer):
-            let scene = makeGroupMembersScene(for: members, in: groupID, isOrganizer: isOrganizer)
+        case .myWishes(let token, let giftValue):
+            router.push(makeMyWishesScene(for: token, giftValue: giftValue), animated: true, onPop: nil)
+        case .groupMembers(let members, let groupID, let isOrganizer, let giftValue):
+            let scene = makeGroupMembersScene(
+                for: members,
+                in: groupID,
+                isOrganizer: isOrganizer,
+                giftValue: giftValue
+            )
             router.push(scene, animated: true, onPop: nil)
         case .groupStatus(let groupID):
             if isAboveStatus {
@@ -241,8 +251,13 @@ final class GroupCoordinator: Coordinator {
 
     private func handle(_ navigation: GroupMembersViewModel.Navigation) {
         switch navigation {
-        case .memberWishes(let member, let groupID, let isOrganizer):
-            let scene = makeMemberWishesScene(for: member, in: groupID, isOrganizer: isOrganizer)
+        case .memberWishes(let member, let groupID, let isOrganizer, let giftValue):
+            let scene = makeMemberWishesScene(
+                for: member,
+                in: groupID,
+                isOrganizer: isOrganizer,
+                giftValue: giftValue
+            )
             router.push(scene, animated: true, onPop: nil)
         }
     }

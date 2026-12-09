@@ -243,9 +243,11 @@ final class DrawReviewViewModel {
 
     private func ruleItems(for rules: GroupRules) -> [DrawReviewState.RuleItem] {
         var items: [DrawReviewState.RuleItem] = []
+        if let value = rules.minGiftValue {
+            items.append(DrawReviewState.RuleItem(kind: .minGiftValue, value: value.formatted(locale: locale)))
+        }
         if let value = rules.maxGiftValue {
-            let formatted = value.amount.formatted(.currency(code: value.currencyCode).locale(locale))
-            items.append(DrawReviewState.RuleItem(kind: .maxGiftValue, value: formatted))
+            items.append(DrawReviewState.RuleItem(kind: .maxGiftValue, value: value.formatted(locale: locale)))
         }
         if let date = rules.eventDate?.date(in: calendar) {
             let style = Date.FormatStyle(date: .numeric, time: .omitted, locale: locale, calendar: calendar,

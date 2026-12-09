@@ -8,6 +8,8 @@ struct MemberWishesState: Equatable {
 
     var phase: Phase = .loading
     var memberName = ""
+    /// `nil` when the group has no gift value.
+    var giftValue: GiftValueRange?
     var wishes: [WishItem] = []
     /// Only the organizer can remove someone else's suggestion (BR-63).
     var canRemoveWishes = false

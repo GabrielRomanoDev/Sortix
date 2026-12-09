@@ -1,6 +1,15 @@
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, test } from "vitest";
-import { formatDate, formatList, formatMoney, pickLanguage, setMessages, t, tPlural } from "../js/i18n.js";
+import {
+  formatDate,
+  formatGiftValue,
+  formatList,
+  formatMoney,
+  pickLanguage,
+  setMessages,
+  t,
+  tPlural,
+} from "../js/i18n.js";
 
 const messages = JSON.parse(readFileSync(new URL("../locales/pt-BR.json", import.meta.url)));
 
@@ -51,6 +60,25 @@ describe("formatters", () => {
 
   test("joins names", () => {
     expect(formatList(["Ana", "Bruno", "Carla"])).toBe("Ana, Bruno e Carla");
+  });
+});
+
+describe("formatGiftValue", () => {
+  const money = (amountMinor) => ({ amountMinor, currencyCode: "BRL" });
+  const format = (rules) => formatGiftValue(rules)?.replace(/\s/g, " ");
+
+  test("shows only the filled-in values", () => {
+    expect(format({ maxGiftValue: money(10000) })).toBe("até R$ 100,00");
+    expect(format({ minGiftValue: money(5000) })).toBe("a partir de R$ 50,00");
+    expect(format({ minGiftValue: money(5000), maxGiftValue: money(10000) })).toBe("de R$ 50,00 a R$ 100,00");
+  });
+
+  test("shows a single amount when the minimum and the maximum match", () => {
+    expect(format({ minGiftValue: money(8000), maxGiftValue: money(8000) })).toBe("R$ 80,00");
+  });
+
+  test("returns null without a gift value", () => {
+    expect(formatGiftValue({})).toBeNull();
   });
 });
 

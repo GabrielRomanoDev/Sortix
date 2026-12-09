@@ -6,6 +6,7 @@ final class GroupRulesView: UIView {
     let headerView = ScreenHeaderView(step: (current: 1, total: CreateGroupStep.total))
     let formView = FormScrollView()
     let nameRow: TextFieldRow
+    let minGiftValueRow: CurrencyFieldRow
     let maxGiftValueRow: CurrencyFieldRow
     let eventDateToggleRow: ToggleRow
     let eventDatePickerRow: DatePickerRow
@@ -25,6 +26,12 @@ final class GroupRulesView: UIView {
         nameRow = TextFieldRow(
             placeholder: String(localized: .groupRulesNamePlaceholder),
             accessibilityLabel: String(localized: .groupRulesNameAccessibilityLabel)
+        )
+        minGiftValueRow = CurrencyFieldRow(
+            title: String(localized: .groupRulesMinValueLabel),
+            placeholder: String(localized: .groupRulesMinValuePlaceholder),
+            currencyCode: currencyCode,
+            locale: locale
         )
         maxGiftValueRow = CurrencyFieldRow(
             title: String(localized: .groupRulesMaxValueLabel),
@@ -73,6 +80,7 @@ final class GroupRulesView: UIView {
     private func setUpSections() {
         groupSection.addRow(nameRow)
 
+        rulesSection.addRow(minGiftValueRow)
         rulesSection.addRow(maxGiftValueRow)
         rulesSection.addRow(eventDateToggleRow)
         rulesSection.addRow(eventDatePickerRow)

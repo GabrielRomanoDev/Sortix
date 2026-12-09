@@ -1,4 +1,4 @@
-/// `rules.maxGiftValue` in Firestore (section 11.2).
+/// `rules.minGiftValue` and `rules.maxGiftValue` in Firestore (section 11.2).
 struct MoneyDTO: Codable, Equatable {
     let amountMinor: Int
     let currencyCode: String

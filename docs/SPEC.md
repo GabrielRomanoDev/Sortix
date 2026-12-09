@@ -123,8 +123,10 @@ These decisions were made while writing the specification and replace what was i
 |---|---|---|---|
 | Group | Grupo | `Group` | One Secret Santa: name, rules, participants and draw. |
 | Group draft | Rascunho do grupo | `GroupDraft` | Data of a group being created, kept only in memory until the draw. |
-| Group rules | Regras do grupo | `GroupRules` | Maximum value, date, location and notes (all optional). |
+| Group rules | Regras do grupo | `GroupRules` | Minimum value, maximum value, date, location and notes (all optional). |
+| Minimum value | Valor mínimo | `minGiftValue` (`Money`) | Amount in minor units (cents) plus the currency code. Added in 1.1. |
 | Maximum value | Valor máximo | `maxGiftValue` (`Money`) | Amount in minor units (cents) plus the currency code. |
+| Gift value | Valor do presente | `GiftValueRange` | The minimum and maximum shown to participants as one phrase: "até R$ 100,00", "a partir de R$ 50,00", "de R$ 50,00 a R$ 100,00" or "R$ 80,00" when both match. |
 | Event date | Data da confraternização | `eventDate` (`CalendarDate`) | Date without time, stored as `YYYY-MM-DD` text. |
 | Location | Local | `location` | Free text. |
 | Notes | Observações | `notes` | Free text (on the group and on a suggestion). |
@@ -155,8 +157,8 @@ Size limits are centralized in `FieldLimits` (app) and `web/js/limits.js` (websi
 ### 3.1 Group
 
 - **BR-01** The group name is required and has 1 to 50 characters after trimming leading and trailing spaces.
-- **BR-02** Group rules are optional: maximum value, event date, location and notes. There are no other fields in v1.
-- **BR-03** The maximum value, if set, must be greater than zero and at most R$ 100,000.00. It is stored as an integer in cents together with the currency code (`BRL` in v1).
+- **BR-02** Group rules are optional: minimum value, maximum value, event date, location and notes. There are no other fields. The minimum (added in 1.1) protects whoever receives, the maximum protects whoever gives; either, both or neither can be set, and the minimum cannot be above the maximum (equal values mean an exact amount). Groups created before 1.1 have no minimum and keep showing only the maximum.
+- **BR-03** The minimum and maximum values, if set, must be greater than zero and at most R$ 100,000.00. It is stored as an integer in cents together with the currency code (`BRL` in v1).
 - **BR-04** The date, if set, is a date only, without time. It cannot be earlier than today nor later than the same day one year from today, in the organizer's device calendar at creation time; the limit keeps `expiresAt` (BR-51) inside what the security rules accept. It is stored as `YYYY-MM-DD` text so it does not shift days in another time zone.
 - **BR-05** Location has up to 120 characters; group notes, up to 500.
 - **BR-06** The group only exists on the server from the moment of the draw. There is no saved draft. Leaving the creation flow discards the data, with a confirmation if anything was filled in.
@@ -269,7 +271,7 @@ The flow is presented modally, with its own navigation, by the `CreateGroupCoord
 **Step 1 — Rules (screen 2)**
 
 1. On the list, the organizer taps "+" or "Criar grupo" (empty state).
-2. They fill in the name (required) and, optionally, maximum value, date, location and notes.
+2. They fill in the name (required) and, optionally, minimum value, maximum value, date, location and notes.
 3. Validation happens while typing. "Próximo" is enabled only with a valid name; errors appear below each field.
 4. "Próximo" leads to step 2.
 
@@ -566,7 +568,7 @@ sequenceDiagram
 - Header: "Novo grupo" with the progress bar on the first segment.
 - `FormScrollView` with three sections:
   - "Nome do grupo": `TextFieldRow` for the name (`returnKeyType = .next`, `autocapitalizationType = .sentences`).
-  - "Regras (opcional)": `CurrencyFieldRow` for the maximum value (`keyboardType = .numberPad`, digits fill the cents from right to left and the value is formatted with `Decimal.FormatStyle.Currency`), `ToggleRow` "Data da confraternização" which, when on, shows a `DatePickerRow` "Data" with the compact picker on the right (`UIDatePicker` with `datePickerMode = .date`, `preferredDatePickerStyle = .compact`, `minimumDate` = today, `maximumDate` = one year from today) and `TextFieldRow` for the location.
+  - "Regras (opcional)": `CurrencyFieldRow` for the minimum value and another for the maximum value (`keyboardType = .numberPad`, digits fill the cents from right to left and the value is formatted with `Decimal.FormatStyle.Currency`), `ToggleRow` "Data da confraternização" which, when on, shows a `DatePickerRow` "Data" with the compact picker on the right (`UIDatePicker` with `datePickerMode = .date`, `preferredDatePickerStyle = .compact`, `minimumDate` = today, `maximumDate` = one year from today) and `TextFieldRow` for the location.
   - "Observações": `TextViewRow` without a title, with the footer "Todos os participantes veem estas regras."
 - Error messages (`InlineErrorLabel`) below each field.
 - Bottom: `PrimaryButton` "Próximo: participantes" (disabled until the name is valid).
@@ -588,21 +590,24 @@ There is no loading: the screen does not access the network.
 | `groupRules.name.label` | Nome do grupo |
 | `groupRules.name.placeholder` | Ex.: Família 2026 |
 | `groupRules.section.rules` | Regras (opcional) |
+| `groupRules.minValue.label` | Valor mínimo |
+| `groupRules.minValue.placeholder` | Sem mínimo |
 | `groupRules.maxValue.label` | Valor máximo |
 | `groupRules.maxValue.placeholder` | Sem limite |
 | `groupRules.eventDate.toggle` | Data da confraternização |
 | `groupRules.location.label` | Local |
 | `groupRules.location.placeholder` | Ex.: Casa da vó |
 | `groupRules.notes.label` | Observações |
-| `groupRules.notes.placeholder` | Ex.: valor mínimo, tema, horário |
+| `groupRules.notes.placeholder` | Ex.: tema, horário |
 | `groupRules.notes.footer` | Todos os participantes veem estas regras. |
 | `groupRules.eventDate.label` | Data |
 | `groupRules.next` | Próximo: participantes |
 | `createGroup.step` | Etapa %1$lld de %2$lld |
 | `common.action.back` | Voltar (back button title of the next screen) |
 | `groupRules.name.error.empty` | Informe o nome do grupo. |
-| `groupRules.maxValue.error.zero` | Informe um valor maior que zero. |
-| `groupRules.maxValue.error.tooHigh` | O valor máximo permitido é %@. |
+| `groupRules.maxValue.error.zero` | Informe um valor maior que zero. (minimum and maximum) |
+| `groupRules.maxValue.error.tooHigh` | O valor máximo permitido é %@. (minimum and maximum) |
+| `groupRules.minValue.error.aboveMax` | O valor mínimo não pode ser maior que o máximo. |
 | `groupRules.eventDate.error.past` | A data não pode ser anterior a hoje. |
 | `groupRules.eventDate.error.tooFar` | Escolha uma data até daqui a 1 ano. |
 | `createGroup.discard.title` | Descartar grupo? |
@@ -775,6 +780,7 @@ There is no loading: the screen does not access the network.
 | `draw.failure.receiversShareTooFewGivers` | %1$@ só podem ser tirados por %2$@. Remova restrições ou adicione participantes. |
 | `draw.failure.onlyMutualPairs` | Com essas restrições, o único sorteio possível teria duas pessoas tirando uma à outra. Remova alguma restrição ou adicione participantes. |
 | `draw.failure.searchLimitReached` | Não encontramos um sorteio que respeite todas as restrições. Tente remover algumas. |
+| `group.rules.minValue` | Valor mínimo |
 | `group.rules.maxValue` | Valor máximo |
 | `group.rules.eventDate` | Data |
 | `group.rules.location` | Local |
@@ -986,7 +992,7 @@ There is no loading: the screen does not access the network.
 
 **Components**
 
-- Green header (`accent`, `RadiusToken.revealHeader` bottom corners) running under a clear navigation bar with light buttons: "VOCÊ TIROU" (`TypographyToken.sectionHeader`), the name (`TypographyToken.revealName`, 48 pt heavy scaled with the `largeTitle` metrics, in `ColorToken.onAccent`) and the rules line ("Até R$ 100,00 · troca em 20/12", only with the filled-in rules). The header is one accessibility element ("Você tirou Carla"), the first on the screen.
+- Green header (`accent`, `RadiusToken.revealHeader` bottom corners) running under a clear navigation bar with light buttons: "VOCÊ TIROU" (`TypographyToken.sectionHeader`), the name (`TypographyToken.revealName`, 48 pt heavy scaled with the `largeTitle` metrics, in `ColorToken.onAccent`) and the rules line ("Valor: até R$ 100,00 · troca em 20/12", only with the filled-in rules; the value follows the gift value phrase of the glossary). The header is one accessibility element ("Você tirou Carla"), the first on the screen.
 - Below it, a scroll view with pull to refresh (`UIRefreshControl`):
   - "SUGESTÕES DE CARLA", without a count.
   - One `WishCardView` per suggestion: description in bold; size and color as pills ("Tamanho: M", "Cor: Azul"); notes; the link's site ("amazon.com.br" with the `arrow.up.right` symbol), which opens the `SFSafariViewController`.
@@ -1009,9 +1015,12 @@ There is no loading: the screen does not access the network.
 |---|---|
 | `reveal.youDrew` | Você tirou |
 | `reveal.accessibilitySummary` | Você tirou %@ |
-| `reveal.rulesSummary.maxValue` | Até %@ |
+| `giftValue.summary` | Valor: %@ (also used alone when there is no date) |
 | `reveal.rulesSummary.eventDate` | Troca em %@ |
-| `reveal.rulesSummary.both` | Até %1$@ · troca em %2$@ |
+| `reveal.rulesSummary.both` | Valor: %1$@ · troca em %2$@ |
+| `giftValue.upTo` | até %@ |
+| `giftValue.from` | a partir de %@ |
+| `giftValue.between` | de %1$@ a %2$@ |
 | `reveal.section.wishes` | Sugestões de %@ |
 | `reveal.wishes.empty` | %@ ainda não adicionou sugestões. Volte mais tarde para conferir. |
 | `wish.size` | Tamanho: %@ |
@@ -1031,7 +1040,7 @@ There is no loading: the screen does not access the network.
 **Components**
 
 - `UICollectionView` as an `insetGrouped` list:
-  - Intro text as the header of the first card: "Quem tirar você verá estas sugestões."
+  - Intro text as the header of the first card: "Quem tirar você verá estas sugestões." When the group has a gift value, the text adds it ("Quem tirar você verá estas sugestões. Valor do presente: até R$ 100,00."), since screen 6 no longer shows it. The empty state uses the same text.
   - One section per suggestion, each with its card (same layout as screen 7). Tapping edits; the link line opens the link in Safari. Swiping shows "Editar" and "Remover" (`trailingSwipeActionsConfigurationProvider`).
 - Pinned at the bottom: "Adicionar sugestão" button or, with 5 suggestions, the limit message.
 
@@ -1052,6 +1061,7 @@ There is no loading: the screen does not access the network.
 |---|---|
 | `myWishes.title` | Minhas sugestões |
 | `myWishes.intro` | Quem tirar você verá estas sugestões. |
+| `myWishes.intro.withGiftValue` | Quem tirar você verá estas sugestões. Valor do presente: %@. |
 | `myWishes.empty` | O que você quer ganhar? |
 | `myWishes.button.add` | Adicionar sugestão |
 | `myWishes.limitReached` | Você já tem %lld sugestões. Para incluir outra, edite ou remova uma. |
@@ -1119,7 +1129,7 @@ There is no loading: the screen does not access the network.
 
 **Goal:** show someone else's suggestions, read only, so a person can help buy a gift (BR-57). Each card has an options button with "Denunciar" (BR-62) and, on the organizer's device, "Remover sugestão" (BR-63). The reveal (screen 7) has the same options button with "Denunciar" only.
 
-**Components:** the member's name as a large title in the content (`TypographyToken.title`, `.header` trait), below a plain navigation bar; the section title "SUGESTÕES DE PRESENTE", without a count; one `WishCardView` per suggestion (same layout as screen 7) or the sleeping mascot with `reveal.wishes.empty`; pull to refresh.
+**Components:** the member's name as a large title in the content (`TypographyToken.title`, `.header` trait), below a plain navigation bar; the section title "SUGESTÕES DE PRESENTE", without a count, with the group's gift value on the trailing side when there is one ("Valor: até R$ 100,00", `giftValue.summary`); one `WishCardView` per suggestion (same layout as screen 7) or the sleeping mascot with `reveal.wishes.empty`; pull to refresh.
 
 **States:** loading, empty, error with "Tentar novamente" (a failed refresh keeps the content), success.
 
@@ -1987,6 +1997,7 @@ Messages with several names use `ListFormatStyle`: `names.formatted(.list(type: 
 | `formatDate("2026-12-24")` | Builds `Date.UTC(year, month - 1, day)` and formats it with `Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" })`, so it does not shift days |
 | `formatDateTime(date)` | `{ date, time }` in the browser's time zone, for "Revelado pela primeira vez em {date} às {time}" |
 | `formatMoney({ amountMinor, currencyCode })` | `Intl.NumberFormat(locale, { style: "currency", currency })`, with the currency's decimal places taken from `resolvedOptions().maximumFractionDigits` |
+| `formatGiftValue(rules)` | The gift value phrase of the glossary from `minGiftValue` and `maxGiftValue` (`giftValue.*` keys), or `null` without either. On the website it appears in the reveal rules line, in the "Minhas sugestões" intro and below the title of the other participants' suggestions |
 | `formatList(names)` | `Intl.ListFormat(locale, { type: "conjunction" })` |
 
 - All text enters the DOM with `textContent`. `innerHTML` is forbidden (website lint rule).
@@ -2301,6 +2312,8 @@ Write: the organizer (creation, recovery, deletion). Read: the organizer.
 | `creatorUid` | string | yes | UID that created the group (never changes) |
 | `organizerUid` | string | yes | Current organizer's anonymous UID (changes on recovery) |
 | `recoveryToken` | string | yes | Recovery token, used by the rules to validate a recovery |
+| `rules.minGiftValue.amountMinor` | number (integer) | no | Amount in cents. Added in 1.1: older groups do not have it, and the 1.0 app ignores it |
+| `rules.minGiftValue.currencyCode` | string | no | ISO 4217 (`BRL`) |
 | `rules.maxGiftValue.amountMinor` | number (integer) | no | Amount in cents |
 | `rules.maxGiftValue.currencyCode` | string | no | ISO 4217 (`BRL`) |
 | `rules.eventDate` | string | no | `YYYY-MM-DD` |
@@ -2318,10 +2331,11 @@ Write: the organizer (creation, recovery, deletion). Read: the organizer.
   "organizerUid": "kP3xQ9vLm2TzR8wYb4NcHd7sJ1fA",
   "recoveryToken": "_LaQVgaRjkOmnas_me_rUsMGKgwgRTu5cXqikL_vN6s",
   "rules": {
+    "minGiftValue": { "amountMinor": 5000, "currencyCode": "BRL" },
     "maxGiftValue": { "amountMinor": 10000, "currencyCode": "BRL" },
     "eventDate": "2026-12-24",
     "location": "Casa da vó",
-    "notes": "Valor mínimo de R$ 50"
+    "notes": "Tema: livros"
   },
   "participantCount": 6,
   "createdAt": "2026-11-20T21:14:03Z",
@@ -2959,6 +2973,7 @@ Document shapes, as TypeScript-style notation for readability. The website uses 
 type Money = { amountMinor: number; currencyCode: "BRL" };
 
 type GroupRules = {
+  minGiftValue?: Money;
   maxGiftValue?: Money;
   eventDate?: string;
   location?: string;
@@ -3207,7 +3222,8 @@ There is no wait for anonymous authentication: every service calls `ensureSigned
 | 15 | Date in the past or more than one year ahead | Blocked at creation; the `UIDatePicker` does not allow it | BR-04 |
 | 16 | The event date has passed | Nothing changes until expiration | BR-51 |
 | 17 | Organizer and participant in different time zones | The date is `YYYY-MM-DD` text, so the day is the same for everyone | BR-04 |
-| 18 | Maximum value typed as zero or above the limit | Error on the field | BR-03 |
+| 18 | Minimum or maximum value typed as zero or above the limit | Error on the field | BR-03 |
+| 18a | Minimum value above the maximum | Error on the minimum field; "Próximo" stays disabled | BR-02 |
 | 19 | Token with an invalid format | Invalid link screen without any request | 4.5 |
 | 20 | Deleted or expired group | Same invalid link message | BR-52 |
 | 21 | The cleanup job has not yet deleted an expired document | The app and the website treat it as nonexistent | BR-51 |

@@ -203,7 +203,7 @@ struct GroupAccessSceneTests {
         await load(viewModel)
         var opened: ([GroupAccess.Member], GroupID, Bool)?
         viewModel.onNavigation = { navigation in
-            if case .groupMembers(let members, let groupID, let isOrganizer) = navigation {
+            if case .groupMembers(let members, let groupID, let isOrganizer, _) = navigation {
                 opened = (members, groupID, isOrganizer)
             }
         }
@@ -213,6 +213,36 @@ struct GroupAccessSceneTests {
         #expect(opened?.0 == [member("Ana")])
         #expect(opened?.1 == GroupID(rawValue: "group"))
         #expect(opened?.2 == false)
+    }
+
+    @Test func suggestionScreensReceiveTheGiftValue() async {
+        let rules = GroupRules(
+            minGiftValue: Money(amountMinor: 5_000, currencyCode: "BRL"),
+            maxGiftValue: Money(amountMinor: 10_000, currencyCode: "BRL")
+        )
+        let viewModel = makeViewModel(result: .success(access(rules: rules, members: [member("Ana")])))
+        await load(viewModel)
+        var passedValues: [GiftValueRange?] = []
+        viewModel.onNavigation = { navigation in
+            switch navigation {
+            case .myWishes(_, let value), .groupMembers(_, _, _, let value):
+                passedValues.append(value)
+            case .reveal, .groupStatus:
+                break
+            }
+        }
+
+        viewModel.didTapMyWishes()
+        viewModel.didTapMembers()
+
+        guard case .between(let minValue, let maxValue) = passedValues.first ?? nil else {
+            Issue.record("Expected a range with a minimum and a maximum")
+            return
+        }
+        #expect(minValue.contains("50,00"))
+        #expect(maxValue.contains("100,00"))
+        #expect(passedValues.count == 2)
+        #expect(passedValues[0] == passedValues[1])
     }
 
     @Test func countsTheOwnersSuggestions() async {

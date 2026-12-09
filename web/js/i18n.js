@@ -79,6 +79,24 @@ export function formatMoney({ amountMinor, currencyCode }) {
   return formatter.format(amountMinor / 10 ** digits);
 }
 
+/**
+ * The group's gift value as a phrase that goes inside a sentence (BR-02): "até R$ 100,00",
+ * "a partir de R$ 50,00", "de R$ 50,00 a R$ 100,00" or "R$ 80,00" when both are the same.
+ * `null` when the group has neither value. Groups from before 1.1 only have a maximum.
+ */
+export function formatGiftValue({ minGiftValue, maxGiftValue }) {
+  if (minGiftValue && maxGiftValue) {
+    if (minGiftValue.amountMinor === maxGiftValue.amountMinor) {
+      return formatMoney(minGiftValue);
+    }
+    return t("giftValue.between", { min: formatMoney(minGiftValue), max: formatMoney(maxGiftValue) });
+  }
+  if (minGiftValue) {
+    return t("giftValue.from", { value: formatMoney(minGiftValue) });
+  }
+  return maxGiftValue ? t("giftValue.upTo", { value: formatMoney(maxGiftValue) }) : null;
+}
+
 export function formatList(names) {
   return new Intl.ListFormat(locale, { type: "conjunction" }).format(names);
 }

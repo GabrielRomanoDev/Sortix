@@ -5,6 +5,17 @@ enum GroupDraftValidator {
         validateText(name, limit: FieldLimits.groupName, isRequired: true)
     }
 
+    /// Both values are optional. With both filled in, the minimum cannot go above the maximum
+    /// (BR-02); equal values mean an exact amount.
+    static func validateMinGiftValue(_ value: Money?, max maxValue: Money?) -> ValidationError? {
+        guard let value else { return nil }
+        if let error = validateMaxGiftValue(value) {
+            return error
+        }
+        guard let maxValue, validateMaxGiftValue(maxValue) == nil else { return nil }
+        return value.amountMinor > maxValue.amountMinor ? .aboveMaximum : nil
+    }
+
     static func validateMaxGiftValue(_ value: Money?) -> ValidationError? {
         guard let value else { return nil }
         let isInRange = (1...FieldLimits.maxGiftValueMinor).contains(value.amountMinor)
@@ -75,6 +86,7 @@ enum GroupDraftValidator {
     static func isValid(_ draft: GroupDraft, today: CalendarDate) -> Bool {
         let fieldErrors: [ValidationError?] = [
             validateName(draft.name),
+            validateMinGiftValue(draft.rules.minGiftValue, max: draft.rules.maxGiftValue),
             validateMaxGiftValue(draft.rules.maxGiftValue),
             validateEventDate(draft.rules.eventDate, today: today),
             validateLocation(draft.rules.location),

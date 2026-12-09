@@ -3,6 +3,7 @@ struct DrawReviewState: Equatable {
     /// A filled-in rule of the summary card. The ViewController picks the label from the kind.
     struct RuleItem: Equatable {
         enum Kind: Equatable {
+            case minGiftValue
             case maxGiftValue
             case eventDate
             case location

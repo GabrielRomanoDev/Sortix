@@ -12,6 +12,7 @@ final class CreateGroupDraftStore {
     var hasData: Bool {
         let rules = draft.rules
         return !draft.name.isBlank
+            || rules.minGiftValue != nil
             || rules.maxGiftValue != nil
             || rules.eventDate != nil
             || !(rules.location ?? "").isBlank

@@ -129,18 +129,16 @@ final class RevealViewModel {
     // MARK: - Content
 
     private func rulesSummary(for rules: GroupRules) -> RevealState.RulesSummary? {
-        let maxValue = rules.maxGiftValue.map { value in
-            value.amount.formatted(.currency(code: value.currencyCode).locale(locale))
-        }
+        let giftValue = GiftValueRange(rules: rules, locale: locale)
         let style = Date.FormatStyle(locale: locale, calendar: calendar, timeZone: calendar.timeZone)
             .day(.twoDigits)
             .month(.twoDigits)
         let eventDate = rules.eventDate?.date(in: calendar)?.formatted(style)
-        switch (maxValue, eventDate) {
-        case let (maxValue?, eventDate?):
-            return .both(maxValue: maxValue, eventDate: eventDate)
-        case let (maxValue?, nil):
-            return .maxValue(maxValue)
+        switch (giftValue, eventDate) {
+        case let (giftValue?, eventDate?):
+            return .both(giftValue: giftValue, eventDate: eventDate)
+        case let (giftValue?, nil):
+            return .giftValue(giftValue)
         case let (nil, eventDate?):
             return .eventDate(eventDate)
         case (nil, nil):

@@ -85,6 +85,36 @@ struct RevealSceneTests {
         #expect(eventDate == "20/12")
     }
 
+    @Test func rulesLineShowsTheGiftValueRange() async {
+        let upTo = await giftValueSummary(minMinor: nil, maxMinor: 10_000)
+        let from = await giftValueSummary(minMinor: 5_000, maxMinor: nil)
+        let between = await giftValueSummary(minMinor: 5_000, maxMinor: 10_000)
+        let exactly = await giftValueSummary(minMinor: 8_000, maxMinor: 8_000)
+
+        guard case .upTo(let maxValue) = upTo,
+              case .from(let minValue) = from,
+              case .between = between,
+              case .exactly(let exactValue) = exactly else {
+            Issue.record("Unexpected gift value cases: \(String(describing: [upTo, from, between, exactly]))")
+            return
+        }
+        #expect(maxValue.contains("100,00"))
+        #expect(minValue.contains("50,00"))
+        #expect(exactValue.contains("80,00"))
+    }
+
+    /// The gift value of the rules line for a group with only these values.
+    private func giftValueSummary(minMinor: Int?, maxMinor: Int?) async -> GiftValueRange? {
+        let rules = GroupRules(
+            minGiftValue: minMinor.map { Money(amountMinor: $0, currencyCode: "BRL") },
+            maxGiftValue: maxMinor.map { Money(amountMinor: $0, currencyCode: "BRL") }
+        )
+        let (viewModel, _) = makeViewModel(results: [.success(result(rules: rules))])
+        await load(viewModel)
+        guard case .giftValue(let giftValue) = viewModel.state.rulesSummary else { return nil }
+        return giftValue
+    }
+
     @Test func noRulesHidesTheRulesLine() async {
         let (viewModel, _) = makeViewModel(results: [.success(result())])
 

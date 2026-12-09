@@ -188,6 +188,7 @@ struct GroupStatusSceneTests {
 
     @Test func rulesAreFormattedWithTheScreenLocale() async {
         let rules = GroupRules(
+            minGiftValue: Money(amountMinor: 5_000, currencyCode: "BRL"),
             maxGiftValue: Money(amountMinor: 10_000, currencyCode: "BRL"),
             eventDate: CalendarDate(year: 2026, month: 12, day: 24),
             location: "Casa da vó",
@@ -197,8 +198,8 @@ struct GroupStatusSceneTests {
 
         await load(viewModel)
 
-        #expect(viewModel.state.ruleItems.map(\.kind) == [.maxGiftValue, .eventDate, .location])
-        #expect(viewModel.state.ruleItems.dropFirst().map(\.value) == ["24/12/2026", "Casa da vó"])
+        #expect(viewModel.state.ruleItems.map(\.kind) == [.minGiftValue, .maxGiftValue, .eventDate, .location])
+        #expect(viewModel.state.ruleItems.dropFirst(2).map(\.value) == ["24/12/2026", "Casa da vó"])
         #expect(viewModel.state.notes == "Tema: livros")
     }
 

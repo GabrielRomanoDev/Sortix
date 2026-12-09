@@ -111,12 +111,12 @@ final class RevealViewController: UIViewController {
 
     private func summaryText(for summary: RevealState.RulesSummary) -> String {
         switch summary {
-        case .maxValue(let value):
-            String(localized: .revealRulesSummaryMaxValue(value))
+        case .giftValue(let giftValue):
+            String(localized: .giftValueSummary(giftValue.text))
         case .eventDate(let date):
             String(localized: .revealRulesSummaryEventDate(date))
-        case .both(let value, let date):
-            String(localized: .revealRulesSummaryBoth(value, date))
+        case .both(let giftValue, let date):
+            String(localized: .revealRulesSummaryBoth(giftValue.text, date))
         }
     }
 

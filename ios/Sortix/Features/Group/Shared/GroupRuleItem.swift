@@ -3,6 +3,7 @@ import Foundation
 /// A filled-in group rule, formatted for display. The ViewController picks the label from the kind.
 struct GroupRuleItem: Equatable {
     enum Kind: Equatable {
+        case minGiftValue
         case maxGiftValue
         case eventDate
         case location
@@ -15,9 +16,11 @@ struct GroupRuleItem: Equatable {
     /// The filled-in rules in display order. Notes are shown apart, as a paragraph.
     static func items(for rules: GroupRules, locale: Locale, calendar: Calendar) -> [GroupRuleItem] {
         var items: [GroupRuleItem] = []
+        if let value = rules.minGiftValue {
+            items.append(GroupRuleItem(kind: .minGiftValue, value: value.formatted(locale: locale)))
+        }
         if let value = rules.maxGiftValue {
-            let formatted = value.amount.formatted(.currency(code: value.currencyCode).locale(locale))
-            items.append(GroupRuleItem(kind: .maxGiftValue, value: formatted))
+            items.append(GroupRuleItem(kind: .maxGiftValue, value: value.formatted(locale: locale)))
         }
         if let date = rules.eventDate?.date(in: calendar) {
             let style = Date.FormatStyle(date: .numeric, time: .omitted, locale: locale, calendar: calendar,

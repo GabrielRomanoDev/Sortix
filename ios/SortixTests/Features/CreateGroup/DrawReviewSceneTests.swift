@@ -27,6 +27,7 @@ struct DrawReviewSceneTests {
         let store = CreateGroupDraftStore()
         store.draft.name = " Família "
         store.draft.rules = GroupRules(
+            minGiftValue: Money(amountMinor: 5_000, currencyCode: "BRL"),
             maxGiftValue: Money(amountMinor: 10_000, currencyCode: "BRL"),
             eventDate: CalendarDate(year: 2026, month: 12, day: 20),
             location: " Casa da vó ",
@@ -92,10 +93,11 @@ struct DrawReviewSceneTests {
 
         let state = viewModel.state
         #expect(state.groupName == "Família")
-        #expect(state.ruleItems.map(\.kind) == [.maxGiftValue, .eventDate, .location])
-        #expect(try #require(state.ruleItems.first).value.contains("100,00"))
-        #expect(state.ruleItems[1].value == "20/12/2026")
-        #expect(state.ruleItems[2].value == "Casa da vó")
+        #expect(state.ruleItems.map(\.kind) == [.minGiftValue, .maxGiftValue, .eventDate, .location])
+        #expect(try #require(state.ruleItems.first).value.contains("50,00"))
+        #expect(state.ruleItems[1].value.contains("100,00"))
+        #expect(state.ruleItems[2].value == "20/12/2026")
+        #expect(state.ruleItems[3].value == "Casa da vó")
         #expect(state.notes == nil)
         #expect(state.participantCount == 3)
         #expect(state.restrictionCount == 1)

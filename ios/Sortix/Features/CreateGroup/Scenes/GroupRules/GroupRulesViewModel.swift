@@ -54,6 +54,11 @@ final class GroupRulesViewModel {
         updateState(makeState())
     }
 
+    func didChangeMinGiftValue(_ amountMinor: Int?) {
+        draftStore.draft.rules.minGiftValue = amountMinor.map { Money(amountMinor: $0, currencyCode: currencyCode) }
+        updateState(makeState())
+    }
+
     func didChangeMaxGiftValue(_ amountMinor: Int?) {
         draftStore.draft.rules.maxGiftValue = amountMinor.map { Money(amountMinor: $0, currencyCode: currencyCode) }
         updateState(makeState())
@@ -96,6 +101,7 @@ final class GroupRulesViewModel {
         let draft = draftStore.draft
         var state = GroupRulesState(
             name: draft.name,
+            minGiftValue: draft.rules.minGiftValue,
             maxGiftValue: draft.rules.maxGiftValue,
             eventDate: draft.rules.eventDate?.date(in: calendar),
             location: draft.rules.location ?? "",
@@ -103,12 +109,22 @@ final class GroupRulesViewModel {
         )
         let nameError = GroupDraftValidator.validateName(draft.name)
         state.nameError = hasEditedName ? nameError : nil
+        state.minGiftValueError = GroupDraftValidator.validateMinGiftValue(
+            draft.rules.minGiftValue,
+            max: draft.rules.maxGiftValue
+        )
         state.maxGiftValueError = GroupDraftValidator.validateMaxGiftValue(draft.rules.maxGiftValue)
         state.eventDateError = GroupDraftValidator.validateEventDate(draft.rules.eventDate, today: today)
         state.locationError = GroupDraftValidator.validateLocation(draft.rules.location)
         state.notesError = GroupDraftValidator.validateNotes(draft.rules.notes)
 
-        let otherErrors = [state.maxGiftValueError, state.eventDateError, state.locationError, state.notesError]
+        let otherErrors = [
+            state.minGiftValueError,
+            state.maxGiftValueError,
+            state.eventDateError,
+            state.locationError,
+            state.notesError
+        ]
         state.isNextEnabled = nameError == nil && otherErrors.allSatisfy { $0 == nil }
         return state
     }

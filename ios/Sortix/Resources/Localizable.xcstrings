@@ -493,6 +493,54 @@
         }
       }
     },
+    "giftValue.between": {
+      "comment": "Group gift value with a minimum and a maximum, used inside a sentence (lowercase). %1$@ is the minimum and %2$@ the maximum, such as \"R$ 50,00\".",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "de %1$@ a %2$@"
+          }
+        }
+      }
+    },
+    "giftValue.from": {
+      "comment": "Group gift value with only a minimum, used inside a sentence (lowercase). %@ is a formatted amount, such as \"R$ 100,00\".",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a partir de %@"
+          }
+        }
+      }
+    },
+    "giftValue.summary": {
+      "comment": "Short line with the group's gift value, below the drawn name and next to someone's suggestions. %@ is a phrase such as \"até R$ 100,00\" or \"de R$ 50,00 a R$ 100,00\".",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor: %@"
+          }
+        }
+      }
+    },
+    "giftValue.upTo": {
+      "comment": "Group gift value with only a maximum, used inside a sentence (lowercase). %@ is a formatted amount, such as \"R$ 100,00\".",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "até %@"
+          }
+        }
+      }
+    },
     "group.rules.eventDate": {
       "comment": "Label of the event date in a group summary.",
       "extractionState": "manual",
@@ -525,6 +573,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Valor máximo"
+          }
+        }
+      }
+    },
+    "group.rules.minValue": {
+      "comment": "Label of the group's minimum gift value in the rules list.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor mínimo"
           }
         }
       }
@@ -1134,7 +1194,7 @@
       }
     },
     "groupRules.maxValue.error.tooHigh": {
-      "comment": "Error below the maximum value when it is above the limit. %@ is the formatted limit, such as R$ 100.000,00.",
+      "comment": "Error below the minimum or maximum gift value when it is above the limit. %@ is the formatted limit, such as R$ 100.000,00.",
       "extractionState": "manual",
       "localizations": {
         "pt-BR": {
@@ -1146,7 +1206,7 @@
       }
     },
     "groupRules.maxValue.error.zero": {
-      "comment": "Error below the maximum value when it is zero.",
+      "comment": "Error below the minimum or maximum gift value when it is zero.",
       "extractionState": "manual",
       "localizations": {
         "pt-BR": {
@@ -1177,6 +1237,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sem limite"
+          }
+        }
+      }
+    },
+    "groupRules.minValue.error.aboveMax": {
+      "comment": "Error below the minimum gift value field when it is higher than the maximum.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O valor mínimo não pode ser maior que o máximo."
+          }
+        }
+      }
+    },
+    "groupRules.minValue.label": {
+      "comment": "Title of the minimum gift value field.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor mínimo"
+          }
+        }
+      }
+    },
+    "groupRules.minValue.placeholder": {
+      "comment": "Placeholder of the minimum gift value field, which is optional.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem mínimo"
           }
         }
       }
@@ -1272,7 +1368,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ex.: valor mínimo, tema, horário"
+            "value": "Ex.: tema, horário"
           }
         }
       }
@@ -1889,6 +1985,18 @@
         }
       }
     },
+    "myWishes.intro.withGiftValue": {
+      "comment": "Text at the top of the person's own suggestions when the group has a gift value. %@ is a phrase such as \"até R$ 100,00\" or \"de R$ 50,00 a R$ 100,00\".",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quem tirar você verá estas sugestões. Valor do presente: %@."
+          }
+        }
+      }
+    },
     "myWishes.limitReached": {
       "comment": "Shown instead of the add button when the limit is reached. Argument: the maximum number of suggestions.",
       "extractionState": "manual",
@@ -2454,13 +2562,13 @@
       }
     },
     "reveal.rulesSummary.both": {
-      "comment": "Rules line below the drawn name. %1$@ is the formatted maximum value; %2$@ is the event date, such as \"20/12\".",
+      "comment": "Rules line below the drawn name. %1$@ is the gift value phrase, such as \"até R$ 100,00\"; %2$@ is the event date, such as \"20/12\".",
       "extractionState": "manual",
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Até %1$@ · troca em %2$@"
+            "value": "Valor: %1$@ · troca em %2$@"
           }
         }
       }
@@ -2473,18 +2581,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Troca em %@"
-          }
-        }
-      }
-    },
-    "reveal.rulesSummary.maxValue": {
-      "comment": "Rules line below the drawn name when only the maximum value is set. %@ is the formatted amount, such as \"R$ 100,00\".",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Até %@"
           }
         }
       }

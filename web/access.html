@@ -95,6 +95,7 @@
       <header class="page-header">
         <h1 id="members-title" tabindex="-1" data-i18n="groupAccess.section.memberWishes"></h1>
         <p class="secondary" data-i18n="groupAccess.memberWishes.footer"></p>
+        <p id="members-gift-value" class="secondary" hidden></p>
       </header>
       <ul id="members-list" class="card member-list"></ul>
     </section>
@@ -122,7 +123,7 @@
       <button id="wishes-back" type="button" class="back-link" data-i18n="common.action.back"></button>
       <header class="page-header">
         <h1 id="wishes-title" tabindex="-1" data-i18n="myWishes.title"></h1>
-        <p class="secondary" data-i18n="myWishes.intro"></p>
+        <p class="secondary my-wishes-intro" data-i18n="myWishes.intro"></p>
       </header>
 
       <p id="wishes-loading" class="loading" role="status" hidden><span data-i18n="page.loading"></span></p>
@@ -136,7 +137,7 @@
       <div id="wishes-empty" class="card empty-state" hidden>
         <img class="mascot mascot-small" src="/images/mascot/thinking.webp" alt="" width="120" height="120">
         <p class="state-title" data-i18n="myWishes.empty"></p>
-        <p class="secondary" data-i18n="myWishes.intro"></p>
+        <p class="secondary my-wishes-intro" data-i18n="myWishes.intro"></p>
       </div>
       <p id="wishes-limit" class="notice" hidden></p>
       <p id="wishes-feedback" class="feedback" role="alert"></p>

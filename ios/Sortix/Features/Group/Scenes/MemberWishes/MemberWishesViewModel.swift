@@ -29,11 +29,14 @@ final class MemberWishesViewModel {
     private let wishService: any WishServiceProtocol
     private let crashReporter: any CrashReporterProtocol
 
-    /// - Parameter isOrganizer: The link owner organizes the group, so they can remove suggestions.
+    /// - Parameters:
+    ///   - isOrganizer: The link owner organizes the group, so they can remove suggestions.
+    ///   - giftValue: The group's gift value, shown next to the suggestions.
     init(
         member: GroupAccess.Member,
         groupID: GroupID,
         isOrganizer: Bool,
+        giftValue: GiftValueRange?,
         wishService: any WishServiceProtocol,
         crashReporter: any CrashReporterProtocol
     ) {
@@ -43,6 +46,7 @@ final class MemberWishesViewModel {
         self.crashReporter = crashReporter
         state.memberName = member.name
         state.canRemoveWishes = isOrganizer
+        state.giftValue = giftValue
     }
 
     deinit {

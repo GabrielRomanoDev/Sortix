@@ -55,7 +55,10 @@ final class GroupRulesViewController: UIViewController {
             self?.viewModel.didChangeName(text)
         }
         rulesView.nameRow.onReturn = { [weak self] in
-            self?.rulesView.maxGiftValueRow.textField.becomeFirstResponder()
+            self?.rulesView.minGiftValueRow.textField.becomeFirstResponder()
+        }
+        rulesView.minGiftValueRow.onAmountChange = { [weak self] amountMinor in
+            self?.viewModel.didChangeMinGiftValue(amountMinor)
         }
         rulesView.maxGiftValueRow.onAmountChange = { [weak self] amountMinor in
             self?.viewModel.didChangeMaxGiftValue(amountMinor)
@@ -78,9 +81,13 @@ final class GroupRulesViewController: UIViewController {
 
     private func render(_ state: GroupRulesState) {
         rulesView.nameRow.configure(text: state.name, errorMessage: nameMessage(for: state.nameError))
+        rulesView.minGiftValueRow.configure(
+            amountMinor: state.minGiftValue?.amountMinor,
+            errorMessage: giftValueMessage(for: state.minGiftValueError, value: state.minGiftValue)
+        )
         rulesView.maxGiftValueRow.configure(
             amountMinor: state.maxGiftValue?.amountMinor,
-            errorMessage: maxGiftValueMessage(for: state)
+            errorMessage: giftValueMessage(for: state.maxGiftValueError, value: state.maxGiftValue)
         )
         renderEventDate(state)
         rulesView.locationRow.configure(text: state.location, errorMessage: tooLongMessage(for: state.locationError))
@@ -111,14 +118,17 @@ final class GroupRulesViewController: UIViewController {
         return tooLongMessage(for: error)
     }
 
-    private func maxGiftValueMessage(for state: GroupRulesState) -> String? {
-        guard state.maxGiftValueError != nil, let value = state.maxGiftValue else { return nil }
+    /// The minimum and the maximum share the zero and limit messages.
+    private func giftValueMessage(for error: ValidationError?, value: Money?) -> String? {
+        guard let error, let value else { return nil }
+        if error == .aboveMaximum {
+            return String(localized: .groupRulesMinValueErrorAboveMax)
+        }
         if value.amountMinor <= 0 {
             return String(localized: .groupRulesMaxValueErrorZero)
         }
         let limit = Money(amountMinor: FieldLimits.maxGiftValueMinor, currencyCode: value.currencyCode)
-        let formattedLimit = limit.amount.formatted(.currency(code: limit.currencyCode).locale(viewModel.locale))
-        return String(localized: .groupRulesMaxValueErrorTooHigh(formattedLimit))
+        return String(localized: .groupRulesMaxValueErrorTooHigh(limit.formatted(locale: viewModel.locale)))
     }
 
     private func eventDateMessage(for error: ValidationError?) -> String? {
@@ -140,6 +150,7 @@ final class GroupRulesViewController: UIViewController {
     private func announceNewError(in state: GroupRulesState) {
         let rows: [(error: ValidationError?, previous: ValidationError?, view: UIView)] = [
             (state.nameError, renderedState?.nameError, rulesView.nameRow),
+            (state.minGiftValueError, renderedState?.minGiftValueError, rulesView.minGiftValueRow),
             (state.maxGiftValueError, renderedState?.maxGiftValueError, rulesView.maxGiftValueRow),
             (state.locationError, renderedState?.locationError, rulesView.locationRow),
             (state.notesError, renderedState?.notesError, rulesView.notesRow)

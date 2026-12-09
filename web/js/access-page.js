@@ -1,6 +1,6 @@
 import { addWish, loadMemberWishes, loadMyWishes, removeWish, reveal, resolveLink, updateWish } from "./data.js";
 import { Reason } from "./errors.js";
-import { formatDate, formatDateTime, formatMoney, loadMessages, t } from "./i18n.js";
+import { formatDate, formatDateTime, formatGiftValue, loadMessages, t } from "./i18n.js";
 import { LIMITS } from "./limits.js";
 import { applyStaticTexts, avatar, byId, element, initial, wishCard } from "./render.js";
 import { reportHref } from "./report.js";
@@ -85,6 +85,7 @@ function renderAccess(link) {
   document.title = `${link.groupName} · Sortix`;
   byId("group-name").textContent = link.groupName;
   renderDetails(link.rules);
+  renderGiftValue(link.rules);
 
   byId("owner-initial").textContent = initial(link.participantName);
   byId("reveal-owner").textContent = t("groupAccess.reveal.owner", { name: link.participantName });
@@ -112,6 +113,21 @@ function renderDetails(rules) {
   byId("group-notes").textContent = notes;
   byId("group-notes").hidden = !notes;
   byId("group-notes-divider").hidden = !notes;
+}
+
+/**
+ * The access screen leaves the gift value out, so the suggestion screens show it: it guides what
+ * people suggest and what the others buy.
+ */
+function renderGiftValue(rules) {
+  const giftValue = formatGiftValue(rules);
+  const intro = giftValue ? t("myWishes.introWithGiftValue", { value: giftValue }) : t("myWishes.intro");
+  document.querySelectorAll(".my-wishes-intro").forEach((paragraph) => {
+    paragraph.textContent = intro;
+  });
+  const membersLine = byId("members-gift-value");
+  membersLine.textContent = giftValue ? t("giftValue.summary", { value: giftValue }) : "";
+  membersLine.hidden = !giftValue;
 }
 
 // MARK: - Own suggestions summary
@@ -244,15 +260,15 @@ function renderReveal(result) {
   byId("receiver-wishes-empty").hidden = result.wishes.length > 0;
 }
 
-/** "Até R$ 100,00 · troca em 20/12", with only the filled-in rules. */
+/** "Valor: até R$ 100,00 · troca em 20/12", with only the filled-in rules. */
 function rulesSummary(rules) {
-  const value = rules.maxGiftValue ? formatMoney(rules.maxGiftValue) : null;
+  const value = formatGiftValue(rules);
   const date = rules.eventDate ? formatDate(rules.eventDate, { day: "2-digit", month: "2-digit" }) : null;
   if (value && date) {
     return t("reveal.rulesSummary.both", { value, date });
   }
   if (value) {
-    return t("reveal.rulesSummary.maxValue", { value });
+    return t("giftValue.summary", { value });
   }
   return date ? t("reveal.rulesSummary.eventDate", { date }) : null;
 }

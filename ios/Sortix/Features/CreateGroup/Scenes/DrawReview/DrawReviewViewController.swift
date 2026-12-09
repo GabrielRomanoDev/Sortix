@@ -136,6 +136,7 @@ final class DrawReviewViewController: UIViewController {
 
     private func label(for kind: DrawReviewState.RuleItem.Kind) -> String {
         switch kind {
+        case .minGiftValue: String(localized: .groupRulesMinValue)
         case .maxGiftValue: String(localized: .groupRulesMaxValue)
         case .eventDate: String(localized: .groupRulesEventDate)
         case .location: String(localized: .groupRulesLocation)

@@ -59,6 +59,12 @@
       }
     }
   },
+  "giftValue": {
+    "upTo": "até {value}",
+    "from": "a partir de {value}",
+    "between": "de {min} a {max}",
+    "summary": "Valor: {value}"
+  },
   "groupRules": {
     "eventDate": {
       "label": "Data"
@@ -70,9 +76,8 @@
   "reveal": {
     "youDrew": "Você tirou",
     "rulesSummary": {
-      "maxValue": "Até {value}",
       "eventDate": "Troca em {date}",
-      "both": "Até {value} · troca em {date}"
+      "both": "Valor: {value} · troca em {date}"
     },
     "section": {
       "wishes": "Sugestões de {name}"
@@ -95,6 +100,7 @@
   "myWishes": {
     "title": "Minhas sugestões",
     "intro": "Quem tirar você verá estas sugestões.",
+    "introWithGiftValue": "Quem tirar você verá estas sugestões. Valor do presente: {value}.",
     "empty": "O que você quer ganhar?",
     "limitReached": {
       "one": "Você já tem {count} sugestão. Para incluir outra, edite ou remova uma.",
