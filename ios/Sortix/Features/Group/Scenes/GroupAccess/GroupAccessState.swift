@@ -27,6 +27,9 @@ struct GroupAccessState: Equatable {
     var location: String?
     /// Formatted with the screen's locale, such as "20 de dez. de 2026". `nil` when not set.
     var eventDate: String?
+    /// `nil` when the group has neither a minimum nor a maximum. Also passed on to the other
+    /// participants' suggestions.
+    var giftValue: GiftValueRange?
     var notes: String?
     /// `nil` while the owner has not revealed.
     var firstReveal: FirstReveal?

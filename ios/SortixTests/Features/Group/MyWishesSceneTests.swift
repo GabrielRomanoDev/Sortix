@@ -21,10 +21,9 @@ struct MyWishesSceneTests {
 
     private func makeViewModel(
         service: MockWishService,
-        giftValue: GiftValueRange? = nil,
         crashReporter: MockCrashReporter = MockCrashReporter()
     ) -> MyWishesViewModel {
-        MyWishesViewModel(token: token, giftValue: giftValue, wishService: service, crashReporter: crashReporter)
+        MyWishesViewModel(token: token, wishService: service, crashReporter: crashReporter)
     }
 
     private func load(_ viewModel: MyWishesViewModel) async {
@@ -35,22 +34,6 @@ struct MyWishesSceneTests {
     @Test func sceneIsReleased() {
         expectDeallocation {
             let viewModel = makeViewModel(service: MockWishService())
-            let viewController = MyWishesViewController(viewModel: viewModel)
-            viewController.loadViewIfNeeded()
-            return [viewController, viewModel]
-        }
-    }
-
-    @Test func showsTheGroupGiftValue() {
-        let giftValue = GiftValueRange.between(min: "R$ 50,00", max: "R$ 100,00")
-        let viewModel = makeViewModel(service: MockWishService(), giftValue: giftValue)
-
-        #expect(viewModel.state.giftValue == giftValue)
-    }
-
-    @Test func sceneWithAGiftValueIsReleased() {
-        expectDeallocation {
-            let viewModel = makeViewModel(service: MockWishService(), giftValue: .upTo("R$ 100,00"))
             let viewController = MyWishesViewController(viewModel: viewModel)
             viewController.loadViewIfNeeded()
             return [viewController, viewModel]

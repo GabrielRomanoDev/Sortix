@@ -494,31 +494,19 @@
       }
     },
     "giftValue.between": {
-      "comment": "Group gift value with a minimum and a maximum, used inside a sentence (lowercase). %1$@ is the minimum and %2$@ the maximum, such as \"R$ 50,00\".",
+      "comment": "Group gift value with a minimum and a maximum. %1$@ is the minimum and %2$@ the maximum, such as \"R$ 100,00\". Shown after a banknote symbol.",
       "extractionState": "manual",
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "de %1$@ a %2$@"
+            "value": "Entre: %1$@ e %2$@"
           }
         }
       }
     },
-    "giftValue.from": {
-      "comment": "Group gift value with only a minimum, used inside a sentence (lowercase). %@ is a formatted amount, such as \"R$ 100,00\".",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "a partir de %@"
-          }
-        }
-      }
-    },
-    "giftValue.summary": {
-      "comment": "Short line with the group's gift value, below the drawn name and next to someone's suggestions. %@ is a phrase such as \"até R$ 100,00\" or \"de R$ 50,00 a R$ 100,00\".",
+    "giftValue.exact": {
+      "comment": "Group gift value when the minimum and the maximum are the same amount. %@ is a formatted amount, such as \"R$ 200,00\". Shown after a banknote symbol.",
       "extractionState": "manual",
       "localizations": {
         "pt-BR": {
@@ -529,14 +517,26 @@
         }
       }
     },
-    "giftValue.upTo": {
-      "comment": "Group gift value with only a maximum, used inside a sentence (lowercase). %@ is a formatted amount, such as \"R$ 100,00\".",
+    "giftValue.maximum": {
+      "comment": "Group gift value with only a maximum. %@ is a formatted amount, such as \"R$ 200,00\". Shown after a banknote symbol.",
       "extractionState": "manual",
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "até %@"
+            "value": "Até: %@"
+          }
+        }
+      }
+    },
+    "giftValue.minimum": {
+      "comment": "Group gift value with only a minimum. %@ is a formatted amount, such as \"R$ 200,00\". Shown after a banknote symbol.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mínimo: %@"
           }
         }
       }
@@ -549,6 +549,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Data"
+          }
+        }
+      }
+    },
+    "group.rules.giftValue": {
+      "comment": "Accessibility label of the group's gift value on the access screen card.",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor do presente"
           }
         }
       }
@@ -1985,18 +1997,6 @@
         }
       }
     },
-    "myWishes.intro.withGiftValue": {
-      "comment": "Text at the top of the person's own suggestions when the group has a gift value. %@ is a phrase such as \"até R$ 100,00\" or \"de R$ 50,00 a R$ 100,00\".",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quem tirar você verá estas sugestões. Valor do presente: %@."
-          }
-        }
-      }
-    },
     "myWishes.limitReached": {
       "comment": "Shown instead of the add button when the limit is reached. Argument: the maximum number of suggestions.",
       "extractionState": "manual",
@@ -2561,30 +2561,6 @@
         }
       }
     },
-    "reveal.rulesSummary.both": {
-      "comment": "Rules line below the drawn name. %1$@ is the gift value phrase, such as \"até R$ 100,00\"; %2$@ is the event date, such as \"20/12\".",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Valor: %1$@ · troca em %2$@"
-          }
-        }
-      }
-    },
-    "reveal.rulesSummary.eventDate": {
-      "comment": "Rules line below the drawn name when only the event date is set. %@ is the date, such as \"20/12\".",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Troca em %@"
-          }
-        }
-      }
-    },
     "reveal.section.wishes": {
       "comment": "Title above the drawn person's suggestions. %@ is the drawn person's name.",
       "extractionState": "manual",
@@ -2592,7 +2568,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sugestões de %@"
+            "value": "Sugestões de presente de %@"
           }
         }
       }

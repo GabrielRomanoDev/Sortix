@@ -31,6 +31,7 @@ enum IconToken: String, CaseIterable {
     case shareMessage = "text.bubble"
     case location = "mappin.and.ellipse"
     case calendar = "calendar"
+    case giftValue = "banknote"
 
     /// The symbol image, or `nil` if the symbol does not exist on the running iOS version.
     var image: UIImage? {

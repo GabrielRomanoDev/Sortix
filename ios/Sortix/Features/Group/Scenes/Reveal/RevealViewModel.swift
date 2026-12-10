@@ -25,20 +25,17 @@ final class RevealViewModel {
     private var groupID: GroupID?
     private let accessService: any AccessServiceProtocol
     private let crashReporter: any CrashReporterProtocol
-    private let calendar: Calendar
     private let locale: Locale
 
     init(
         token: AccessToken,
         accessService: any AccessServiceProtocol,
         crashReporter: any CrashReporterProtocol,
-        calendar: Calendar,
         locale: Locale
     ) {
         self.token = token
         self.accessService = accessService
         self.crashReporter = crashReporter
-        self.calendar = calendar
         self.locale = locale
     }
 
@@ -98,7 +95,7 @@ final class RevealViewModel {
         state.isRefreshing = false
         groupID = result.groupID
         state.receiverName = result.receiverName
-        state.rulesSummary = rulesSummary(for: result.rules)
+        state.giftValue = GiftValueRange(rules: result.rules, locale: locale)
         state.wishes = result.wishes.map(WishItem.init)
         updateState(state)
     }
@@ -124,26 +121,6 @@ final class RevealViewModel {
             }
         }
         updateState(state)
-    }
-
-    // MARK: - Content
-
-    private func rulesSummary(for rules: GroupRules) -> RevealState.RulesSummary? {
-        let giftValue = GiftValueRange(rules: rules, locale: locale)
-        let style = Date.FormatStyle(locale: locale, calendar: calendar, timeZone: calendar.timeZone)
-            .day(.twoDigits)
-            .month(.twoDigits)
-        let eventDate = rules.eventDate?.date(in: calendar)?.formatted(style)
-        switch (giftValue, eventDate) {
-        case let (giftValue?, eventDate?):
-            return .both(giftValue: giftValue, eventDate: eventDate)
-        case let (giftValue?, nil):
-            return .giftValue(giftValue)
-        case let (nil, eventDate?):
-            return .eventDate(eventDate)
-        case (nil, nil):
-            return nil
-        }
     }
 
     private func updateState(_ newState: RevealState) {

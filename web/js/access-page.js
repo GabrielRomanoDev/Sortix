@@ -115,19 +115,17 @@ function renderDetails(rules) {
   byId("group-notes-divider").hidden = !notes;
 }
 
-/**
- * The access screen leaves the gift value out, so the suggestion screens show it: it guides what
- * people suggest and what the others buy.
- */
+/** The gift value on the group card and next to the other participants' suggestions. */
 function renderGiftValue(rules) {
   const giftValue = formatGiftValue(rules);
-  const intro = giftValue ? t("myWishes.introWithGiftValue", { value: giftValue }) : t("myWishes.intro");
-  document.querySelectorAll(".my-wishes-intro").forEach((paragraph) => {
-    paragraph.textContent = intro;
-  });
-  const membersLine = byId("members-gift-value");
-  membersLine.textContent = giftValue ? t("giftValue.summary", { value: giftValue }) : "";
-  membersLine.hidden = !giftValue;
+  showGiftValue("group-gift-value", giftValue);
+  showGiftValue("members-gift-value", giftValue);
+}
+
+/** Fills a banknote line (`<id>-text`) and hides it when the group has no gift value. */
+function showGiftValue(id, giftValue) {
+  byId(`${id}-text`).textContent = giftValue ?? "";
+  byId(id).hidden = !giftValue;
 }
 
 // MARK: - Own suggestions summary
@@ -237,13 +235,8 @@ async function openReveal() {
 
 function renderReveal(result) {
   byId("receiver-name").textContent = result.receiverName;
-
-  const summary = rulesSummary(result.rules);
-  const rulesLine = byId("reveal-rules");
-  rulesLine.textContent = summary ?? "";
-  rulesLine.hidden = !summary;
-
   byId("receiver-wishes-title").textContent = t("reveal.section.wishes", { name: result.receiverName });
+  showGiftValue("receiver-gift-value", formatGiftValue(result.rules));
 
   const list = byId("receiver-wishes");
   list.replaceChildren(...result.wishes.map((wish) => {
@@ -260,18 +253,6 @@ function renderReveal(result) {
   byId("receiver-wishes-empty").hidden = result.wishes.length > 0;
 }
 
-/** "Valor: até R$ 100,00 · troca em 20/12", with only the filled-in rules. */
-function rulesSummary(rules) {
-  const value = formatGiftValue(rules);
-  const date = rules.eventDate ? formatDate(rules.eventDate, { day: "2-digit", month: "2-digit" }) : null;
-  if (value && date) {
-    return t("reveal.rulesSummary.both", { value, date });
-  }
-  if (value) {
-    return t("giftValue.summary", { value });
-  }
-  return date ? t("reveal.rulesSummary.eventDate", { date }) : null;
-}
 
 // MARK: - Start
 

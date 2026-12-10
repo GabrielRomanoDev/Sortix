@@ -89,12 +89,12 @@ final class RevealViewController: UIViewController {
         revealView.headerView.configure(
             youDrew: String(localized: .revealYouDrew),
             name: state.receiverName,
-            summary: state.rulesSummary.map(summaryText(for:)),
             accessibilitySummary: String(localized: .revealAccessibilitySummary(state.receiverName))
         )
         revealView.sectionHeader.configure(
             title: String(localized: .revealSectionWishes(state.receiverName)),
-            detail: nil
+            detail: state.giftValue?.text,
+            detailIcon: .giftValue
         )
         if state.wishes.isEmpty {
             revealView.setCards([
@@ -107,17 +107,6 @@ final class RevealViewController: UIViewController {
             revealView.setCards(state.wishes.map(makeCard(for:)))
         }
         UIAccessibility.post(notification: .layoutChanged, argument: revealView.headerView)
-    }
-
-    private func summaryText(for summary: RevealState.RulesSummary) -> String {
-        switch summary {
-        case .giftValue(let giftValue):
-            String(localized: .giftValueSummary(giftValue.text))
-        case .eventDate(let date):
-            String(localized: .revealRulesSummaryEventDate(date))
-        case .both(let giftValue, let date):
-            String(localized: .revealRulesSummaryBoth(giftValue.text, date))
-        }
     }
 
     private func makeCard(for wish: WishItem) -> UIView {

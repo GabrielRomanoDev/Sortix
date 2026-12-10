@@ -68,13 +68,13 @@ describe("formatGiftValue", () => {
   const format = (rules) => formatGiftValue(rules)?.replace(/\s/g, " ");
 
   test("shows only the filled-in values", () => {
-    expect(format({ maxGiftValue: money(10000) })).toBe("até R$ 100,00");
-    expect(format({ minGiftValue: money(5000) })).toBe("a partir de R$ 50,00");
-    expect(format({ minGiftValue: money(5000), maxGiftValue: money(10000) })).toBe("de R$ 50,00 a R$ 100,00");
+    expect(format({ maxGiftValue: money(20000) })).toBe("Até: R$ 200,00");
+    expect(format({ minGiftValue: money(10000) })).toBe("Mínimo: R$ 100,00");
+    expect(format({ minGiftValue: money(10000), maxGiftValue: money(20000) })).toBe("Entre: R$ 100,00 e R$ 200,00");
   });
 
   test("shows a single amount when the minimum and the maximum match", () => {
-    expect(format({ minGiftValue: money(8000), maxGiftValue: money(8000) })).toBe("R$ 80,00");
+    expect(format({ minGiftValue: money(8000), maxGiftValue: money(8000) })).toBe("Valor: R$ 80,00");
   });
 
   test("returns null without a gift value", () => {

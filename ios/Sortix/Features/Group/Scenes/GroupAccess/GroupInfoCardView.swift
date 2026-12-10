@@ -1,7 +1,8 @@
 import UIKit
 
-/// The card at the top of the access screen: the group name, the location and the date, and the
-/// organizer's notes below a hairline. Only the details the organizer filled in are shown.
+/// The card at the top of the access screen: the group name, the location and the date, the gift
+/// value, and the organizer's notes below a hairline, always last. Only the details the organizer
+/// filled in are shown.
 ///
 /// Location and date share one line, location on the leading side and date on the trailing side,
 /// while both fit. When they do not, at larger text sizes or with a long location, each one takes
@@ -10,6 +11,8 @@ final class GroupInfoCardView: UIView {
     private let titleLabel = UILabel()
     private let locationItem = IconLabelView(icon: .location)
     private let dateItem = IconLabelView(icon: .calendar)
+    /// On its own line below location and date: "Entre: R$ 100,00 e R$ 200,00" does not fit beside them.
+    private let giftValueItem = IconLabelView(icon: .giftValue)
     private let detailsStack = UIStackView()
     private let divider = UIView()
     private let notesLabel = UILabel()
@@ -32,12 +35,14 @@ final class GroupInfoCardView: UIView {
     /// - Parameters:
     ///   - location: Hidden when `nil`.
     ///   - date: Already formatted, such as "20 de dez. de 2026". Hidden when `nil`.
+    ///   - giftValue: Such as "Até: R$ 200,00". Hidden when `nil`.
     ///   - notes: Hidden, with the hairline above it, when `nil`.
-    func configure(title: String, location: String?, date: String?, notes: String?) {
+    func configure(title: String, location: String?, date: String?, giftValue: String?, notes: String?) {
         titleLabel.text = title
         locationItem.configure(label: String(localized: .groupRulesLocation), value: location)
         dateItem.configure(label: String(localized: .groupRulesEventDate), value: date)
         detailsStack.isHidden = location == nil && date == nil
+        giftValueItem.configure(label: String(localized: .groupRulesGiftValue), value: giftValue)
         notesLabel.text = notes
         notesLabel.isHidden = notes == nil
         divider.isHidden = notes == nil
@@ -92,7 +97,7 @@ final class GroupInfoCardView: UIView {
         detailsStack.alignment = .leading
         detailsStack.spacing = SpacingToken.small
 
-        let stack = UIStackView(arrangedSubviews: [titleLabel, detailsStack, divider, notesLabel])
+        let stack = UIStackView(arrangedSubviews: [titleLabel, detailsStack, giftValueItem, divider, notesLabel])
         stack.axis = .vertical
         stack.spacing = SpacingToken.small
         addSubviewsForAutoLayout(stack)

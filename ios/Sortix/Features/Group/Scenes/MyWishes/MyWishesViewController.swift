@@ -80,9 +80,9 @@ final class MyWishesViewController: UIViewController {
         }
         let headerRegistration = UICollectionView.SupplementaryRegistration<UICollectionViewListCell>(
             elementKind: UICollectionView.elementKindSectionHeader
-        ) { [weak self] header, _, _ in
+        ) { header, _, _ in
             var content = UIListContentConfiguration.groupedHeader()
-            content.text = self?.introText()
+            content.text = String(localized: .myWishesIntro)
             content.textProperties.font = TypographyToken.subheadline
             content.textProperties.color = ColorToken.textSecondary
             header.contentConfiguration = content
@@ -96,12 +96,6 @@ final class MyWishesViewController: UIViewController {
             collectionView.dequeueConfiguredReusableSupplementary(using: headerRegistration, for: indexPath)
         }
         return dataSource
-    }
-
-    /// The intro, with the group's gift value when there is one.
-    private func introText() -> String {
-        guard let giftValue = renderedState.giftValue else { return String(localized: .myWishesIntro) }
-        return String(localized: .myWishesIntroWithGiftValue(giftValue.text))
     }
 
     private func configure(_ cell: WishCardCell, for id: WishID) {
@@ -224,7 +218,7 @@ final class MyWishesViewController: UIViewController {
     private func makeEmptyConfiguration() -> UIContentUnavailableConfiguration {
         var configuration = UIContentUnavailableConfiguration.mascot(.thinking)
         configuration.text = String(localized: .myWishesEmpty)
-        configuration.secondaryText = introText()
+        configuration.secondaryText = String(localized: .myWishesIntro)
         var button = UIButton.Configuration.filled()
         button.title = String(localized: .myWishesButtonAdd)
         button.image = IconToken.add.image

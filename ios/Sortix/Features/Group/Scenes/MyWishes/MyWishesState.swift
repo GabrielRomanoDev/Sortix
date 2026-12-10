@@ -12,8 +12,6 @@ struct MyWishesState: Equatable {
 
     var phase: Phase = .loading
     var wishes: [WishItem] = []
-    /// `nil` when the group has no gift value.
-    var giftValue: GiftValueRange?
     /// A removal that failed, shown as an alert until it is dismissed.
     var removalError: ServiceError?
 

@@ -85,7 +85,6 @@ final class GroupCoordinator: Coordinator {
             token: token,
             accessService: dependencies.accessService,
             crashReporter: dependencies.crashReporter,
-            calendar: .autoupdatingCurrent,
             locale: dependencies.locale
         )
         viewModel.onNavigation = { [weak self] navigation in
@@ -106,10 +105,9 @@ final class GroupCoordinator: Coordinator {
         return RecoveryViewController(viewModel: viewModel)
     }
 
-    private func makeMyWishesScene(for token: AccessToken, giftValue: GiftValueRange?) -> UIViewController {
+    private func makeMyWishesScene(for token: AccessToken) -> UIViewController {
         let viewModel = MyWishesViewModel(
             token: token,
-            giftValue: giftValue,
             wishService: dependencies.wishService,
             crashReporter: dependencies.crashReporter
         )
@@ -230,8 +228,8 @@ final class GroupCoordinator: Coordinator {
         switch navigation {
         case .reveal(let token):
             router.push(makeRevealScene(for: token), animated: true, onPop: nil)
-        case .myWishes(let token, let giftValue):
-            router.push(makeMyWishesScene(for: token, giftValue: giftValue), animated: true, onPop: nil)
+        case .myWishes(let token):
+            router.push(makeMyWishesScene(for: token), animated: true, onPop: nil)
         case .groupMembers(let members, let groupID, let isOrganizer, let giftValue):
             let scene = makeGroupMembersScene(
                 for: members,

@@ -1,13 +1,12 @@
 import UIKit
 
-/// The blue top of the reveal: "VOCÊ TIROU", the drawn name in large type and the rules line.
+/// The blue top of the reveal: "VOCÊ TIROU" and the drawn name in large type.
 /// It runs under the navigation bar to the top of the screen, with rounded bottom corners.
 ///
 /// VoiceOver reads it as one element, "Você tirou Carla", the first on the screen.
 final class RevealHeaderView: UIView {
     private let youDrewLabel = UILabel()
     private let nameLabel = UILabel()
-    private let summaryLabel = UILabel()
     private let contentStack = UIStackView()
 
     override init(frame: CGRect) {
@@ -24,16 +23,11 @@ final class RevealHeaderView: UIView {
         fatalError("init(coder:) is not supported; RevealHeaderView is built in code.")
     }
 
-    /// - Parameters:
-    ///   - accessibilitySummary: "Você tirou Carla".
-    ///   - summary: The rules line, or `nil` without rules to show.
-    func configure(youDrew: String, name: String, summary: String?, accessibilitySummary: String) {
+    /// - Parameter accessibilitySummary: "Você tirou Carla".
+    func configure(youDrew: String, name: String, accessibilitySummary: String) {
         youDrewLabel.text = youDrew.uppercased()
         nameLabel.text = name
-        summaryLabel.text = summary
-        summaryLabel.isHidden = summary == nil
         accessibilityLabel = accessibilitySummary
-        accessibilityValue = summary
     }
 
     /// Keeps the text below the navigation bar while the blue fills the space behind it.
@@ -55,9 +49,7 @@ final class RevealHeaderView: UIView {
         youDrewLabel.textColor = ColorToken.onAccentSecondary
         nameLabel.font = TypographyToken.revealName
         nameLabel.textColor = ColorToken.onAccent
-        summaryLabel.font = TypographyToken.subheadline
-        summaryLabel.textColor = ColorToken.onAccentSecondary
-        [youDrewLabel, nameLabel, summaryLabel].forEach { label in
+        [youDrewLabel, nameLabel].forEach { label in
             label.textAlignment = .center
             label.adjustsFontForContentSizeCategory = true
             label.numberOfLines = 0
@@ -65,7 +57,7 @@ final class RevealHeaderView: UIView {
     }
 
     private func setUpLayout() {
-        [youDrewLabel, nameLabel, summaryLabel].forEach { contentStack.addArrangedSubview($0) }
+        [youDrewLabel, nameLabel].forEach { contentStack.addArrangedSubview($0) }
         contentStack.axis = .vertical
         contentStack.alignment = .center
         contentStack.spacing = SpacingToken.xxSmall

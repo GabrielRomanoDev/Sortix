@@ -7,8 +7,8 @@ final class GroupAccessViewModel {
     enum Navigation {
         /// The reveal screen.
         case reveal(AccessToken)
-        /// The owner's own suggestions, with the group's gift value as a guide.
-        case myWishes(AccessToken, giftValue: GiftValueRange?)
+        /// The owner's own suggestions.
+        case myWishes(AccessToken)
         /// The other participants, each opening their suggestions (BR-57). The organizer can also
         /// remove suggestions there (BR-63).
         case groupMembers([GroupAccess.Member], groupID: GroupID, isOrganizer: Bool, giftValue: GiftValueRange?)
@@ -26,8 +26,6 @@ final class GroupAccessViewModel {
     private let token: AccessToken
     /// Known once the link is open.
     private var groupID: GroupID?
-    /// Known once the link is open. The suggestion screens show it, since the access screen does not.
-    private var giftValue: GiftValueRange?
     private let accessService: any AccessServiceProtocol
     private let wishService: any WishServiceProtocol
     private let crashReporter: any CrashReporterProtocol
@@ -78,7 +76,7 @@ final class GroupAccessViewModel {
 
     func didTapMyWishes() {
         guard state.phase == .loaded else { return }
-        onNavigation?(.myWishes(token, giftValue: giftValue))
+        onNavigation?(.myWishes(token))
     }
 
     func didTapMembers() {
@@ -87,7 +85,7 @@ final class GroupAccessViewModel {
             state.members,
             groupID: groupID,
             isOrganizer: state.isOrganizer,
-            giftValue: giftValue
+            giftValue: state.giftValue
         )
         onNavigation?(navigation)
     }
@@ -122,13 +120,13 @@ final class GroupAccessViewModel {
 
     private func didLoad(_ access: GroupAccess, myWishCount: Int?) {
         groupID = access.groupID
-        giftValue = GiftValueRange(rules: access.rules, locale: locale)
         state.phase = .loaded
         state.groupName = access.groupName
         state.ownerName = access.participantName
         state.isOrganizer = access.isOrganizer
         state.location = access.rules.location
         state.eventDate = access.rules.eventDate.flatMap(formattedEventDate(_:))
+        state.giftValue = GiftValueRange(rules: access.rules, locale: locale)
         state.notes = access.rules.notes
         state.firstReveal = access.revealedAt.map(firstReveal(at:))
         state.members = access.members

@@ -93,6 +93,7 @@ final class GroupAccessViewController: UIViewController {
             title: state.groupName,
             location: state.location,
             date: state.eventDate,
+            giftValue: state.giftValue?.text,
             notes: state.notes
         )
         accessView.ownerNoteLabel.text = String(localized: .groupAccessOwnerNotice(state.ownerName))

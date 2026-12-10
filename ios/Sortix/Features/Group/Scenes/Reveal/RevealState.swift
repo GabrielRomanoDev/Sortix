@@ -10,16 +10,10 @@ struct RevealState: Equatable {
         case failed(ServiceError)
     }
 
-    /// The short rules line below the name, such as "Valor: até R$ 100,00 · troca em 20/12".
-    enum RulesSummary: Equatable {
-        case giftValue(GiftValueRange)
-        case eventDate(String)
-        case both(giftValue: GiftValueRange, eventDate: String)
-    }
-
     var phase: Phase = .loading
     var receiverName = ""
-    var rulesSummary: RulesSummary?
+    /// Shown next to the suggestions title. `nil` when the group has no gift value.
+    var giftValue: GiftValueRange?
     var wishes: [WishItem] = []
     /// Pull to refresh is running; the content stays on screen.
     var isRefreshing = false

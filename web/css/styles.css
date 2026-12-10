@@ -406,6 +406,7 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   gap: 6px;
+  margin: 0;
   color: var(--text-secondary);
   font-size: 0.875rem;
   overflow-wrap: anywhere;
@@ -655,14 +656,18 @@ textarea:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.reveal-header-rules {
-  margin: 8px 0 0;
-  color: var(--on-accent-secondary);
-  font-size: 0.9375rem;
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0 4px 10px;
 }
 
-.section-heading {
-  margin: 0 4px 10px;
+.section-detail {
+  margin-left: auto;
+  text-align: right;
 }
 
 .section-heading h2 {
