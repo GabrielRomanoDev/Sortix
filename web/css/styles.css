@@ -55,8 +55,8 @@
     --on-accent: #000000;
     --on-accent-secondary: #0e1e4d;
     --warning: #f2c46d;
-    --warning-strong: #f7d88f;
-    --warning-soft: #3a2e0a;
+    --warning-strong: #5e4300;
+    --warning-soft: #f7d88f;
     --destructive: #ff6b6b;
     --shadow: none;
 
@@ -247,7 +247,7 @@ textarea:focus-visible {
 
 .icon-tile-warm {
   background: var(--warning-soft);
-  color: var(--warning);
+  color: var(--warning-strong);
 }
 
 .icon-tile svg {
@@ -483,7 +483,7 @@ textarea:focus-visible {
   padding: 3px 12px 3px 3px;
   border-radius: 999px;
   background: var(--surface);
-  color: var(--warning-strong);
+  color: var(--text);
   font-size: 0.8125rem;
   font-weight: 600;
   overflow-wrap: anywhere;
