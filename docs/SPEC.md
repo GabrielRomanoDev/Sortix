@@ -3533,7 +3533,7 @@ User-generated content (guideline 1.2):
 
 ### 17.8 Technical checklist before submission
 
-- [ ] Version `1.0` and build number incremented on every submission.
+- [ ] `MARKETING_VERSION` set to the release version (`1.0`, then `1.1`) and build number incremented on every submission of the same version.
 - [ ] Launch screen through the Info.plist `UILaunchScreen` key (no storyboard); references to `Main.storyboard` removed from Info.plist and from the target.
 - [ ] Crashlytics script phase uploading the dSYMs.
 - [ ] Universal Links tested on the production domain, with the AASA containing the correct `TEAM_ID`.
