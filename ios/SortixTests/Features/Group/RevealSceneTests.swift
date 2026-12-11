@@ -9,13 +9,15 @@ struct RevealSceneTests {
 
     private func makeViewModel(
         results: [Result<RevealResult, ServiceError>],
-        crashReporter: MockCrashReporter = MockCrashReporter()
+        crashReporter: MockCrashReporter = MockCrashReporter(),
+        settingsStore: MockSettingsStore = MockSettingsStore()
     ) -> (RevealViewModel, MockAccessService) {
         let accessService = MockAccessService(revealResults: results)
         let viewModel = RevealViewModel(
             token: token,
             accessService: accessService,
             crashReporter: crashReporter,
+            settingsStore: settingsStore,
             locale: Locale(identifier: "pt_BR")
         )
         return (viewModel, accessService)
@@ -176,5 +178,60 @@ struct RevealSceneTests {
         await load(viewModel)
 
         #expect(crashReporter.records.first?.context["operation"] == "reveal")
+    }
+
+    // MARK: - App review (BR-64)
+
+    @Test func firstRevealOnTheDeviceAsksForAReviewOnce() async {
+        let settingsStore = MockSettingsStore()
+        let (viewModel, _) = makeViewModel(
+            results: [.success(result()), .success(result())],
+            settingsStore: settingsStore
+        )
+        var reviewRequests = 0
+        viewModel.onNavigation = { navigation in
+            if case .requestAppReview = navigation {
+                reviewRequests += 1
+            }
+        }
+
+        await load(viewModel)
+        viewModel.didPullToRefresh()
+        await viewModel.loadingTask?.value
+
+        #expect(reviewRequests == 1)
+        #expect(settingsStore.hasRequestedAppReview)
+    }
+
+    @Test func revealDoesNotAskAgainWhenTheDeviceAlreadyAsked() async {
+        let settingsStore = MockSettingsStore()
+        settingsStore.hasRequestedAppReview = true
+        let (viewModel, _) = makeViewModel(results: [.success(result())], settingsStore: settingsStore)
+        var askedForReview = false
+        viewModel.onNavigation = { navigation in
+            if case .requestAppReview = navigation {
+                askedForReview = true
+            }
+        }
+
+        await load(viewModel)
+
+        #expect(!askedForReview)
+    }
+
+    @Test func failedRevealDoesNotAskForAReview() async {
+        let settingsStore = MockSettingsStore()
+        let (viewModel, _) = makeViewModel(results: [.failure(.network)], settingsStore: settingsStore)
+        var askedForReview = false
+        viewModel.onNavigation = { navigation in
+            if case .requestAppReview = navigation {
+                askedForReview = true
+            }
+        }
+
+        await load(viewModel)
+
+        #expect(!askedForReview)
+        #expect(!settingsStore.hasRequestedAppReview)
     }
 }

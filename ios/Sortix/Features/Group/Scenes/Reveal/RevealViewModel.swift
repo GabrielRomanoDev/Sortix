@@ -11,6 +11,8 @@ final class RevealViewModel {
         case openLink(URL)
         /// An email to support about an offensive suggestion (BR-62).
         case reportWish(WishReport)
+        /// The system's App Store rating prompt, asked once per device (BR-64).
+        case requestAppReview
     }
 
     var onStateChange: ((RevealState) -> Void)?
@@ -25,17 +27,20 @@ final class RevealViewModel {
     private var groupID: GroupID?
     private let accessService: any AccessServiceProtocol
     private let crashReporter: any CrashReporterProtocol
+    private let settingsStore: any LocalSettingsStoreProtocol
     private let locale: Locale
 
     init(
         token: AccessToken,
         accessService: any AccessServiceProtocol,
         crashReporter: any CrashReporterProtocol,
+        settingsStore: any LocalSettingsStoreProtocol,
         locale: Locale
     ) {
         self.token = token
         self.accessService = accessService
         self.crashReporter = crashReporter
+        self.settingsStore = settingsStore
         self.locale = locale
     }
 
@@ -98,6 +103,16 @@ final class RevealViewModel {
         state.giftValue = GiftValueRange(rules: result.rules, locale: locale)
         state.wishes = result.wishes.map(WishItem.init)
         updateState(state)
+        requestAppReviewIfNeeded()
+    }
+
+    /// Asks only once per device, right after the person sees who they drew (BR-64). The flag is
+    /// saved before asking because the system may decide not to show the prompt, and the app cannot
+    /// tell whether it did.
+    private func requestAppReviewIfNeeded() {
+        guard !settingsStore.hasRequestedAppReview else { return }
+        settingsStore.hasRequestedAppReview = true
+        onNavigation?(.requestAppReview)
     }
 
     private func handleError(_ error: ServiceError, isRefresh: Bool) {

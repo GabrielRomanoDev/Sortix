@@ -221,6 +221,7 @@ Size limits are centralized in `FieldLimits` (app) and `web/js/limits.js` (websi
 - **BR-57** Anyone with a link of the group sees everyone's suggestions, read only, in the "Sugestões dos outros participantes" card of the access screen (app and website). This lets someone help a person who cannot buy or choose a gift alone, such as an elderly relative. Suggestions never reveal who drew whom.
 - **BR-61** Suggestion texts (description, size, color and notes) with a word from the offensive word list are refused before saving, in the app and on the website, with "Este texto tem palavras impróprias. Escreva de outro jeito." The check is word by word after lowercasing and removing accents. The list lives in `OffensiveContentFilter` (app) and `web/js/offensive-words.js` (website), identical, and the cases in `shared/test-vectors/offensive-content.json` (App Store guideline 1.2).
 - **BR-62** Anyone can report someone else's suggestion: "Denunciar" (the options button of the card in the app, a link below the card on the website) opens an email to `sortixamigosecreto@gmail.com` with the person's name, the suggestion and the group ID filled in. It never carries a token. Reports are answered within 24 hours, as the terms of use promise. Without a mail app, the app opens the support page.
+- **BR-64** Right after the first successful reveal in the app on a device, the app asks for an App Store rating once, with the system prompt only (`AppStore.requestReview(in:)`) and no question of its own before it (App Store guideline 5.6.1). The flag `hasRequestedAppReview` in `LocalSettingsStore` is saved when the app asks, so it never asks again on that device, even if the system chose not to show the prompt. Devices that already had the app installed ask at their next reveal. Refreshing the reveal or a failed reveal never asks. The website never asks.
 - **BR-63** The organizer can remove someone else's suggestion from screen 8c ("Remover sugestão" in the card options, after confirmation). The rules accept it only from the organizer's device and only when exactly one suggestion goes away. Adding suggestions means accepting the terms of use (`/termos`), linked below the list on screen 8 and on the website.
 - **BR-58** A participant can open another participant's link (to help them reveal or add suggestions) and everything works normally. Only the organizer's device is blocked from other people's links (P3). In the app, the group list keeps the device's first link of the group.
 
@@ -399,7 +400,7 @@ sequenceDiagram
 1. On the access screen, the participant taps "Revelar quem você tirou".
 2. The `GroupCoordinator` pushes the reveal screen.
 3. The `RevealViewModel` calls `reveal(token:)` (section 13.3.3): a batch writes `revealedAt` on the link document and on the participant if it is still empty; then the app reads the assignment (drawn name) and that person's wish list.
-4. The screen shows "Você tirou" with the name highlighted and the suggestions in cards, or the default message if there are no suggestions yet.
+4. The screen shows "Você tirou" with the name highlighted and the suggestions in cards, or the default message if there are no suggestions yet. If the device never asked before, the system's App Store rating prompt is requested right away (BR-64).
 5. Pull to refresh reads the wish list again, without changing `revealedAt`.
 6. Back on the access screen, the text "Revelado pela primeira vez em…" appears and the button becomes "Ver quem você tirou".
 
@@ -1031,7 +1032,7 @@ There is no loading: the screen does not access the network.
 | `wish.color` | Cor: %@ |
 | `wish.link.accessibilityHint` | Abre o link da sugestão |
 
-**Navigation:** suggestion link → `SFSafariViewController`; Back → screen 6, which reads the link again so "Revelado pela primeira vez em…" shows.
+**Navigation:** suggestion link → `SFSafariViewController`; first reveal on the device → the system's App Store rating prompt, requested by the `GroupCoordinator` (BR-64); Back → screen 6, which reads the link again so "Revelado pela primeira vez em…" shows.
 
 **Accessibility:** "Você tirou Carla" read as a single element, the first on the screen, with the rules line as its value; the card texts are read in order; the link line with the `.link` trait and the hint above.
 
@@ -1494,6 +1495,7 @@ protocol LocalSettingsStoreProtocol: AnyObject {
     var lastOrganizerName: String? { get set }
     var hasSeenRestrictionsTip: Bool { get set }
     var shareMessageTemplate: String? { get set }
+    var hasRequestedAppReview: Bool { get set }
     func hasSeenRecoveryLink(for groupID: GroupID) -> Bool
     func markRecoveryLinkSeen(for groupID: GroupID)
     func whatsAppNumber(for participantID: ParticipantID) -> String?
@@ -3487,6 +3489,7 @@ Store-facing values (name, subtitle, keywords) are user-facing texts and stay in
 | 2.1 — Completeness | Reviewer unable to test the reveal | Notes with step-by-step instructions and a participant link from a demo group |
 | 1.2 — User-generated content | Texts and links visible to another person | Content is only seen inside a closed group created by someone the participants know; there is no public feed. Filter of offensive words (BR-61), "Denunciar" on every suggestion with answers within 24 hours (BR-62), organizer removal of a suggestion and group deletion (BR-63, BR-50), terms of use with zero tolerance accepted when adding suggestions (`/termos`), and published contact |
 | 5.1.1 — Privacy | Policy missing in the app or incomplete declarations | 17.4 |
+| 5.6.1 — App Store reviews | Custom rating prompt or a question that filters who rates | Only the system prompt, once per device after the first reveal, with no question of our own before it (BR-64) |
 | 4.2 — Minimum functionality | App seen as a website wrapper | Creation, draw, restrictions, contacts, sharing and Universal Links are native; the website only covers the participant side |
 
 ### 17.6 Review notes

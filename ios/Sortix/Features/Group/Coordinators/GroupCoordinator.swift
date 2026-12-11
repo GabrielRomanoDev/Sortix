@@ -1,4 +1,5 @@
 import SafariServices
+import StoreKit
 import UIKit
 
 /// The flow of one group, pushed on top of the group list so Back always leads to the list
@@ -85,6 +86,7 @@ final class GroupCoordinator: Coordinator {
             token: token,
             accessService: dependencies.accessService,
             crashReporter: dependencies.crashReporter,
+            settingsStore: dependencies.settingsStore,
             locale: dependencies.locale
         )
         viewModel.onNavigation = { [weak self] navigation in
@@ -268,6 +270,8 @@ final class GroupCoordinator: Coordinator {
             presentSafari(for: url)
         case .reportWish(let report):
             openReportEmail(for: report)
+        case .requestAppReview:
+            requestAppReview()
         }
     }
 
@@ -306,6 +310,13 @@ final class GroupCoordinator: Coordinator {
         let safari = SFSafariViewController(url: url)
         safari.preferredControlTintColor = ColorToken.accent
         router.present(safari, animated: true)
+    }
+
+    /// Only the system prompt, with no question of our own before it (App Store guideline 5.6.1).
+    /// The system decides whether it shows, at most three times a year.
+    private func requestAppReview() {
+        guard let windowScene = router.rootViewController.view.window?.windowScene else { return }
+        AppStore.requestReview(in: windowScene)
     }
 
     /// Opens the mail app with the report filled in (BR-62). Without a mail app, the support page

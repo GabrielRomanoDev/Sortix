@@ -2,8 +2,9 @@ import Foundation
 
 /// Stores the local preferences in `UserDefaults`.
 ///
-/// Only the organizer's own name, the share text template, group IDs, seen tips and the WhatsApp
-/// numbers of contacts picked by the organizer are kept here, never tokens (BR-55, BR-60).
+/// Only the organizer's own name, the share text template, group IDs, seen tips, whether a rating
+/// was requested and the WhatsApp numbers of contacts picked by the organizer are kept here, never
+/// tokens (BR-55, BR-60).
 @MainActor
 final class UserDefaultsSettingsStore: LocalSettingsStoreProtocol {
     private enum Key {
@@ -12,6 +13,7 @@ final class UserDefaultsSettingsStore: LocalSettingsStoreProtocol {
         static let hasSeenRestrictionsTip = "hasSeenRestrictionsTip"
         static let shareMessageTemplate = "shareMessageTemplate"
         static let whatsAppNumbers = "whatsAppNumbers"
+        static let hasRequestedAppReview = "hasRequestedAppReview"
     }
 
     private let defaults: UserDefaults
@@ -34,6 +36,11 @@ final class UserDefaultsSettingsStore: LocalSettingsStoreProtocol {
     var shareMessageTemplate: String? {
         get { defaults.string(forKey: Key.shareMessageTemplate) }
         set { defaults.set(newValue, forKey: Key.shareMessageTemplate) }
+    }
+
+    var hasRequestedAppReview: Bool {
+        get { defaults.bool(forKey: Key.hasRequestedAppReview) }
+        set { defaults.set(newValue, forKey: Key.hasRequestedAppReview) }
     }
 
     func hasSeenRecoveryLink(for groupID: GroupID) -> Bool {
