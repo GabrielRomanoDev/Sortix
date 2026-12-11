@@ -50,9 +50,8 @@ final class RevealViewController: UIViewController {
         let buttonColor = ColorToken.onAccent
         appearance.buttonAppearance.normal.titleTextAttributes = [.foregroundColor: buttonColor]
         appearance.backButtonAppearance.normal.titleTextAttributes = [.foregroundColor: buttonColor]
-        if let chevron = IconToken.back.image?.withTintColor(buttonColor, renderingMode: .alwaysOriginal) {
-            appearance.setBackIndicatorImage(chevron, transitionMaskImage: chevron)
-        }
+        let chevron = IconToken.back.image.withTintColor(buttonColor, renderingMode: .alwaysOriginal)
+        appearance.setBackIndicatorImage(chevron, transitionMaskImage: chevron)
         navigationItem.standardAppearance = appearance
         navigationItem.scrollEdgeAppearance = appearance
         navigationItem.compactAppearance = appearance
