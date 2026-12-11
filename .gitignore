@@ -71,3 +71,6 @@ node_modules/
 # Firebase emulator logs and local cache
 *-debug.log
 .firebase/
+
+# Firebase CLI cache (hosting deploy hashes)
+.firebase/
