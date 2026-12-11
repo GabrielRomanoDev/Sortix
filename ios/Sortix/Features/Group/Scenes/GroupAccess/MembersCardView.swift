@@ -45,7 +45,7 @@ final class MembersCardView: UIControl {
         iconTile.backgroundColor = ColorToken.warningSoft
         iconTile.layer.cornerRadius = RadiusToken.banner
         iconTile.layer.cornerCurve = .continuous
-        iconView.tintColor = ColorToken.warning
+        iconView.tintColor = ColorToken.warningStrong
         iconView.contentMode = .center
         iconView.preferredSymbolConfiguration = UIImage.SymbolConfiguration(textStyle: .title3)
         chevronView.tintColor = ColorToken.textTertiary

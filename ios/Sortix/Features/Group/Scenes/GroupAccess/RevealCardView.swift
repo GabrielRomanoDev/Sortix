@@ -74,6 +74,8 @@ final class RevealCardView: UIControl {
             label.adjustsFontForContentSizeCategory = true
             label.numberOfLines = 0
         }
+        
+        ownerLabel.textColor = ColorToken.textPrimary
     }
 
     private func setUpLayout() {
