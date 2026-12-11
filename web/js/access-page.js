@@ -1,6 +1,6 @@
 import { addWish, loadMemberWishes, loadMyWishes, removeWish, reveal, resolveLink, updateWish } from "./data.js";
 import { Reason } from "./errors.js";
-import { formatDate, formatDateTime, formatGiftValue, formatGiftValueInline, loadMessages, t } from "./i18n.js";
+import { formatDate, formatDateTime, formatGiftValue, formatGiftValueInline, loadMessages, t, tPlural } from "./i18n.js";
 import { LIMITS } from "./limits.js";
 import { applyStaticTexts, avatar, byId, element, initial, wishCard } from "./render.js";
 import { reportHref } from "./report.js";
@@ -169,6 +169,7 @@ function renderMembers(link) {
     .sort((first, second) => first.name.localeCompare(second.name, document.documentElement.lang));
   const list = byId("members-list");
   list.replaceChildren(...members.map((member, index) => memberItem(member, index, link.groupId)));
+  byId("members-count").textContent = tPlural("groupMembers.section.count", members.length);
   byId("members-button").hidden = members.length === 0;
 }
 
@@ -255,7 +256,6 @@ function renderReveal(result) {
   byId("receiver-wishes-empty-text").textContent = t("reveal.wishes.empty", { name: result.receiverName });
   byId("receiver-wishes-empty").hidden = result.wishes.length > 0;
 }
-
 
 // MARK: - Start
 

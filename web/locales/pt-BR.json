@@ -59,6 +59,15 @@
       }
     }
   },
+  "groupMembers": {
+    "subtitle": "Toque em alguém para ver o que essa pessoa quer ganhar.",
+    "section": {
+      "count": {
+        "one": "{count} participante",
+        "other": "{count} participantes"
+      }
+    }
+  },
   "giftValue": {
     "maximum": "Até: {value}",
     "minimum": "A partir de: {value}",

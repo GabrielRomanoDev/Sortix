@@ -396,7 +396,7 @@ textarea:focus-visible {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px 16px;
+  gap: 12px 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -404,7 +404,7 @@ textarea:focus-visible {
 
 .info-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
   margin: 0;
   color: var(--text-secondary);
@@ -412,10 +412,11 @@ textarea:focus-visible {
   overflow-wrap: anywhere;
 }
 
+/* As tall as one line of text, so the symbol stays next to the first line when the text wraps. */
 .info-item svg {
   flex-shrink: 0;
   width: 15px;
-  height: 15px;
+  height: 1.5em;
 }
 
 .divider {
@@ -656,22 +657,19 @@ textarea:focus-visible {
   overflow-wrap: anywhere;
 }
 
+/* The detail shares the title's line while both fit; otherwise it moves below, on the left. */
 .section-heading {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 4px 12px;
   margin: 0 4px 10px;
 }
 
-.section-detail {
-  margin-left: auto;
-  text-align: right;
-}
-
 .section-heading h2 {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 /* Suggestions */
@@ -830,7 +828,7 @@ textarea:focus-visible {
 
 /* Group suggestions */
 
-/* The subtitle sits halfway between the title and the list. */
+/* The subtitle sits halfway between the title and the number of participants. */
 .members-header {
   margin-bottom: 12px;
 }
@@ -839,8 +837,12 @@ textarea:focus-visible {
   margin-top: 12px;
 }
 
+.members-count {
+  margin: 0 4px 8px;
+}
+
 .member-list {
-  margin: 12px 0 16px;
+  margin: 0 0 16px;
   padding: 4px 16px;
   list-style: none;
 }

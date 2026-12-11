@@ -43,6 +43,11 @@ describe("t", () => {
 });
 
 describe("tPlural", () => {
+  test("counts the group members", () => {
+    expect(tPlural("groupMembers.section.count", 1)).toBe("1 participante");
+    expect(tPlural("groupMembers.section.count", 4)).toBe("4 participantes");
+  });
+
   test("picks the plural category", () => {
     expect(tPlural("myWishes.limitReached", 1)).toBe("Você já tem 1 sugestão. Para incluir outra, edite ou remova uma.");
     expect(tPlural("myWishes.limitReached", 5)).toBe("Você já tem 5 sugestões. Para incluir outra, edite ou remova uma.");
