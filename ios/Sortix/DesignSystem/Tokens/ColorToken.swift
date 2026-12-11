@@ -54,9 +54,6 @@ enum ColorToken {
 
     /// Disclosure chevrons and other decorative glyphs that carry no information on their own.
     static var textTertiary: UIColor { .tertiaryLabel }
-    
-    /// Name showed always in white.
-    static var youDrewName: UIColor { UIColor(resource: .youDrewName)}
 
     // MARK: - Status
 
