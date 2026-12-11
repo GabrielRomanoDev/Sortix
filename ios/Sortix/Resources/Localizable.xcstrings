@@ -13,6 +13,18 @@
         }
       }
     },
+    "about.menu.icons" : {
+      "comment" : "Disabled About menu item crediting the icon set. Lucide is the name of the icon set and ISC is the name of its license.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ícones: Lucide (licença ISC)"
+          }
+        }
+      }
+    },
     "about.menu.privacy" : {
       "comment" : "About menu item that opens the privacy policy page.",
       "extractionState" : "manual",

@@ -126,7 +126,7 @@ These decisions were made while writing the specification and replace what was i
 | Group rules | Regras do grupo | `GroupRules` | Minimum value, maximum value, date, location and notes (all optional). |
 | Minimum value | Valor mínimo | `minGiftValue` (`Money`) | Amount in minor units (cents) plus the currency code. Added in 1.1. |
 | Maximum value | Valor máximo | `maxGiftValue` (`Money`) | Amount in minor units (cents) plus the currency code. |
-| Gift value | Valor do presente | `GiftValueRange` | The minimum and maximum shown to participants as one line after the banknote symbol (`IconToken.giftValue`, `banknote`): "Até: R$ 200,00", "A partir de: R$ 100,00", "Entre: R$ 100,00 e R$ 200,00" or "Valor: R$ 80,00" when both match. Inside a sentence it is a lowercase phrase without a colon (`GiftValueRange.inlineText`): "até R$ 200,00", "a partir de R$ 100,00", "entre R$ 100,00 e R$ 200,00" or "R$ 80,00". |
+| Gift value | Valor do presente | `GiftValueRange` | The minimum and maximum shown to participants as one line after the tag icon (`IconToken.giftValue`, Lucide `tag`): "Até: R$ 200,00", "A partir de: R$ 100,00", "Entre: R$ 100,00 e R$ 200,00" or "Valor: R$ 80,00" when both match. Inside a sentence it is a lowercase phrase without a colon (`GiftValueRange.inlineText`): "até R$ 200,00", "a partir de R$ 100,00", "entre R$ 100,00 e R$ 200,00" or "R$ 80,00". |
 | Event date | Data da confraternização | `eventDate` (`CalendarDate`) | Date without time, stored as `YYYY-MM-DD` text. |
 | Location | Local | `location` | Free text. |
 | Notes | Observações | `notes` | Free text (on the group and on a suggestion). |
@@ -511,9 +511,9 @@ sequenceDiagram
 **Components**
 
 - Header: "Seus grupos" (`largeTitle`), the subtitle "Seus sorteios de fim de ano" and a round accent "+" button on the right that creates a group.
-- Navigation bar (plain): only the left button, a `UIBarButtonItem` with the `info.circle` symbol and an "About" `UIMenu`: "Política de privacidade", "Ajuda e suporte" and the app version (disabled item).
+- Navigation bar (plain): only the left button, a `UIBarButtonItem` with the `info` icon and an "About" `UIMenu`: "Política de privacidade", "Ajuda e suporte", the app version and the icon credit (the last two are disabled items).
 - Bottom: `PrimaryButton` "Criar novo grupo" with the `plus` symbol.
-- `UICollectionView` as an `insetGrouped` list where each group is a card of its own (`GroupCardCell`): a tinted icon tile (`gift` on `accentSoft` for organized groups, `person.2` on `warningSoft` for joined groups), the group name, the date and number of participants, and a chevron. The first card of each role carries the `ListSectionHeaderView` title ("Organizados por você", "Participando").
+- `UICollectionView` as an `insetGrouped` list where each group is a card of its own (`GroupCardCell`): a tinted icon tile (`gift` on `accentSoft` for organized groups, `users` on `warningSoft` for joined groups), the group name, the date and number of participants, and a chevron. The first card of each role carries the `ListSectionHeaderView` title ("Organizados por você", "Participando").
 - Empty sections are hidden.
 - `UIRefreshControl` to restart the listener; the list on screen stays until the new answer arrives.
 
@@ -546,6 +546,7 @@ sequenceDiagram
 | `about.menu.privacy` | Política de privacidade |
 | `about.menu.support` | Ajuda e suporte |
 | `about.menu.version` | Versão %@ |
+| `about.menu.icons` | Ícones: Lucide (licença ISC) |
 
 **Navigation**
 
@@ -634,7 +635,7 @@ There is no loading: the screen does not access the network.
 - Header: "Participantes" with the progress bar on the second segment.
 - Add row (`AddParticipantBar`), fixed above the list: the "Nome do participante" field in a white rounded box (`returnKeyType = .done`; on confirm, it adds, clears and keeps focus), a square button with the `person` symbol that opens the contacts and the accent "Adicionar" button. Right below, the error when the last name could not be added (repeated name, typed or from a contact; limit reached; contact without a name; name too long).
 - `UICollectionView` with one card per person (`ParticipantCardCell`), each in its own `insetGrouped` list section so it has its own background and space around it, the organizer first. The first section's header (`ListSectionHeaderView`) shows "5 PARTICIPANTES" on the left and "Toque para editar" on the right; the last card's footer shows the limits ("Mínimo de 3 e máximo de 50 participantes.").
-- Each card has a fixed padding on every side and grows with its content. The first line shows the avatar, the name (or, for the organizer without a name, the hint "Toque para informar seu nome" in the secondary color), "Você" on the right for the organizer and a chevron, all vertically centered. Below, aligned with the name: an error in red, when there is one, and, when there are restrictions, the `nosign` symbol with "Não pode tirar" in `ColorToken.restriction` followed by one `PersonPillView` per person, stacked vertically. Avatar colors follow the position in the group (`avatarColors(at:)`). Tapping anywhere on the card opens that person's detail (screen 3b). Swiping left shows "Remover" (not on the organizer).
+- Each card has a fixed padding on every side and grows with its content. The first line shows the avatar, the name (or, for the organizer without a name, the hint "Toque para informar seu nome" in the secondary color), "Você" on the right for the organizer and a chevron, all vertically centered. Below, aligned with the name: an error in red, when there is one, and, when there are restrictions, the `ban` icon with "Não pode tirar" in `ColorToken.restriction` followed by one `PersonPillView` per person, stacked vertically. Avatar colors follow the position in the group (`avatarColors(at:)`). Tapping anywhere on the card opens that person's detail (screen 3b). Swiping left shows "Remover" (not on the organizer).
 - Bottom: `PrimaryButton` "Revisar e sortear".
 - Restrictions tip (`RestrictionsTipViewController`): the first time the screen appears on the device, a centered white card (30 pt corners) over the dimmed screen, presented by the coordinator with `.overFullScreen` and `.crossDissolve`. It shows an example card (Lucas, "Não pode tirar", Marina and Paulo) with the caption "No sorteio, Lucas nunca vai tirar Marina nem Paulo.", the title "Adicione regras ao sorteio", the text "Toque no nome de um participante para editá-lo e escolher quem ele não pode tirar no sorteio." and the "Entendido" button. "Entendido" closes it and saves `hasSeenRestrictionsTip` in `LocalSettingsStore`, so it does not show again.
 - `CNContactPickerViewController` presented by the coordinator, which hands the ViewModel the chosen name and phone number (`PickedContact`, BR-12). The ViewModel keeps the number in the draft as `whatsAppNumber` (BR-60); the review saves those numbers on the device once the group is created.
@@ -743,10 +744,10 @@ There is no loading: the screen does not access the network.
 - `FormScrollView` with:
   - Summary card (`GroupSummaryCardView`): group name with the "Editar" button (back to step 1), the filled-in rules in two columns (formatted value, formatted date, location) and the notes below them.
   - Counts card: "Participantes" and "Restrições" with their numbers (each "X não pode tirar Y" counts once).
-  - Feasibility notice (`NoticeBannerView`): blue with the thumbs-up mascot (`IllustrationToken.thumbsUp`) when the draw is possible; amber with `exclamationmark.triangle.fill` and the reason (section 10.5) when it is impossible. Hidden while checking.
+  - Feasibility notice (`NoticeBannerView`): blue with the thumbs-up mascot (`IllustrationToken.thumbsUp`) when the draw is possible; amber with `triangle-alert` and the reason (section 10.5) when it is impossible. Hidden while checking.
   - Amber notice with `lock`: participants and restrictions are locked after the draw.
-  - Amber notice with `eye.slash`, only with 3 participants: the possibility of deduction (BR-24).
-- `PrimaryButton` "Sortear" with the `shuffle` symbol, pinned at the bottom.
+  - Amber notice with `eye-off`, only with 3 participants: the possibility of deduction (BR-24).
+- `PrimaryButton` "Sortear" with the `shuffle` icon, pinned at the bottom.
 
 **States**
 
@@ -797,7 +798,7 @@ There is no loading: the screen does not access the network.
 
 **Components**
 
-- Navigation bar: Back ("Grupos") and, on the right, an `info.circle` button labeled "Ver regras do grupo" that shows the filled-in rules and notes in an alert. Next to it, a `key` button labeled "Link de recuperação" opens an alert with the recovery card texts, "Cancelar" and "Guardar link" (share sheet with the recovery text). An `ellipsis.circle` button labeled "Opções do grupo" opens a `UIMenu` with "Mensagem de envio" (`text.bubble`, screen 5.6a) and "Excluir grupo" (`.destructive` attribute).
+- Navigation bar: Back ("Grupos") and, on the right, an `info` button labeled "Ver regras do grupo" that shows the filled-in rules and notes in an alert. Next to it, a `key-round` button labeled "Link de recuperação" opens an alert with the recovery card texts, "Cancelar" and "Guardar link" (share sheet with the recovery text). A `circle-ellipsis` button labeled "Opções do grupo" opens a `UIMenu` with "Mensagem de envio" (`message-square-text`, screen 5.6a) and "Excluir grupo" (`.destructive` attribute).
 - `UICollectionView` as an `insetGrouped` list with a single section:
   - Header: the celebrating mascot (`IllustrationToken.celebrating`), "Sorteio feito!", the message "Envie o link de cada pessoa. Só ela vai ver quem tirou." and the list title: the group name in uppercase with "2 de 4 enviados" on the trailing side (sent links over everyone except the organizer).
   - Rows: organizer first, then the others in alphabetical order (compared with `localizedStandardCompare`). Each row has the avatar with the initial, the name and the status as secondary text.
@@ -911,13 +912,13 @@ There is no loading: the screen does not access the network.
 
 **Components** (`FormScrollView`, as the content is fixed)
 
-- Group card (`GroupInfoCardView`, `surface`, `hero` radius): the group name as the title; below it the location (`mappin.and.ellipse`) and the date (`calendar`, abbreviated, such as "20 de dez. de 2026"); then the gift value on its own line (`banknote`, such as "Entre: R$ 100,00 e R$ 200,00", VoiceOver label "Valor do presente", `group.rules.giftValue`); then, below a hairline, the organizer's notes, always last. Only the filled-in details are shown. Location and date share one line, location on the leading side and date on the trailing side, while both fit; otherwise each takes a line of its own, on the leading side. Whichever of the two is shown alone stays on the leading side. Every symbol takes the same width (`InlineIconView`), so the texts line up.
+- Group card (`GroupInfoCardView`, `surface`, `hero` radius): the group name as the title; below it the location (`map-pin`) and the date (`calendar`, abbreviated, such as "20 de dez. de 2026"); then the gift value on its own line (`tag`, such as "Entre: R$ 100,00 e R$ 200,00", VoiceOver label "Valor do presente", `group.rules.giftValue`); then, below a hairline, the organizer's notes, always last. Only the filled-in details are shown. Location and date share one line, location on the leading side and date on the trailing side, while both fit; otherwise each takes a line of its own, on the leading side. Whichever of the two is shown alone stays on the leading side. Every symbol takes the same width (`InlineIconView`), so the texts line up.
 - Reveal card (`RevealCardView`, `warningSoft`, `hero` radius, the whole card is one button): a white capsule with the owner's initial and "Link de Bruno", the idle mascot (`IllustrationToken.idle`) and "Pressione para revelar quem você tirou". After the first reveal the title stays the same and "Revelado pela primeira vez em 12 de dezembro às 20:14" appears below it (BR-34).
 - Centered note below the reveal card: "Não é Bruno? Não pressione: o sorteio é secreto." (BR-32).
 - "Suas sugestões de presente" card (`MyWishesCardView`): pencil on an `accentSoft` tile, the title, a line that follows the person's suggestion count, five segments filled up to that count and a filled button that opens screen 8. With no suggestions: "Ajude quem tirou você: adicione até 5 ideias de presente." and "Adicionar sugestões"; with some: "2 de 5 adicionadas. Que tal mais uma ideia?" and "Adicionar mais"; with 5: "Lista completa. Quem tirou você já pode escolher." and "Ver minhas sugestões". The count is read with `WishService.myWishes(token:)` after the link opens; if that read fails, the card shows the empty text and the screen still opens.
 - "Sugestões dos outros participantes" card (`MembersCardView`, BR-57; the website has the same card): gift on an amber tile, the title, "Veja o que cada pessoa quer ganhar" and a chevron. The whole card is one button that opens screen 6.1. Hidden when the link has no member list.
 - No pinned button: the suggestions card leads to screen 8.
-- Bar, only on the organizer's own link (`GroupAccess.isOrganizer`): a `paperplane` button on the trailing side that opens screen 5, to send or resend the links.
+- Bar, only on the organizer's own link (`GroupAccess.isOrganizer`): a `send` button on the trailing side that opens screen 5, to send or resend the links.
 
 **States**
 
@@ -925,7 +926,7 @@ There is no loading: the screen does not access the network.
 |---|---|
 | Loading | `UIContentUnavailableConfiguration.loading()` |
 | Invalid link | Confused mascot (`UIContentUnavailableConfiguration.invalidLink()`), title "Link inválido" and the BR-52 message |
-| Organizer's device, someone else's link | `eye.slash` symbol, title "Link de outra pessoa" and a message explaining that the organizer cannot open other participants' links on this iPhone (`ORGANIZER_LINK_BLOCKED`) |
+| Organizer's device, someone else's link | `eye-off` icon, title "Link de outra pessoa" and a message explaining that the organizer cannot open other participants' links on this iPhone (`ORGANIZER_LINK_BLOCKED`) |
 | Connection error | Message and "Tentar novamente" |
 | Success | Full content |
 
@@ -996,8 +997,8 @@ There is no loading: the screen does not access the network.
 
 - Green header (`accent`, `RadiusToken.revealHeader` bottom corners) running under a clear navigation bar with light buttons: "VOCÊ TIROU" (`TypographyToken.sectionHeader`), the name (`TypographyToken.revealName`, 48 pt heavy scaled with the `largeTitle` metrics, in `ColorToken.onAccent`) and nothing else: the rules are on screen 6. The header is one accessibility element ("Você tirou Carla"), the first on the screen.
 - Below it, a scroll view with pull to refresh (`UIRefreshControl`):
-  - "SUGESTÕES DE PRESENTE DE CARLA", without a count, with the group's gift value on the trailing side, right aligned, when there is one: `banknote` symbol and "A partir de: R$ 100,00", "Entre: R$ 100,00 e R$ 200,00", "Até: R$ 200,00" or "Valor: R$ 80,00" (`ListSectionHeaderView` detail with an icon). The title and the value share one line while both fit; otherwise the value moves to the line below, on the leading side, and the title wraps only if it does not fit alone.
-  - One `WishCardView` per suggestion: description in bold; size and color as pills ("Tamanho: M", "Cor: Azul"); notes; the link's site ("amazon.com.br" with the `arrow.up.right` symbol), which opens the `SFSafariViewController`.
+  - "SUGESTÕES DE PRESENTE DE CARLA", without a count, with the group's gift value on the trailing side, right aligned, when there is one: `tag` icon and "A partir de: R$ 100,00", "Entre: R$ 100,00 e R$ 200,00", "Até: R$ 200,00" or "Valor: R$ 80,00" (`ListSectionHeaderView` detail with an icon). The title and the value share one line while both fit; otherwise the value moves to the line below, on the leading side, and the title wraps only if it does not fit alone.
+  - One `WishCardView` per suggestion: description in bold; size and color as pills ("Tamanho: M", "Cor: Azul"); notes; the link's site ("amazon.com.br" with the `arrow-up-right` icon), which opens the `SFSafariViewController`.
   - No suggestions: a card with the default message.
 
 **States**
@@ -1090,7 +1091,7 @@ There is no loading: the screen does not access the network.
 
 - Own navigation in the sheet: "Cancelar" on the left and "Salvar" on the right (disabled until the description is valid and, in edit mode, until something changes; progress indicator while sending).
 - `FormScrollView` with `TextFieldRow` for description, size, color and link (`keyboardType = .URL`, `autocapitalizationType = .none`, `autocorrectionType = .no`) and `TextViewRow` for notes.
-- Right above the fields card, as close as a section header (`SpacingToken.xSmall`), the group's gift value when there is one: the same `banknote` line as the group card (`IconLabelView`, such as "A partir de: R$ 100,00", VoiceOver label "Valor do presente"). Hidden otherwise.
+- Right above the fields card, as close as a section header (`SpacingToken.xSmall`), the group's gift value when there is one: the same `tag` line as the group card (`IconLabelView`, such as "A partir de: R$ 100,00", VoiceOver label "Valor do presente"). Hidden otherwise.
 - Errors below each field.
 
 **States**
@@ -1156,7 +1157,7 @@ The website mirrors screens 6, 6.1, 7, 8 and 8b in a single page (`access.html`)
 | Support | `/suporte` → `suporte.html` | FAQ (draw rules, organizer privacy, link opening in Safari, lost link, recovery, deletion, reporting content) and the contact email `sortixamigosecreto@gmail.com` |
 | Not found | `404.html` | Message and link to the home page |
 
-Static pages (home, recovery, support, privacy, terms and 404) are plain HTML written in pt-BR, with a shared header with the app icon and a shared footer linking home, support, privacy and terms. Website rules for the dynamic page: all text through `i18n.js` and inserted with `textContent`; suggestion links with `rel="noopener noreferrer"` and `target="_blank"`; light and dark theme through `prefers-color-scheme`; single-column layout with a maximum width of 600 px; visible focus on every control; `<html lang>` set from the loaded language. The public routes `/privacidade`, `/termos` and `/suporte` are user-facing URLs and stay in pt-BR.
+Static pages (home, recovery, support, privacy, terms and 404) are plain HTML written in pt-BR, with a shared header with the app icon and a shared footer linking home, support, privacy and terms, with the icon credit ("Ícones: Lucide (licença ISC)"). Website rules for the dynamic page: all text through `i18n.js` and inserted with `textContent`; suggestion links with `rel="noopener noreferrer"` and `target="_blank"`; light and dark theme through `prefers-color-scheme`; single-column layout with a maximum width of 600 px; visible focus on every control; `<html lang>` set from the loaded language. The public routes `/privacidade`, `/termos` and `/suporte` are user-facing URLs and stay in pt-BR.
 
 ### 5.12 Shared keys
 
@@ -1547,7 +1548,7 @@ Visual values exist only in `DesignSystem/Tokens`. Screens and components use th
 | `SpacingToken` | `xxSmall` 4, `xSmall` 8, `small` 12, `medium` 16, `large` 24, `xLarge` 32, `screenMargin` 20 |
 | `RadiusToken` | `tag` 8, `field` 12, `banner` 14, `card` 16, `button` 16, `hero` 22, `revealHeader` 28, `popup` 30, always with `cornerCurve = .continuous` |
 | `SizeToken` | `minimumTouchTarget` 44, `primaryButtonMinHeight` 54, `rowMinHeight` 50, `fieldButton` 50, `avatarMini` 20, `avatarSmall` 32, `avatarMedium` 36, `inlineIconWidth` 22, `iconTile` 48, `mascotState` 200, `mascotHeader` 132, `mascotCard` 96, `mascotBanner` 56, `separatorThickness` 0.5, `progressBarHeight` 4. Heights of views with text are minimums (`greaterThanOrEqualTo`) |
-| `IconToken` | Names of the SF Symbols used (technical constants, not user-facing text) |
+| `IconToken` | The [Lucide](https://lucide.dev) icons used, as custom SF Symbols (`Assets.xcassets/Icons`, generated by `scripts/generate-lucide-symbols.sh`) read through generated symbols. SF Symbols are not used, except for what UIKit draws by itself (the default back button, menus and system buttons). The website uses the same Lucide icons as inline SVG |
 | `IllustrationToken` | The mascot, a gift box character, in eight moods (`celebrating`, `confused`, `dizzy`, `idle`, `offline`, `sleeping`, `thinking`, `thumbsUp`), stored as images in the Asset Catalog, shown without a background shape. `UIContentUnavailableConfiguration.mascot(_:)` builds empty, error and waiting states with it. Always decorative for VoiceOver |
 
 The palette follows the screen mockups ("Amigo Secreto – Telas v1" design canvas): a vivid blue accent with soft tinted backgrounds, a warm amber for the reveal, white cards over a light lavender-gray background, SF Pro in the system text styles and the gift box mascot in empty, error and celebration moments.

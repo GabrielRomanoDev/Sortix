@@ -101,7 +101,8 @@ final class GroupListViewController: UIViewController {
             title: String(localized: .aboutMenuVersion(viewModel.appVersion)),
             attributes: .disabled
         ) { _ in }
-        return UIMenu(children: [privacy, terms, support, version])
+        let icons = UIAction(title: String(localized: .aboutMenuIcons), attributes: .disabled) { _ in }
+        return UIMenu(children: [privacy, terms, support, version, icons])
     }
 
     // MARK: - Rendering
