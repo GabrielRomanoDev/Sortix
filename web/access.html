@@ -97,13 +97,9 @@
     <!-- Screen 6.1 / 8c: the other participants' suggestions -->
     <section id="members-view" aria-labelledby="members-title" hidden>
       <button id="members-back" type="button" class="back-link" data-i18n="common.action.back"></button>
-      <header class="page-header">
+      <header class="page-header members-header">
         <h1 id="members-title" tabindex="-1" data-i18n="groupAccess.section.memberWishes"></h1>
         <p class="secondary" data-i18n="groupAccess.memberWishes.footer"></p>
-        <p id="members-gift-value" class="info-item" hidden>
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></svg>
-          <span id="members-gift-value-text"></span>
-        </p>
       </header>
       <ul id="members-list" class="card member-list"></ul>
     </section>
@@ -134,7 +130,7 @@
       <button id="wishes-back" type="button" class="back-link" data-i18n="common.action.back"></button>
       <header class="page-header">
         <h1 id="wishes-title" tabindex="-1" data-i18n="myWishes.title"></h1>
-        <p class="secondary" data-i18n="myWishes.intro"></p>
+        <p id="wishes-intro" class="secondary" data-i18n="myWishes.intro"></p>
       </header>
 
       <p id="wishes-loading" class="loading" role="status" hidden><span data-i18n="page.loading"></span></p>
@@ -147,15 +143,20 @@
       <ul id="wishes-list" class="wish-list"></ul>
       <div id="wishes-empty" class="card empty-state" hidden>
         <img class="mascot mascot-small" src="/images/mascot/thinking.webp" alt="" width="120" height="120">
-        <p class="state-title" data-i18n="myWishes.empty"></p>
-        <p class="secondary" data-i18n="myWishes.intro"></p>
+        <p class="state-title" data-i18n="myWishes.empty.title"></p>
+        <p id="wishes-empty-message" class="secondary" data-i18n="myWishes.empty.message"></p>
       </div>
       <p id="wishes-limit" class="notice" hidden></p>
       <p id="wishes-feedback" class="feedback" role="alert"></p>
 
-      <form id="wish-form" class="card form" novalidate hidden>
+      <form id="wish-form" class="form" novalidate hidden>
         <h2 id="wish-form-title" class="card-title" tabindex="-1"></h2>
-        <fieldset id="wish-fields">
+        <p id="wish-form-gift-value" class="info-item" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></svg>
+          <span class="visually-hidden" data-i18n="groupRules.giftValue.label"></span>
+          <span id="wish-form-gift-value-text"></span>
+        </p>
+        <fieldset id="wish-fields" class="card">
           <div class="field">
             <label for="wish-description">
               <span data-i18n="wishForm.description.label"></span>

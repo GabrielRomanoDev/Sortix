@@ -1,6 +1,6 @@
 import { addWish, loadMemberWishes, loadMyWishes, removeWish, reveal, resolveLink, updateWish } from "./data.js";
 import { Reason } from "./errors.js";
-import { formatDate, formatDateTime, formatGiftValue, loadMessages, t } from "./i18n.js";
+import { formatDate, formatDateTime, formatGiftValue, formatGiftValueInline, loadMessages, t } from "./i18n.js";
 import { LIMITS } from "./limits.js";
 import { applyStaticTexts, avatar, byId, element, initial, wishCard } from "./render.js";
 import { reportHref } from "./report.js";
@@ -115,11 +115,14 @@ function renderDetails(rules) {
   byId("group-notes-divider").hidden = !notes;
 }
 
-/** The gift value on the group card and next to the other participants' suggestions. */
+/** The gift value on the group card, above the suggestion form and in the empty suggestions message. */
 function renderGiftValue(rules) {
   const giftValue = formatGiftValue(rules);
   showGiftValue("group-gift-value", giftValue);
-  showGiftValue("members-gift-value", giftValue);
+  showGiftValue("wish-form-gift-value", giftValue);
+  byId("wishes-empty-message").textContent = giftValue
+    ? t("myWishes.empty.messageWithGiftValue", { value: formatGiftValueInline(rules) })
+    : t("myWishes.empty.message");
 }
 
 /** Fills a banknote line (`<id>-text`) and hides it when the group has no gift value. */

@@ -12,6 +12,8 @@ struct MyWishesState: Equatable {
 
     var phase: Phase = .loading
     var wishes: [WishItem] = []
+    /// The group's gift value, part of the empty state's message. `nil` when the group has none.
+    var giftValue: GiftValueRange?
     /// A removal that failed, shown as an alert until it is dismissed.
     var removalError: ServiceError?
 

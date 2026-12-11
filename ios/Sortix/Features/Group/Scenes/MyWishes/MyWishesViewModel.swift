@@ -35,10 +35,16 @@ final class MyWishesViewModel {
     /// The models behind `state.wishes`, kept for editing.
     private var wishes: [Wish] = []
 
-    init(token: AccessToken, wishService: any WishServiceProtocol, crashReporter: any CrashReporterProtocol) {
+    init(
+        token: AccessToken,
+        giftValue: GiftValueRange?,
+        wishService: any WishServiceProtocol,
+        crashReporter: any CrashReporterProtocol
+    ) {
         self.token = token
         self.wishService = wishService
         self.crashReporter = crashReporter
+        state.giftValue = giftValue
     }
 
     deinit {

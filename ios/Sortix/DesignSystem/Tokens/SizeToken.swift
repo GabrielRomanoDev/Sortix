@@ -19,6 +19,9 @@ enum SizeToken {
     static let avatarSmall: CGFloat = 32
     /// Diameter of the initials badge in the group status list.
     static let avatarMedium: CGFloat = 36
+    /// Width reserved for a small symbol before a text, so texts next to symbols of different
+    /// widths line up. Scaled with the text through `UIFontMetrics`.
+    static let inlineIconWidth: CGFloat = 22
     /// Side of the rounded square that holds a group's icon.
     static let iconTile: CGFloat = 48
     /// Side of the mascot in empty, error and waiting states.

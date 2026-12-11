@@ -11,7 +11,6 @@ struct MemberWishesSceneTests {
     private func makeViewModel(
         results: [Result<[Wish], ServiceError>],
         isOrganizer: Bool = false,
-        giftValue: GiftValueRange? = nil,
         crashReporter: MockCrashReporter = MockCrashReporter()
     ) -> (MemberWishesViewModel, MockWishService) {
         let wishService = MockWishService(loadResults: results)
@@ -19,7 +18,6 @@ struct MemberWishesSceneTests {
             member: member,
             groupID: groupID,
             isOrganizer: isOrganizer,
-            giftValue: giftValue,
             wishService: wishService,
             crashReporter: crashReporter
         )
@@ -50,12 +48,6 @@ struct MemberWishesSceneTests {
             viewController.loadViewIfNeeded()
             return [viewController, viewModel]
         }
-    }
-
-    @Test func showsTheGroupGiftValue() {
-        let (viewModel, _) = makeViewModel(results: [.success([])], giftValue: .from("R$ 50,00"))
-
-        #expect(viewModel.state.giftValue == .from("R$ 50,00"))
     }
 
     @Test func showsTheMemberSuggestions() async {

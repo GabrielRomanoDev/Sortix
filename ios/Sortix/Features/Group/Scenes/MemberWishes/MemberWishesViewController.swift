@@ -61,11 +61,7 @@ final class MemberWishesViewController: UIViewController {
     }
 
     private func configureContent(with state: MemberWishesState) {
-        wishesView.sectionHeader.configure(
-            title: String(localized: .memberWishesSectionTitle),
-            detail: state.giftValue?.text,
-            detailIcon: .giftValue
-        )
+        wishesView.sectionHeader.configure(title: String(localized: .memberWishesSectionTitle), detail: nil)
         if state.wishes.isEmpty {
             wishesView.setCards([
                 MessageCardView(

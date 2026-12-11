@@ -10,6 +10,7 @@ final class GroupMembersView: UIView {
 
     override init(frame: CGRect) {
         super.init(frame: frame)
+        setUpSpacing()
         setUpLayout()
     }
 
@@ -24,6 +25,13 @@ final class GroupMembersView: UIView {
     }
 
     // MARK: - Setup
+
+    /// The subtitle sits halfway between the title and the list. The header already leaves
+    /// `SpacingToken.small` below the subtitle, so the form adds nothing.
+    private func setUpSpacing() {
+        headerView.subtitleSpacing = SpacingToken.small
+        formView.topSpacing = 0
+    }
 
     private func setUpLayout() {
         backgroundColor = ColorToken.background

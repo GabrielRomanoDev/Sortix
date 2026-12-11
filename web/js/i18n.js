@@ -80,7 +80,7 @@ export function formatMoney({ amountMinor, currencyCode }) {
 }
 
 /**
- * The group's gift value (BR-02): "Até: R$ 200,00", "Mínimo: R$ 100,00",
+ * The group's gift value (BR-02): "Até: R$ 200,00", "A partir de: R$ 100,00",
  * "Entre: R$ 100,00 e R$ 200,00" or "Valor: R$ 80,00" when both are the same. Pages show it after
  * the banknote symbol. `null` when the group has neither value. Groups from before 1.1 only have a
  * maximum.
@@ -96,6 +96,23 @@ export function formatGiftValue({ minGiftValue, maxGiftValue }) {
     return t("giftValue.minimum", { value: formatMoney(minGiftValue) });
   }
   return maxGiftValue ? t("giftValue.maximum", { value: formatMoney(maxGiftValue) }) : null;
+}
+
+/**
+ * The gift value for use inside a sentence: "até R$ 200,00", "a partir de R$ 100,00",
+ * "entre R$ 100,00 e R$ 200,00" or just "R$ 80,00". `null` when the group has neither value.
+ */
+export function formatGiftValueInline({ minGiftValue, maxGiftValue }) {
+  if (minGiftValue && maxGiftValue) {
+    if (minGiftValue.amountMinor === maxGiftValue.amountMinor) {
+      return formatMoney(minGiftValue);
+    }
+    return t("giftValue.inline.between", { min: formatMoney(minGiftValue), max: formatMoney(maxGiftValue) });
+  }
+  if (minGiftValue) {
+    return t("giftValue.inline.minimum", { value: formatMoney(minGiftValue) });
+  }
+  return maxGiftValue ? t("giftValue.inline.maximum", { value: formatMoney(maxGiftValue) }) : null;
 }
 
 export function formatList(names) {

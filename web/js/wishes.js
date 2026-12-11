@@ -68,6 +68,7 @@ export function createWishesSection(operations) {
   function render() {
     operations.onChange?.(wishes.length);
     byId("wishes-list").replaceChildren(...wishes.map(listItem));
+    byId("wishes-intro").hidden = wishes.length === 0;
     byId("wishes-empty").hidden = wishes.length > 0;
 
     const isFull = wishes.length >= LIMITS.maxWishes;

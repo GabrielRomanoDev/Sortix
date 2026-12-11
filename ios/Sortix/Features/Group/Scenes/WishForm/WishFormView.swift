@@ -1,6 +1,7 @@
 import UIKit
 
-/// The suggestion form: description, size, color and link in one section, the notes in another.
+/// The suggestion form: the group's gift value, then description, size, color and link in one
+/// section and the notes in another.
 final class WishFormView: UIView {
     let formView = FormScrollView()
     let descriptionRow = TextFieldRow(
@@ -25,6 +26,9 @@ final class WishFormView: UIView {
         accessibilityLabel: String(localized: .wishFormNotesLabel)
     )
 
+    private let giftValueItem = IconLabelView(icon: .giftValue)
+    /// Holds the gift value in line with the section headers.
+    private let giftValueWrapper = UIStackView()
     private let fieldsSection = FormSectionView()
     private let notesSection = FormSectionView(header: String(localized: .wishFormNotesLabel))
 
@@ -38,6 +42,12 @@ final class WishFormView: UIView {
     @available(*, unavailable)
     required init?(coder: NSCoder) {
         fatalError("init(coder:) is not supported; WishFormView is built in code.")
+    }
+
+    /// - Parameter giftValue: Such as "Até: R$ 200,00". The line is hidden when `nil`.
+    func setGiftValue(_ giftValue: String?) {
+        giftValueItem.configure(label: String(localized: .groupRulesGiftValue), value: giftValue)
+        giftValueWrapper.isHidden = giftValue == nil
     }
 
     // MARK: - Setup
@@ -60,8 +70,24 @@ final class WishFormView: UIView {
         fieldsSection.addRow(colorRow)
         fieldsSection.addRow(linkRow)
         notesSection.addRow(notesRow)
-        formView.addArrangedSubview(fieldsSection)
+        formView.addArrangedSubview(makeTopStack())
         formView.addArrangedSubview(notesSection)
+    }
+
+    /// The gift value sits right above the fields card, as a section header does.
+    private func makeTopStack() -> UIStackView {
+        giftValueWrapper.addArrangedSubview(giftValueItem)
+        giftValueWrapper.isLayoutMarginsRelativeArrangement = true
+        giftValueWrapper.directionalLayoutMargins = NSDirectionalEdgeInsets(
+            top: 0,
+            leading: SpacingToken.xxSmall,
+            bottom: 0,
+            trailing: SpacingToken.xxSmall
+        )
+        let stack = UIStackView(arrangedSubviews: [giftValueWrapper, fieldsSection])
+        stack.axis = .vertical
+        stack.spacing = SpacingToken.xSmall
+        return stack
     }
 
     private func setUpLayout() {

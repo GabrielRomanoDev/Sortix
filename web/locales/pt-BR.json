@@ -61,9 +61,14 @@
   },
   "giftValue": {
     "maximum": "Até: {value}",
-    "minimum": "Mínimo: {value}",
+    "minimum": "A partir de: {value}",
     "between": "Entre: {min} e {max}",
-    "exact": "Valor: {value}"
+    "exact": "Valor: {value}",
+    "inline": {
+      "maximum": "até {value}",
+      "minimum": "a partir de {value}",
+      "between": "entre {min} e {max}"
+    }
   },
   "groupRules": {
     "eventDate": {
@@ -99,7 +104,11 @@
   "myWishes": {
     "title": "Minhas sugestões",
     "intro": "Quem tirar você verá estas sugestões.",
-    "empty": "O que você quer ganhar?",
+    "empty": {
+      "title": "O que você quer ganhar?",
+      "message": "Sugira opções de presente para quem te tirou.",
+      "messageWithGiftValue": "Sugira opções para quem te tirou. As sugestões devem atender o limite definido pelo grupo: {value}."
+    },
     "limitReached": {
       "one": "Você já tem {count} sugestão. Para incluir outra, edite ou remova uma.",
       "other": "Você já tem {count} sugestões. Para incluir outra, edite ou remova uma."

@@ -26,6 +26,7 @@ final class WishFormViewModel {
     private(set) var saveTask: Task<Void, Never>?
 
     private let token: AccessToken
+    private let giftValue: GiftValueRange?
     private let wishService: any WishServiceProtocol
     private let crashReporter: any CrashReporterProtocol
     private let initialDraft: WishDraft
@@ -36,11 +37,13 @@ final class WishFormViewModel {
     init(
         mode: Mode,
         token: AccessToken,
+        giftValue: GiftValueRange?,
         wishService: any WishServiceProtocol,
         crashReporter: any CrashReporterProtocol
     ) {
         self.mode = mode
         self.token = token
+        self.giftValue = giftValue
         self.wishService = wishService
         self.crashReporter = crashReporter
         switch mode {
@@ -154,7 +157,7 @@ final class WishFormViewModel {
     }
 
     private func makeState() -> WishFormState {
-        var state = WishFormState(draft: draft)
+        var state = WishFormState(draft: draft, giftValue: giftValue)
         let descriptionError = WishValidator.validateDescription(draft.description)
         state.descriptionError = hasEditedDescription ? descriptionError : nil
         state.sizeError = WishValidator.validateSize(draft.size)

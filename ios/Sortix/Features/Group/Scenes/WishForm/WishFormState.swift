@@ -1,6 +1,8 @@
 /// Everything the suggestion form shows (section 5.10).
 struct WishFormState: Equatable {
     var draft = WishDraft()
+    /// The group's gift value, shown above the fields. `nil` when the group has none.
+    var giftValue: GiftValueRange?
 
     var descriptionError: ValidationError?
     var sizeError: ValidationError?

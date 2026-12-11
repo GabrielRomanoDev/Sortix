@@ -126,7 +126,7 @@ These decisions were made while writing the specification and replace what was i
 | Group rules | Regras do grupo | `GroupRules` | Minimum value, maximum value, date, location and notes (all optional). |
 | Minimum value | Valor mínimo | `minGiftValue` (`Money`) | Amount in minor units (cents) plus the currency code. Added in 1.1. |
 | Maximum value | Valor máximo | `maxGiftValue` (`Money`) | Amount in minor units (cents) plus the currency code. |
-| Gift value | Valor do presente | `GiftValueRange` | The minimum and maximum shown to participants as one line after the banknote symbol (`IconToken.giftValue`, `banknote`): "Até: R$ 200,00", "Mínimo: R$ 100,00", "Entre: R$ 100,00 e R$ 200,00" or "Valor: R$ 80,00" when both match. |
+| Gift value | Valor do presente | `GiftValueRange` | The minimum and maximum shown to participants as one line after the banknote symbol (`IconToken.giftValue`, `banknote`): "Até: R$ 200,00", "A partir de: R$ 100,00", "Entre: R$ 100,00 e R$ 200,00" or "Valor: R$ 80,00" when both match. Inside a sentence it is a lowercase phrase without a colon (`GiftValueRange.inlineText`): "até R$ 200,00", "a partir de R$ 100,00", "entre R$ 100,00 e R$ 200,00" or "R$ 80,00". |
 | Event date | Data da confraternização | `eventDate` (`CalendarDate`) | Date without time, stored as `YYYY-MM-DD` text. |
 | Location | Local | `location` | Free text. |
 | Notes | Observações | `notes` | Free text (on the group and on a suggestion). |
@@ -911,7 +911,7 @@ There is no loading: the screen does not access the network.
 
 **Components** (`FormScrollView`, as the content is fixed)
 
-- Group card (`GroupInfoCardView`, `surface`, `hero` radius): the group name as the title; below it the location (`mappin.and.ellipse`) and the date (`calendar`, abbreviated, such as "20 de dez. de 2026"); then the gift value on its own line (`banknote`, such as "Entre: R$ 100,00 e R$ 200,00", VoiceOver label "Valor do presente", `group.rules.giftValue`); then, below a hairline, the organizer's notes, always last. Only the filled-in details are shown. Location and date share one line, location on the leading side and date on the trailing side, while both fit; otherwise each takes a line of its own, on the leading side. Whichever of the two is shown alone stays on the leading side.
+- Group card (`GroupInfoCardView`, `surface`, `hero` radius): the group name as the title; below it the location (`mappin.and.ellipse`) and the date (`calendar`, abbreviated, such as "20 de dez. de 2026"); then the gift value on its own line (`banknote`, such as "Entre: R$ 100,00 e R$ 200,00", VoiceOver label "Valor do presente", `group.rules.giftValue`); then, below a hairline, the organizer's notes, always last. Only the filled-in details are shown. Location and date share one line, location on the leading side and date on the trailing side, while both fit; otherwise each takes a line of its own, on the leading side. Whichever of the two is shown alone stays on the leading side. Every symbol takes the same width (`InlineIconView`), so the texts line up.
 - Reveal card (`RevealCardView`, `warningSoft`, `hero` radius, the whole card is one button): a white capsule with the owner's initial and "Link de Bruno", the idle mascot (`IllustrationToken.idle`) and "Pressione para revelar quem você tirou". After the first reveal the title stays the same and "Revelado pela primeira vez em 12 de dezembro às 20:14" appears below it (BR-34).
 - Centered note below the reveal card: "Não é Bruno? Não pressione: o sorteio é secreto." (BR-32).
 - "Suas sugestões de presente" card (`MyWishesCardView`): pencil on an `accentSoft` tile, the title, a line that follows the person's suggestion count, five segments filled up to that count and a filled button that opens screen 8. With no suggestions: "Ajude quem tirou você: adicione até 5 ideias de presente." and "Adicionar sugestões"; with some: "2 de 5 adicionadas. Que tal mais uma ideia?" and "Adicionar mais"; with 5: "Lista completa. Quem tirou você já pode escolher." and "Ver minhas sugestões". The count is read with `WishService.myWishes(token:)` after the link opens; if that read fails, the card shows the empty text and the screen still opens.
@@ -965,7 +965,7 @@ There is no loading: the screen does not access the network.
 
 **Components** (`FormScrollView`)
 
-- Header: "Sugestões dos outros participantes" and "Toque em alguém para ver o que essa pessoa quer ganhar."
+- Header: "Sugestões dos outros participantes" and "Toque em alguém para ver o que essa pessoa quer ganhar.", with the same gap (`SpacingToken.small`) between the title and the subtitle and between the subtitle and the list header.
 - One grouped card (`hero` radius) titled "4 participantes" (plural variation), one row per person (`GroupMemberRow`, at least 64 pt): avatar, name and, below it, "3 sugestões" (plural variation) or "Ainda não adicionou sugestões", with a chevron when the person has suggestions. Rows follow the order of screen 6 (alphabetical); each is one button that opens screen 8c.
 - The list shows at once; each count is read with `WishService.memberWishes(of:in:)`, all in parallel, and fills in when it arrives. A failed read leaves that row with the name alone.
 - Footer: "Sua própria lista fica em “Suas sugestões de presente”, na tela do grupo."
@@ -994,7 +994,7 @@ There is no loading: the screen does not access the network.
 
 - Green header (`accent`, `RadiusToken.revealHeader` bottom corners) running under a clear navigation bar with light buttons: "VOCÊ TIROU" (`TypographyToken.sectionHeader`), the name (`TypographyToken.revealName`, 48 pt heavy scaled with the `largeTitle` metrics, in `ColorToken.onAccent`) and nothing else: the rules are on screen 6. The header is one accessibility element ("Você tirou Carla"), the first on the screen.
 - Below it, a scroll view with pull to refresh (`UIRefreshControl`):
-  - "SUGESTÕES DE PRESENTE DE CARLA", without a count, with the group's gift value on the trailing side, right aligned, when there is one: `banknote` symbol and "Mínimo: R$ 100,00", "Entre: R$ 100,00 e R$ 200,00", "Até: R$ 200,00" or "Valor: R$ 80,00" (`ListSectionHeaderView` detail with an icon).
+  - "SUGESTÕES DE PRESENTE DE CARLA", without a count, with the group's gift value on the trailing side, right aligned, when there is one: `banknote` symbol and "A partir de: R$ 100,00", "Entre: R$ 100,00 e R$ 200,00", "Até: R$ 200,00" or "Valor: R$ 80,00" (`ListSectionHeaderView` detail with an icon). The title and the value share one line while both fit; otherwise the value moves to the line below, on the leading side, and the title wraps only if it does not fit alone.
   - One `WishCardView` per suggestion: description in bold; size and color as pills ("Tamanho: M", "Cor: Azul"); notes; the link's site ("amazon.com.br" with the `arrow.up.right` symbol), which opens the `SFSafariViewController`.
   - No suggestions: a card with the default message.
 
@@ -1016,9 +1016,12 @@ There is no loading: the screen does not access the network.
 | `reveal.youDrew` | Você tirou |
 | `reveal.accessibilitySummary` | Você tirou %@ |
 | `giftValue.maximum` | Até: %@ |
-| `giftValue.minimum` | Mínimo: %@ |
+| `giftValue.minimum` | A partir de: %@ |
 | `giftValue.between` | Entre: %1$@ e %2$@ |
 | `giftValue.exact` | Valor: %@ |
+| `giftValue.inline.maximum` | até %@ |
+| `giftValue.inline.minimum` | a partir de %@ |
+| `giftValue.inline.between` | entre %1$@ e %2$@ |
 | `reveal.section.wishes` | Sugestões de presente de %@ |
 | `reveal.wishes.empty` | %@ ainda não adicionou sugestões. Volte mais tarde para conferir. |
 | `wish.size` | Tamanho: %@ |
@@ -1047,7 +1050,7 @@ There is no loading: the screen does not access the network.
 | State | What shows |
 |---|---|
 | Loading | `UIContentUnavailableConfiguration.loading()` |
-| Empty | Thinking mascot, "O que você quer ganhar?", the intro text and the "Adicionar sugestão" button |
+| Empty | Thinking mascot, "O que você quer ganhar?", `myWishes.empty.message` (or `myWishes.empty.messageWithGiftValue` when the group has a gift value) and the "Adicionar sugestão" button |
 | Invalid link / someone else's link | Same as screen 6 |
 | Limit reached | Cards and the limit message instead of the button |
 | Error | Message and "Tentar novamente" |
@@ -1059,7 +1062,9 @@ There is no loading: the screen does not access the network.
 |---|---|
 | `myWishes.title` | Minhas sugestões |
 | `myWishes.intro` | Quem tirar você verá estas sugestões. |
-| `myWishes.empty` | O que você quer ganhar? |
+| `myWishes.empty` | O que você quer ganhar? (`myWishes.empty.title` on the website) |
+| `myWishes.empty.message` | Sugira opções de presente para quem te tirou. |
+| `myWishes.empty.messageWithGiftValue` | Sugira opções para quem te tirou. As sugestões devem atender o limite definido pelo grupo: %@. (the argument is the gift value phrase for sentences, such as "até R$ 200,00") |
 | `myWishes.button.add` | Adicionar sugestão |
 | `myWishes.limitReached` | Você já tem %lld sugestões. Para incluir outra, edite ou remova uma. |
 | `myWishes.action.edit` | Editar |
@@ -1083,6 +1088,7 @@ There is no loading: the screen does not access the network.
 
 - Own navigation in the sheet: "Cancelar" on the left and "Salvar" on the right (disabled until the description is valid and, in edit mode, until something changes; progress indicator while sending).
 - `FormScrollView` with `TextFieldRow` for description, size, color and link (`keyboardType = .URL`, `autocapitalizationType = .none`, `autocorrectionType = .no`) and `TextViewRow` for notes.
+- Right above the fields card, as close as a section header (`SpacingToken.xSmall`), the group's gift value when there is one: the same `banknote` line as the group card (`IconLabelView`, such as "A partir de: R$ 100,00", VoiceOver label "Valor do presente"). Hidden otherwise.
 - Errors below each field.
 
 **States**
@@ -1126,7 +1132,7 @@ There is no loading: the screen does not access the network.
 
 **Goal:** show someone else's suggestions, read only, so a person can help buy a gift (BR-57). Each card has an options button with "Denunciar" (BR-62) and, on the organizer's device, "Remover sugestão" (BR-63). The reveal (screen 7) has the same options button with "Denunciar" only.
 
-**Components:** the member's name as a large title in the content (`TypographyToken.title`, `.header` trait), below a plain navigation bar; the section title "SUGESTÕES DE PRESENTE", without a count, with the group's gift value on the trailing side when there is one (banknote symbol and "Até: R$ 200,00", same as screen 7); one `WishCardView` per suggestion (same layout as screen 7) or the sleeping mascot with `reveal.wishes.empty`; pull to refresh.
+**Components:** the member's name as a large title in the content (`TypographyToken.title`, `.header` trait), below a plain navigation bar; the section title "SUGESTÕES DE PRESENTE", without a count and without the gift value, since the person does not buy for this participant; one `WishCardView` per suggestion (same layout as screen 7) or the sleeping mascot with `reveal.wishes.empty`; pull to refresh.
 
 **States:** loading, empty, error with "Tentar novamente" (a failed refresh keeps the content), success.
 
@@ -1538,7 +1544,7 @@ Visual values exist only in `DesignSystem/Tokens`. Screens and components use th
 | `TypographyToken` | One static property per style: `largeTitle` (34 bold), `title` (28 bold), `stateTitle` (24 bold), `cardTitle` (20 bold), `headline` (17 semibold), `body` (17), `callout` (16), `subheadline` (15), `footnote` (13), `sectionHeader` (13 semibold), `caption` (12 semibold) and `revealName` (48 heavy). Each one is a system font scaled with `UIFontMetrics` for the matching text style (`revealName` uses `largeTitle`) |
 | `SpacingToken` | `xxSmall` 4, `xSmall` 8, `small` 12, `medium` 16, `large` 24, `xLarge` 32, `screenMargin` 20 |
 | `RadiusToken` | `tag` 8, `field` 12, `banner` 14, `card` 16, `button` 16, `hero` 22, `revealHeader` 28, `popup` 30, always with `cornerCurve = .continuous` |
-| `SizeToken` | `minimumTouchTarget` 44, `primaryButtonMinHeight` 54, `rowMinHeight` 50, `fieldButton` 50, `avatarMini` 20, `avatarSmall` 32, `avatarMedium` 36, `iconTile` 48, `mascotState` 200, `mascotHeader` 132, `mascotCard` 96, `mascotBanner` 56, `separatorThickness` 0.5, `progressBarHeight` 4. Heights of views with text are minimums (`greaterThanOrEqualTo`) |
+| `SizeToken` | `minimumTouchTarget` 44, `primaryButtonMinHeight` 54, `rowMinHeight` 50, `fieldButton` 50, `avatarMini` 20, `avatarSmall` 32, `avatarMedium` 36, `inlineIconWidth` 22, `iconTile` 48, `mascotState` 200, `mascotHeader` 132, `mascotCard` 96, `mascotBanner` 56, `separatorThickness` 0.5, `progressBarHeight` 4. Heights of views with text are minimums (`greaterThanOrEqualTo`) |
 | `IconToken` | Names of the SF Symbols used (technical constants, not user-facing text) |
 | `IllustrationToken` | The mascot, a gift box character, in eight moods (`celebrating`, `confused`, `dizzy`, `idle`, `offline`, `sleeping`, `thinking`, `thumbsUp`), stored as images in the Asset Catalog, shown without a background shape. `UIContentUnavailableConfiguration.mascot(_:)` builds empty, error and waiting states with it. Always decorative for VoiceOver |
 
@@ -1745,6 +1751,8 @@ sortix/
 │   │   │       ├── CurrencyFieldRow.swift
 │   │   │       ├── TextFieldListCell.swift
 │   │   │       ├── InlineErrorLabel.swift
+│   │   │       ├── InlineIconView.swift
+│   │   │       ├── IconLabelView.swift
 │   │   │       ├── PrimaryButton.swift
 │   │   │       ├── FooterActionView.swift
 │   │   │       ├── ScreenHeaderView.swift
@@ -1994,7 +2002,8 @@ Messages with several names use `ListFormatStyle`: `names.formatted(.list(type: 
 | `formatDate("2026-12-24")` | Builds `Date.UTC(year, month - 1, day)` and formats it with `Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" })`, so it does not shift days |
 | `formatDateTime(date)` | `{ date, time }` in the browser's time zone, for "Revelado pela primeira vez em {date} às {time}" |
 | `formatMoney({ amountMinor, currencyCode })` | `Intl.NumberFormat(locale, { style: "currency", currency })`, with the currency's decimal places taken from `resolvedOptions().maximumFractionDigits` |
-| `formatGiftValue(rules)` | The gift value phrase of the glossary from `minGiftValue` and `maxGiftValue` (`giftValue.*` keys), or `null` without either. On the website it appears on the group card, next to the drawn person's suggestions title and below the title of the other participants' suggestions |
+| `formatGiftValue(rules)` | The gift value phrase of the glossary from `minGiftValue` and `maxGiftValue` (`giftValue.*` keys), or `null` without either. On the website it appears on the group card, next to the drawn person's suggestions title and right above the suggestion form's fields card |
+| `formatGiftValueInline(rules)` | The same value as a phrase for use inside a sentence (`giftValue.inline.*` keys, or the amount alone when both match), or `null` without either. Used in the message of the empty own suggestions |
 | `formatList(names)` | `Intl.ListFormat(locale, { type: "conjunction" })` |
 
 - All text enters the DOM with `textContent`. `innerHTML` is forbidden (website lint rule).

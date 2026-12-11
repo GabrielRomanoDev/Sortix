@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, test } from "vitest";
 import {
   formatDate,
   formatGiftValue,
+  formatGiftValueInline,
   formatList,
   formatMoney,
   pickLanguage,
@@ -69,7 +70,7 @@ describe("formatGiftValue", () => {
 
   test("shows only the filled-in values", () => {
     expect(format({ maxGiftValue: money(20000) })).toBe("Até: R$ 200,00");
-    expect(format({ minGiftValue: money(10000) })).toBe("Mínimo: R$ 100,00");
+    expect(format({ minGiftValue: money(10000) })).toBe("A partir de: R$ 100,00");
     expect(format({ minGiftValue: money(10000), maxGiftValue: money(20000) })).toBe("Entre: R$ 100,00 e R$ 200,00");
   });
 
@@ -79,6 +80,31 @@ describe("formatGiftValue", () => {
 
   test("returns null without a gift value", () => {
     expect(formatGiftValue({})).toBeNull();
+  });
+});
+
+describe("formatGiftValueInline", () => {
+  const money = (amountMinor) => ({ amountMinor, currencyCode: "BRL" });
+  const format = (rules) => formatGiftValueInline(rules)?.replace(/\s/g, " ");
+
+  test("shows only the maximum", () => {
+    expect(format({ maxGiftValue: money(20000) })).toBe("até R$ 200,00");
+  });
+
+  test("shows only the minimum", () => {
+    expect(format({ minGiftValue: money(10000) })).toBe("a partir de R$ 100,00");
+  });
+
+  test("shows both values", () => {
+    expect(format({ minGiftValue: money(10000), maxGiftValue: money(20000) })).toBe("entre R$ 100,00 e R$ 200,00");
+  });
+
+  test("shows a single amount when the minimum and the maximum match", () => {
+    expect(format({ minGiftValue: money(8000), maxGiftValue: money(8000) })).toBe("R$ 80,00");
+  });
+
+  test("returns null without a gift value", () => {
+    expect(formatGiftValueInline({})).toBeNull();
   });
 });
 

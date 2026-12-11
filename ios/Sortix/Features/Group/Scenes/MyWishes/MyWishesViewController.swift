@@ -122,7 +122,9 @@ final class MyWishesViewController: UIViewController {
         case .loading:
             contentUnavailableConfiguration = UIContentUnavailableConfiguration.loading()
         case .loaded:
-            contentUnavailableConfiguration = state.wishes.isEmpty ? makeEmptyConfiguration() : nil
+            contentUnavailableConfiguration = state.wishes.isEmpty
+                ? makeEmptyConfiguration(giftValue: state.giftValue)
+                : nil
         case .invalidLink:
             contentUnavailableConfiguration = UIContentUnavailableConfiguration.invalidLink()
         case .organizerBlocked:
@@ -215,10 +217,10 @@ final class MyWishesViewController: UIViewController {
 
     // MARK: - States
 
-    private func makeEmptyConfiguration() -> UIContentUnavailableConfiguration {
+    private func makeEmptyConfiguration(giftValue: GiftValueRange?) -> UIContentUnavailableConfiguration {
         var configuration = UIContentUnavailableConfiguration.mascot(.thinking)
         configuration.text = String(localized: .myWishesEmpty)
-        configuration.secondaryText = String(localized: .myWishesIntro)
+        configuration.secondaryText = emptyMessage(giftValue: giftValue)
         var button = UIButton.Configuration.filled()
         button.title = String(localized: .myWishesButtonAdd)
         button.image = IconToken.add.image
@@ -230,6 +232,11 @@ final class MyWishesViewController: UIViewController {
             self?.viewModel.didTapAdd()
         }
         return configuration
+    }
+
+    private func emptyMessage(giftValue: GiftValueRange?) -> String {
+        guard let giftValue else { return String(localized: .myWishesEmptyMessage) }
+        return String(localized: .myWishesEmptyMessageWithGiftValue(giftValue.inlineText))
     }
 
     private func makeMessageConfiguration(

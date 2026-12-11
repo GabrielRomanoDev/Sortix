@@ -204,7 +204,7 @@ struct GroupAccessSceneTests {
         await load(viewModel)
         var opened: ([GroupAccess.Member], GroupID, Bool)?
         viewModel.onNavigation = { navigation in
-            if case .groupMembers(let members, let groupID, let isOrganizer, _) = navigation {
+            if case .groupMembers(let members, let groupID, let isOrganizer) = navigation {
                 opened = (members, groupID, isOrganizer)
             }
         }
@@ -216,21 +216,13 @@ struct GroupAccessSceneTests {
         #expect(opened?.2 == false)
     }
 
-    @Test func groupCardAndMemberSuggestionsShowTheGiftValue() async {
+    @Test func groupCardShowsTheGiftValue() async {
         let rules = GroupRules(
             minGiftValue: Money(amountMinor: 5_000, currencyCode: "BRL"),
             maxGiftValue: Money(amountMinor: 10_000, currencyCode: "BRL")
         )
-        let viewModel = makeViewModel(result: .success(access(rules: rules, members: [member("Ana")])))
+        let viewModel = makeViewModel(result: .success(access(rules: rules)))
         await load(viewModel)
-        var passedValue: GiftValueRange?
-        viewModel.onNavigation = { navigation in
-            if case .groupMembers(_, _, _, let value) = navigation {
-                passedValue = value
-            }
-        }
-
-        viewModel.didTapMembers()
 
         guard case .between(let minValue, let maxValue) = viewModel.state.giftValue else {
             Issue.record("Expected a range with a minimum and a maximum")
@@ -238,7 +230,27 @@ struct GroupAccessSceneTests {
         }
         #expect(minValue.contains("50,00"))
         #expect(maxValue.contains("100,00"))
-        #expect(passedValue == viewModel.state.giftValue)
+    }
+
+    @Test func ownSuggestionsOpenWithTheTokenAndTheGiftValue() async {
+        let rules = GroupRules(minGiftValue: Money(amountMinor: 10_000, currencyCode: "BRL"))
+        let viewModel = makeViewModel(result: .success(access(rules: rules)))
+        await load(viewModel)
+        var opened: (token: AccessToken, giftValue: GiftValueRange?)?
+        viewModel.onNavigation = { navigation in
+            if case .myWishes(let token, let giftValue) = navigation {
+                opened = (token, giftValue)
+            }
+        }
+
+        viewModel.didTapMyWishes()
+
+        guard case .from(let minValue) = opened?.giftValue else {
+            Issue.record("Expected a gift value with only a minimum")
+            return
+        }
+        #expect(opened?.token == token)
+        #expect(minValue.contains("100,00"))
     }
 
     @Test func countsTheOwnersSuggestions() async {

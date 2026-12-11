@@ -7,6 +7,7 @@ import UIKit
 final class ScreenHeaderView: UIView {
     private let titleLabel = UILabel()
     private let subtitleLabel = UILabel()
+    private let labelsStack = UIStackView()
     private let accessoryView: UIView?
     private let progressView: StepProgressView?
 
@@ -36,6 +37,12 @@ final class ScreenHeaderView: UIView {
         fatalError("init(coder:) is not supported; ScreenHeaderView is built in code.")
     }
 
+    /// Space between the title and the subtitle. `SpacingToken.xxSmall` by default.
+    var subtitleSpacing: CGFloat {
+        get { labelsStack.spacing }
+        set { labelsStack.spacing = newValue }
+    }
+
     func setTexts(title: String, subtitle: String? = nil) {
         titleLabel.text = title
         subtitleLabel.text = subtitle
@@ -58,7 +65,7 @@ final class ScreenHeaderView: UIView {
     }
 
     private func setUpLayout() {
-        let labelsStack = UIStackView(arrangedSubviews: [titleLabel, subtitleLabel])
+        [titleLabel, subtitleLabel].forEach { labelsStack.addArrangedSubview($0) }
         labelsStack.axis = .vertical
         labelsStack.spacing = SpacingToken.xxSmall
 

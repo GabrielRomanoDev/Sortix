@@ -8,6 +8,7 @@ import UIKit
 @MainActor
 final class FormScrollView: UIScrollView {
     private let contentStack = UIStackView()
+    private lazy var topConstraint = contentStack.topAnchor.constraint(equalTo: contentLayoutGuide.topAnchor)
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -28,6 +29,12 @@ final class FormScrollView: UIScrollView {
         set { contentStack.spacing = newValue }
     }
 
+    /// Space above the first section. `SpacingToken.large` by default.
+    var topSpacing: CGFloat {
+        get { topConstraint.constant }
+        set { topConstraint.constant = newValue }
+    }
+
     /// Appends a section, or any other view, at the end of the form.
     func addArrangedSubview(_ view: UIView) {
         contentStack.addArrangedSubview(view)
@@ -44,19 +51,17 @@ final class FormScrollView: UIScrollView {
         contentStack.spacing = SpacingToken.large
         addSubviewsForAutoLayout(contentStack)
 
-        let margins = NSDirectionalEdgeInsets(
-            top: SpacingToken.large,
-            leading: SpacingToken.screenMargin,
-            bottom: SpacingToken.large,
-            trailing: SpacingToken.screenMargin
-        )
-        NSLayoutConstraint.activate(
-            contentStack.constraintsPinningEdges(to: contentLayoutGuide, insets: margins) + [
-                contentStack.widthAnchor.constraint(
-                    equalTo: frameLayoutGuide.widthAnchor,
-                    constant: -(margins.leading + margins.trailing)
-                )
-            ]
-        )
+        let margin = SpacingToken.screenMargin
+        topSpacing = SpacingToken.large
+        NSLayoutConstraint.activate([
+            topConstraint,
+            contentStack.leadingAnchor.constraint(equalTo: contentLayoutGuide.leadingAnchor, constant: margin),
+            contentStack.trailingAnchor.constraint(equalTo: contentLayoutGuide.trailingAnchor, constant: -margin),
+            contentStack.bottomAnchor.constraint(
+                equalTo: contentLayoutGuide.bottomAnchor,
+                constant: -SpacingToken.large
+            ),
+            contentStack.widthAnchor.constraint(equalTo: frameLayoutGuide.widthAnchor, constant: -2 * margin)
+        ])
     }
 }

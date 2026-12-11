@@ -19,11 +19,13 @@ struct WishFormSceneTests {
 
     private func makeViewModel(
         mode: WishFormViewModel.Mode = .add,
+        giftValue: GiftValueRange? = nil,
         service: MockWishService = MockWishService()
     ) -> WishFormViewModel {
         let viewModel = WishFormViewModel(
             mode: mode,
             token: token,
+            giftValue: giftValue,
             wishService: service,
             crashReporter: MockCrashReporter()
         )
@@ -38,6 +40,20 @@ struct WishFormSceneTests {
             viewController.loadViewIfNeeded()
             return [viewController, viewModel]
         }
+    }
+
+    @Test func formShowsTheGiftValueWhileEditing() {
+        let viewModel = makeViewModel(giftValue: .from("R$ 100,00"))
+
+        #expect(viewModel.state.giftValue == .from("R$ 100,00"))
+
+        viewModel.didChangeDescription("Livro")
+
+        #expect(viewModel.state.giftValue == .from("R$ 100,00"))
+    }
+
+    @Test func formHasNoGiftValueWhenTheGroupHasNone() {
+        #expect(makeViewModel().state.giftValue == nil)
     }
 
     @Test func saveIsDisabledUntilTheDescriptionIsFilled() {

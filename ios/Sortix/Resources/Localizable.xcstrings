@@ -1,691 +1,727 @@
 {
-  "sourceLanguage": "pt-BR",
-  "strings": {
-    "about.button.accessibilityLabel": {
-      "comment": "Accessibility label of the info button that opens the About menu on the group list.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sobre o app"
+  "sourceLanguage" : "pt-BR",
+  "strings" : {
+    "about.button.accessibilityLabel" : {
+      "comment" : "Accessibility label of the info button that opens the About menu on the group list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre o app"
           }
         }
       }
     },
-    "about.menu.privacy": {
-      "comment": "About menu item that opens the privacy policy page.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Política de privacidade"
+    "about.menu.privacy" : {
+      "comment" : "About menu item that opens the privacy policy page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de privacidade"
           }
         }
       }
     },
-    "about.menu.support": {
-      "comment": "About menu item that opens the help and support page.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajuda e suporte"
+    "about.menu.support" : {
+      "comment" : "About menu item that opens the help and support page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuda e suporte"
           }
         }
       }
     },
-    "about.menu.terms": {
-      "comment": "About menu item that opens the terms of use page.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Termos de uso"
+    "about.menu.terms" : {
+      "comment" : "About menu item that opens the terms of use page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termos de uso"
           }
         }
       }
     },
-    "about.menu.version": {
-      "comment": "Disabled About menu item showing the app version. %@ is the version number, such as 1.0.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versão %@"
+    "about.menu.version" : {
+      "comment" : "Disabled About menu item showing the app version. %@ is the version number, such as 1.0.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versão %@"
           }
         }
       }
     },
-    "common.action.back": {
-      "comment": "Title of the back button that returns to the previous screen.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voltar"
+    "common.action.back" : {
+      "comment" : "Title of the back button that returns to the previous screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltar"
           }
         }
       }
     },
-    "common.action.cancel": {
-      "comment": "Button that cancels the current flow or dialog.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancelar"
+    "common.action.cancel" : {
+      "comment" : "Button that cancels the current flow or dialog.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
           }
         }
       }
     },
-    "common.action.delete": {
-      "comment": "Destructive button that deletes an item after confirmation.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Excluir"
+    "common.action.delete" : {
+      "comment" : "Destructive button that deletes an item after confirmation.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir"
           }
         }
       }
     },
-    "common.action.done": {
-      "comment": "Button that closes an informational dialog.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
+    "common.action.done" : {
+      "comment" : "Button that closes an informational dialog.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         }
       }
     },
-    "common.action.next": {
-      "comment": "Button that moves to the next step of a flow.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Próximo"
+    "common.action.next" : {
+      "comment" : "Button that moves to the next step of a flow.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximo"
           }
         }
       }
     },
-    "common.action.retry": {
-      "comment": "Button that repeats an operation that failed.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tentar novamente"
+    "common.action.retry" : {
+      "comment" : "Button that repeats an operation that failed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar novamente"
           }
         }
       }
     },
-    "common.action.save": {
-      "comment": "Button that saves the changes of a form.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salvar"
+    "common.action.save" : {
+      "comment" : "Button that saves the changes of a form.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvar"
           }
         }
       }
     },
-    "common.discardChanges.confirm": {
-      "comment": "Destructive button that closes a form and discards its unsaved changes.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Descartar"
+    "common.discardChanges.confirm" : {
+      "comment" : "Destructive button that closes a form and discards its unsaved changes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descartar"
           }
         }
       }
     },
-    "common.discardChanges.title": {
-      "comment": "Title of the confirmation shown when closing a form with unsaved changes.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Descartar alterações?"
+    "common.discardChanges.title" : {
+      "comment" : "Title of the confirmation shown when closing a form with unsaved changes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descartar alterações?"
           }
         }
       }
     },
-    "common.error.generic.message": {
-      "comment": "Message shown when an operation fails for an unexpected reason.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Algo deu errado. Tente de novo em instantes."
+    "common.error.generic.message" : {
+      "comment" : "Message shown when an operation fails for an unexpected reason.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algo deu errado. Tente de novo em instantes."
           }
         }
       }
     },
-    "common.error.network.message": {
-      "comment": "Message shown when an operation fails because there is no internet connection.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verifique o Wi-Fi ou os dados móveis e tente de novo."
+    "common.error.network.message" : {
+      "comment" : "Message shown when an operation fails because there is no internet connection.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifique o Wi-Fi ou os dados móveis e tente de novo."
           }
         }
       }
     },
-    "common.error.network.title": {
-      "comment": "Title shown when an operation fails because there is no internet connection.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sem conexão"
+    "common.error.network.title" : {
+      "comment" : "Title shown when an operation fails because there is no internet connection.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem conexão"
           }
         }
       }
     },
-    "common.invalidLink.message": {
-      "comment": "Message shown when a personal or recovery link no longer works, explaining the likely causes.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este link não é mais válido. Ele pode ter sido digitado errado ou o grupo foi excluído pelo organizador."
+    "common.invalidLink.message" : {
+      "comment" : "Message shown when a personal or recovery link no longer works, explaining the likely causes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este link não é mais válido. Ele pode ter sido digitado errado ou o grupo foi excluído pelo organizador."
           }
         }
       }
     },
-    "common.invalidLink.title": {
-      "comment": "Title shown when a personal or recovery link no longer works.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Link inválido"
+    "common.invalidLink.title" : {
+      "comment" : "Title shown when a personal or recovery link no longer works.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link inválido"
           }
         }
       }
     },
-    "createGroup.discard.confirm": {
-      "comment": "Destructive button that discards the group being created.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Descartar"
+    "createGroup.discard.confirm" : {
+      "comment" : "Destructive button that discards the group being created.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descartar"
           }
         }
       }
     },
-    "createGroup.discard.keepEditing": {
-      "comment": "Button that closes the discard alert and keeps the creation flow open.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Continuar editando"
+    "createGroup.discard.keepEditing" : {
+      "comment" : "Button that closes the discard alert and keeps the creation flow open.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar editando"
           }
         }
       }
     },
-    "createGroup.discard.message": {
-      "comment": "Message of the alert shown when leaving the creation flow with data filled in.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Os dados preenchidos serão perdidos."
+    "createGroup.discard.message" : {
+      "comment" : "Message of the alert shown when leaving the creation flow with data filled in.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dados preenchidos serão perdidos."
           }
         }
       }
     },
-    "createGroup.discard.title": {
-      "comment": "Title of the alert shown when leaving the creation flow with data filled in.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Descartar grupo?"
+    "createGroup.discard.title" : {
+      "comment" : "Title of the alert shown when leaving the creation flow with data filled in.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descartar grupo?"
           }
         }
       }
     },
-    "createGroup.step": {
-      "comment": "Navigation bar title of the creation flow. %1$lld is the current step and %2$lld the number of steps.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Etapa %1$lld de %2$lld"
+    "createGroup.step" : {
+      "comment" : "Navigation bar title of the creation flow. %1$lld is the current step and %2$lld the number of steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etapa %1$lld de %2$lld"
           }
         }
       }
     },
-    "draw.failure.giverWithoutReceivers": {
-      "comment": "Why the draw is impossible. %@ is the name of the participant who cannot draw anybody.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ não pode tirar ninguém, porque está nas restrições de todos os outros participantes."
+    "draw.failure.giverWithoutReceivers" : {
+      "comment" : "Why the draw is impossible. %@ is the name of the participant who cannot draw anybody.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ não pode tirar ninguém, porque está nas restrições de todos os outros participantes."
           }
         }
       }
     },
-    "draw.failure.onlyMutualPairs": {
-      "comment": "Why the draw is impossible: only draws with two people drawing each other exist, which the app forbids.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Com essas restrições, o único sorteio possível teria duas pessoas tirando uma à outra. Remova alguma restrição ou adicione participantes."
+    "draw.failure.onlyMutualPairs" : {
+      "comment" : "Why the draw is impossible: only draws with two people drawing each other exist, which the app forbids.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com essas restrições, o único sorteio possível teria duas pessoas tirando uma à outra. Remova alguma restrição ou adicione participantes."
           }
         }
       }
     },
-    "draw.failure.receiverWithoutGivers": {
-      "comment": "Why the draw is impossible. %@ is the name of the participant nobody can draw.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ninguém pode tirar %@. Remova uma restrição ou adicione participantes."
+    "draw.failure.receiversShareTooFewGivers" : {
+      "comment" : "Why the draw is impossible. %1$@ is a list of two or more names, such as \"Mãe e Pedro\"; %2$@ is the list of the only people who can draw them.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ só podem ser tirados por %2$@. Remova restrições ou adicione participantes."
           }
         }
       }
     },
-    "draw.failure.receiversShareTooFewGivers": {
-      "comment": "Why the draw is impossible. %1$@ is a list of two or more names, such as \"Mãe e Pedro\"; %2$@ is the list of the only people who can draw them.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ só podem ser tirados por %2$@. Remova restrições ou adicione participantes."
+    "draw.failure.receiverWithoutGivers" : {
+      "comment" : "Why the draw is impossible. %@ is the name of the participant nobody can draw.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguém pode tirar %@. Remova uma restrição ou adicione participantes."
           }
         }
       }
     },
-    "draw.failure.searchLimitReached": {
-      "comment": "Why the draw is impossible: the search gave up without finding a valid draw.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não encontramos um sorteio que respeite todas as restrições. Tente remover algumas."
+    "draw.failure.searchLimitReached" : {
+      "comment" : "Why the draw is impossible: the search gave up without finding a valid draw.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não encontramos um sorteio que respeite todas as restrições. Tente remover algumas."
           }
         }
       }
     },
-    "drawReview.button.checking": {
-      "comment": "Title of the review button while the app checks whether a draw is possible.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verificando as restrições…"
+    "drawReview.button.checking" : {
+      "comment" : "Title of the review button while the app checks whether a draw is possible.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificando as restrições…"
           }
         }
       }
     },
-    "drawReview.button.draw": {
-      "comment": "Main button of the review screen that runs the draw and creates the group.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sortear"
+    "drawReview.button.draw" : {
+      "comment" : "Main button of the review screen that runs the draw and creates the group.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sortear"
           }
         }
       }
     },
-    "drawReview.edit": {
-      "comment": "Button on the summary card of the review that goes back to the group name and rules.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Editar"
+    "drawReview.edit" : {
+      "comment" : "Button on the summary card of the review that goes back to the group name and rules.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar"
           }
         }
       }
     },
-    "drawReview.edit.accessibilityLabel": {
-      "comment": "Accessibility label of the Edit button on the review summary card.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Editar grupo"
+    "drawReview.edit.accessibilityLabel" : {
+      "comment" : "Accessibility label of the Edit button on the review summary card.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar grupo"
           }
         }
       }
     },
-    "drawReview.error.network": {
-      "comment": "Message of the draw error alert when there is no internet.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verifique sua conexão e tente de novo. Se o sorteio já tiver sido salvo, ele aparecerá na sua lista."
+    "drawReview.error.network" : {
+      "comment" : "Message of the draw error alert when there is no internet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifique sua conexão e tente de novo. Se o sorteio já tiver sido salvo, ele aparecerá na sua lista."
           }
         }
       }
     },
-    "drawReview.error.title": {
-      "comment": "Title of the alert shown when the group could not be saved after the draw.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi possível sortear"
+    "drawReview.error.title" : {
+      "comment" : "Title of the alert shown when the group could not be saved after the draw.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível sortear"
           }
         }
       }
     },
-    "drawReview.feasible": {
-      "comment": "Notice on the review screen when a draw that respects every restriction exists.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tudo certo. O sorteio é possível com essas restrições."
+    "drawReview.feasible" : {
+      "comment" : "Notice on the review screen when a draw that respects every restriction exists.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tudo certo. O sorteio é possível com essas restrições."
           }
         }
       }
     },
-    "drawReview.summary.participants": {
-      "comment": "Row title on the review screen, followed by the number of participants.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Participantes"
+    "drawReview.summary.participants" : {
+      "comment" : "Row title on the review screen, followed by the number of participants.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Participantes"
           }
         }
       }
     },
-    "drawReview.summary.restrictions": {
-      "comment": "Row title on the review screen, followed by the number of restrictions.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restrições"
+    "drawReview.summary.restrictions" : {
+      "comment" : "Row title on the review screen, followed by the number of restrictions.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restrições"
           }
         }
       }
     },
-    "drawReview.title": {
-      "comment": "Title of the review screen, step 3 of the creation flow.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Revisão"
+    "drawReview.title" : {
+      "comment" : "Title of the review screen, step 3 of the creation flow.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisão"
           }
         }
       }
     },
-    "drawReview.warning.locked": {
-      "comment": "Warning on the review screen: participants and restrictions are locked after the draw.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Depois do sorteio, não será possível alterar participantes nem restrições."
+    "drawReview.warning.locked" : {
+      "comment" : "Warning on the review screen: participants and restrictions are locked after the draw.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depois do sorteio, não será possível alterar participantes nem restrições."
           }
         }
       }
     },
-    "drawReview.warning.threeParticipants": {
-      "comment": "Warning on the review screen when the group has exactly 3 participants.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Com 3 participantes, quem souber quem tirou consegue descobrir o sorteio inteiro."
+    "drawReview.warning.threeParticipants" : {
+      "comment" : "Warning on the review screen when the group has exactly 3 participants.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com 3 participantes, quem souber quem tirou consegue descobrir o sorteio inteiro."
           }
         }
       }
     },
-    "giftValue.between": {
-      "comment": "Group gift value with a minimum and a maximum. %1$@ is the minimum and %2$@ the maximum, such as \"R$ 100,00\". Shown after a banknote symbol.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entre: %1$@ e %2$@"
+    "giftValue.between" : {
+      "comment" : "Group gift value with a minimum and a maximum. %1$@ is the minimum and %2$@ the maximum, such as \"R$ 100,00\". Shown after a banknote symbol.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entre: %1$@ e %2$@"
           }
         }
       }
     },
-    "giftValue.exact": {
-      "comment": "Group gift value when the minimum and the maximum are the same amount. %@ is a formatted amount, such as \"R$ 200,00\". Shown after a banknote symbol.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Valor: %@"
+    "giftValue.exact" : {
+      "comment" : "Group gift value when the minimum and the maximum are the same amount. %@ is a formatted amount, such as \"R$ 200,00\". Shown after a banknote symbol.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valor: %@"
           }
         }
       }
     },
-    "giftValue.maximum": {
-      "comment": "Group gift value with only a maximum. %@ is a formatted amount, such as \"R$ 200,00\". Shown after a banknote symbol.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Até: %@"
+    "giftValue.inline.between" : {
+      "comment" : "Group gift value with a minimum and a maximum, inside a sentence. %1$@ is the minimum and %2$@ the maximum, such as \"R$ 100,00\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "entre %1$@ e %2$@"
           }
         }
       }
     },
-    "giftValue.minimum": {
-      "comment": "Group gift value with only a minimum. %@ is a formatted amount, such as \"R$ 200,00\". Shown after a banknote symbol.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mínimo: %@"
+    "giftValue.inline.maximum" : {
+      "comment" : "Group gift value with only a maximum, inside a sentence. %@ is a formatted amount, such as \"R$ 200,00\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "até %@"
           }
         }
       }
     },
-    "group.rules.eventDate": {
-      "comment": "Label of the event date in a group summary.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Data"
+    "giftValue.inline.minimum" : {
+      "comment" : "Group gift value with only a minimum, inside a sentence. %@ is a formatted amount, such as \"R$ 100,00\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "a partir de %@"
           }
         }
       }
     },
-    "group.rules.giftValue": {
-      "comment": "Accessibility label of the group's gift value on the access screen card.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Valor do presente"
+    "giftValue.maximum" : {
+      "comment" : "Group gift value with only a maximum. %@ is a formatted amount, such as \"R$ 200,00\". Shown after a banknote symbol.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Até: %@"
           }
         }
       }
     },
-    "group.rules.location": {
-      "comment": "Label of the event location in a group summary.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Local"
+    "giftValue.minimum" : {
+      "comment" : "Group gift value with only a minimum. %@ is a formatted amount, such as \"R$ 200,00\". Shown after a banknote symbol.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A partir de: %@"
           }
         }
       }
     },
-    "group.rules.maxValue": {
-      "comment": "Label of the maximum gift value in a group summary.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Valor máximo"
+    "group.rules.eventDate" : {
+      "comment" : "Label of the event date in a group summary.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data"
           }
         }
       }
     },
-    "group.rules.minValue": {
-      "comment": "Label of the group's minimum gift value in the rules list.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Valor mínimo"
+    "group.rules.giftValue" : {
+      "comment" : "Accessibility label of the group's gift value on the access screen card.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valor do presente"
           }
         }
       }
     },
-    "groupAccess.member.accessibilityHint": {
-      "comment": "Hint of a member row on the access screen.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostra as sugestões de presente"
+    "group.rules.location" : {
+      "comment" : "Label of the event location in a group summary.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local"
           }
         }
       }
     },
-    "groupAccess.memberWishes.footer": {
-      "comment": "Hint below the title of the card that opens the other participants' suggestions.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Veja o que cada pessoa quer ganhar"
+    "group.rules.maxValue" : {
+      "comment" : "Label of the maximum gift value in a group summary.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valor máximo"
           }
         }
       }
     },
-    "groupAccess.myWishes.action.add": {
-      "comment": "Button of the suggestions card when the person has none yet.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adicionar sugestões"
+    "group.rules.minValue" : {
+      "comment" : "Label of the group's minimum gift value in the rules list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valor mínimo"
           }
         }
       }
     },
-    "groupAccess.myWishes.action.addMore": {
-      "comment": "Button of the suggestions card when the person can still add more.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adicionar mais"
+    "groupAccess.member.accessibilityHint" : {
+      "comment" : "Hint of a member row on the access screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra as sugestões de presente"
           }
         }
       }
     },
-    "groupAccess.myWishes.action.view": {
-      "comment": "Button of the suggestions card when the list is full.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ver minhas sugestões"
+    "groupAccess.memberWishes.footer" : {
+      "comment" : "Hint below the title of the card that opens the other participants' suggestions.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veja o que cada pessoa quer ganhar"
           }
         }
       }
     },
-    "groupAccess.myWishes.message.empty": {
-      "comment": "Line of the suggestions card when the person has none yet. The argument is the maximum number of suggestions.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajude quem tirou você: adicione até %#@limit@."
+    "groupAccess.myWishes.action.add" : {
+      "comment" : "Button of the suggestions card when the person has none yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar sugestões"
+          }
+        }
+      }
+    },
+    "groupAccess.myWishes.action.addMore" : {
+      "comment" : "Button of the suggestions card when the person can still add more.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar mais"
+          }
+        }
+      }
+    },
+    "groupAccess.myWishes.action.view" : {
+      "comment" : "Button of the suggestions card when the list is full.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver minhas sugestões"
+          }
+        }
+      }
+    },
+    "groupAccess.myWishes.message.empty" : {
+      "comment" : "Line of the suggestions card when the person has none yet. The argument is the maximum number of suggestions.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajude quem tirou você: adicione até %#@limit@."
           },
-          "substitutions": {
-            "limit": {
-              "argNum": 1,
-              "formatSpecifier": "lld",
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "%arg ideia de presente"
+          "substitutions" : {
+            "limit" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg ideia de presente"
                     }
                   },
-                  "other": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "%arg ideias de presente"
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg ideias de presente"
                     }
                   }
                 }
@@ -695,199 +731,199 @@
         }
       }
     },
-    "groupAccess.myWishes.message.full": {
-      "comment": "Line of the suggestions card when the person reached the maximum number of suggestions.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lista completa. Quem tirou você já pode escolher."
+    "groupAccess.myWishes.message.full" : {
+      "comment" : "Line of the suggestions card when the person reached the maximum number of suggestions.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lista completa. Quem tirou você já pode escolher."
           }
         }
       }
     },
-    "groupAccess.myWishes.message.partial": {
-      "comment": "Line of the suggestions card when the person added some but not all. %1$lld is how many they added; %2$lld is the maximum.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld de %2$lld adicionadas. Que tal mais uma ideia?"
+    "groupAccess.myWishes.message.partial" : {
+      "comment" : "Line of the suggestions card when the person added some but not all. %1$lld is how many they added; %2$lld is the maximum.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld adicionadas. Que tal mais uma ideia?"
           }
         }
       }
     },
-    "groupAccess.myWishes.progress.accessibilityLabel": {
-      "comment": "VoiceOver label of the suggestion count bar. %1$lld is how many were added; %2$lld is the maximum.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld de %2$lld sugestões"
+    "groupAccess.myWishes.progress.accessibilityLabel" : {
+      "comment" : "VoiceOver label of the suggestion count bar. %1$lld is how many were added; %2$lld is the maximum.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld sugestões"
           }
         }
       }
     },
-    "groupAccess.myWishes.title": {
-      "comment": "Title of the card with the person's own gift suggestions on the access screen.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suas sugestões de presente"
+    "groupAccess.myWishes.title" : {
+      "comment" : "Title of the card with the person's own gift suggestions on the access screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suas sugestões de presente"
           }
         }
       }
     },
-    "groupAccess.organizerBlocked.message": {
-      "comment": "Message shown when the organizer's iPhone opens another participant's link.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este link é de outro participante. Como você organiza este grupo, ele não abre neste iPhone para manter o sorteio secreto."
+    "groupAccess.organizerBlocked.message" : {
+      "comment" : "Message shown when the organizer's iPhone opens another participant's link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este link é de outro participante. Como você organiza este grupo, ele não abre neste iPhone para manter o sorteio secreto."
           }
         }
       }
     },
-    "groupAccess.organizerBlocked.title": {
-      "comment": "Title shown when the organizer's iPhone opens another participant's link.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Link de outra pessoa"
+    "groupAccess.organizerBlocked.title" : {
+      "comment" : "Title shown when the organizer's iPhone opens another participant's link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link de outra pessoa"
           }
         }
       }
     },
-    "groupAccess.ownerNotice": {
-      "comment": "Note below the reveal card. %@ is the name of the link owner.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não é %@? Não pressione: o sorteio é secreto."
+    "groupAccess.ownerNotice" : {
+      "comment" : "Note below the reveal card. %@ is the name of the link owner.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não é %@? Não pressione: o sorteio é secreto."
           }
         }
       }
     },
-    "groupAccess.reveal.owner": {
-      "comment": "Capsule at the top of the reveal card telling whose link it is. %@ is the owner's name.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Link de %@"
+    "groupAccess.reveal.owner" : {
+      "comment" : "Capsule at the top of the reveal card telling whose link it is. %@ is the owner's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link de %@"
           }
         }
       }
     },
-    "groupAccess.reveal.title": {
-      "comment": "Title of the reveal card on the access screen, before and after the first reveal.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pressione para revelar quem você tirou"
+    "groupAccess.reveal.title" : {
+      "comment" : "Title of the reveal card on the access screen, before and after the first reveal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pressione para revelar quem você tirou"
           }
         }
       }
     },
-    "groupAccess.revealedAt": {
-      "comment": "Message below the reveal card title after the first reveal. %1$@ is the date, such as \"12 de dezembro\"; %2$@ is the time, such as \"20:14\".",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Revelado pela primeira vez em %1$@ às %2$@"
+    "groupAccess.revealedAt" : {
+      "comment" : "Message below the reveal card title after the first reveal. %1$@ is the date, such as \"12 de dezembro\"; %2$@ is the time, such as \"20:14\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revelado pela primeira vez em %1$@ às %2$@"
           }
         }
       }
     },
-    "groupAccess.section.memberWishes": {
-      "comment": "Title of the card on the access screen that opens the other participants' suggestions.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sugestões dos outros participantes"
+    "groupAccess.section.memberWishes" : {
+      "comment" : "Title of the card on the access screen that opens the other participants' suggestions.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sugestões dos outros participantes"
           }
         }
       }
     },
-    "groupAccess.status.accessibilityLabel": {
-      "comment": "Accessibility label of the paper plane button in the bar of the access screen, shown only on the organizer's own link. It opens the status screen to send the links.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviar links do grupo"
+    "groupAccess.status.accessibilityLabel" : {
+      "comment" : "Accessibility label of the paper plane button in the bar of the access screen, shown only on the organizer's own link. It opens the status screen to send the links.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar links do grupo"
           }
         }
       }
     },
-    "groupList.backButton": {
-      "comment": "Back button title on screens opened from the group list.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grupos"
+    "groupList.backButton" : {
+      "comment" : "Back button title on screens opened from the group list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grupos"
           }
         }
       }
     },
-    "groupList.cell.noDate": {
-      "comment": "Shown in place of the event date on a group card when the group has no date.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sem data definida"
+    "groupList.cell.noDate" : {
+      "comment" : "Shown in place of the event date on a group card when the group has no date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem data definida"
           }
         }
       }
     },
-    "groupList.cell.subtitle": {
-      "comment": "Subtitle of a group card. %1$@ is the formatted event date, such as \"24 de dezembro\", or \"Sem data definida\"; the second argument is the number of participants.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ · %#@participants@"
+    "groupList.cell.subtitle" : {
+      "comment" : "Subtitle of a group card. %1$@ is the formatted event date, such as \"24 de dezembro\", or \"Sem data definida\"; the second argument is the number of participants.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %#@participants@"
           },
-          "substitutions": {
-            "participants": {
-              "argNum": 2,
-              "formatSpecifier": "lld",
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "%arg participante"
+          "substitutions" : {
+            "participants" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg participante"
                     }
                   },
-                  "other": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "%arg participantes"
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg participantes"
                     }
                   }
                 }
@@ -897,163 +933,163 @@
         }
       }
     },
-    "groupList.createButton.accessibilityLabel": {
-      "comment": "VoiceOver label of the + button in the group list navigation bar.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Criar grupo"
+    "groupList.createButton.accessibilityLabel" : {
+      "comment" : "VoiceOver label of the + button in the group list navigation bar.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar grupo"
           }
         }
       }
     },
-    "groupList.createButton.title": {
-      "comment": "Bottom button of the group list that starts creating a group.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Criar novo grupo"
+    "groupList.createButton.title" : {
+      "comment" : "Bottom button of the group list that starts creating a group.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar novo grupo"
           }
         }
       }
     },
-    "groupList.empty.message": {
-      "comment": "Message below the title of the group list empty state.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crie um grupo para sortear o amigo secreto, ou abra o link que alguém mandou para você."
+    "groupList.empty.message" : {
+      "comment" : "Message below the title of the group list empty state.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crie um grupo para sortear o amigo secreto, ou abra o link que alguém mandou para você."
           }
         }
       }
     },
-    "groupList.empty.title": {
-      "comment": "Title of the group list empty state, shown when the person has no groups.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nenhum grupo por aqui"
+    "groupList.empty.title" : {
+      "comment" : "Title of the group list empty state, shown when the person has no groups.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum grupo por aqui"
           }
         }
       }
     },
-    "groupList.error.message": {
-      "comment": "Error state title on the group list when the groups cannot be loaded.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi possível carregar seus grupos."
+    "groupList.error.message" : {
+      "comment" : "Error state title on the group list when the groups cannot be loaded.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar seus grupos."
           }
         }
       }
     },
-    "groupList.section.organized": {
-      "comment": "Title of the group list section with the groups this device organizes, shown in uppercase.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Organizados por você"
+    "groupList.section.organized" : {
+      "comment" : "Title of the group list section with the groups this device organizes, shown in uppercase.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Organizados por você"
           }
         }
       }
     },
-    "groupList.section.participating": {
-      "comment": "Title of the group list section with the groups this device takes part in, shown in uppercase.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Participando"
+    "groupList.section.participating" : {
+      "comment" : "Title of the group list section with the groups this device takes part in, shown in uppercase.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Participando"
           }
         }
       }
     },
-    "groupList.subtitle": {
-      "comment": "Subtitle below the title of the group list.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seus sorteios de fim de ano"
+    "groupList.subtitle" : {
+      "comment" : "Subtitle below the title of the group list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus sorteios de fim de ano"
           }
         }
       }
     },
-    "groupList.title": {
-      "comment": "Large navigation title of the group list, the first screen of the app.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seus grupos"
+    "groupList.title" : {
+      "comment" : "Large navigation title of the group list, the first screen of the app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus grupos"
           }
         }
       }
     },
-    "groupMembers.footer": {
-      "comment": "Footer below the other participants' list, pointing to where the person's own list is.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sua própria lista fica em “Suas sugestões de presente”, na tela do grupo."
+    "groupMembers.footer" : {
+      "comment" : "Footer below the other participants' list, pointing to where the person's own list is.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua própria lista fica em “Suas sugestões de presente”, na tela do grupo."
           }
         }
       }
     },
-    "groupMembers.row.accessibilityLabel": {
-      "comment": "VoiceOver label of a person's row on the other participants' list. %1$@ is the name; %2$@ is the status, such as \"3 sugestões\".",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, %2$@"
+    "groupMembers.row.accessibilityLabel" : {
+      "comment" : "VoiceOver label of a person's row on the other participants' list. %1$@ is the name; %2$@ is the status, such as \"3 sugestões\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
           }
         }
       }
     },
-    "groupMembers.section.count": {
-      "comment": "Header of the other participants' list. The argument is how many people are listed.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%#@participants@"
+    "groupMembers.section.count" : {
+      "comment" : "Header of the other participants' list. The argument is how many people are listed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@participants@"
           },
-          "substitutions": {
-            "participants": {
-              "argNum": 1,
-              "formatSpecifier": "lld",
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "%arg participante"
+          "substitutions" : {
+            "participants" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg participante"
                     }
                   },
-                  "other": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "%arg participantes"
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg participantes"
                     }
                   }
                 }
@@ -1063,31 +1099,31 @@
         }
       }
     },
-    "groupMembers.status.count": {
-      "comment": "Status below a person's name on the other participants' list. The argument is how many suggestions they added.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%#@suggestions@"
+    "groupMembers.status.count" : {
+      "comment" : "Status below a person's name on the other participants' list. The argument is how many suggestions they added.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@suggestions@"
           },
-          "substitutions": {
-            "suggestions": {
-              "argNum": 1,
-              "formatSpecifier": "lld",
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "%arg sugestão"
+          "substitutions" : {
+            "suggestions" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg sugestão"
                     }
                   },
-                  "other": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "%arg sugestões"
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg sugestões"
                     }
                   }
                 }
@@ -1097,1055 +1133,1079 @@
         }
       }
     },
-    "groupMembers.status.empty": {
-      "comment": "Status below a person's name on the other participants' list when they have no suggestions yet.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ainda não adicionou sugestões"
+    "groupMembers.status.empty" : {
+      "comment" : "Status below a person's name on the other participants' list when they have no suggestions yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não adicionou sugestões"
           }
         }
       }
     },
-    "groupMembers.subtitle": {
-      "comment": "Hint below the title of the other participants' list.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toque em alguém para ver o que essa pessoa quer ganhar."
+    "groupMembers.subtitle" : {
+      "comment" : "Hint below the title of the other participants' list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque em alguém para ver o que essa pessoa quer ganhar."
           }
         }
       }
     },
-    "groupMembers.title": {
-      "comment": "Title of the screen that lists the other participants of the group, each opening their gift suggestions.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sugestões dos outros participantes"
+    "groupMembers.title" : {
+      "comment" : "Title of the screen that lists the other participants of the group, each opening their gift suggestions.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sugestões dos outros participantes"
           }
         }
       }
     },
-    "groupRules.eventDate.error.past": {
-      "comment": "Error below the event date when it is before today.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A data não pode ser anterior a hoje."
+    "groupRules.eventDate.error.past" : {
+      "comment" : "Error below the event date when it is before today.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A data não pode ser anterior a hoje."
           }
         }
       }
     },
-    "groupRules.eventDate.error.tooFar": {
-      "comment": "Error below the event date when it is more than one year from today.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escolha uma data até daqui a 1 ano."
+    "groupRules.eventDate.error.tooFar" : {
+      "comment" : "Error below the event date when it is more than one year from today.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha uma data até daqui a 1 ano."
           }
         }
       }
     },
-    "groupRules.eventDate.label": {
-      "comment": "Label next to the event date picker.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Data"
+    "groupRules.eventDate.label" : {
+      "comment" : "Label next to the event date picker.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data"
           }
         }
       }
     },
-    "groupRules.eventDate.toggle": {
-      "comment": "Switch that adds an event date. Also the VoiceOver label of the date picker.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Data da confraternização"
+    "groupRules.eventDate.toggle" : {
+      "comment" : "Switch that adds an event date. Also the VoiceOver label of the date picker.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data da confraternização"
           }
         }
       }
     },
-    "groupRules.location.label": {
-      "comment": "Label of the event location field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Local"
+    "groupRules.location.label" : {
+      "comment" : "Label of the event location field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local"
           }
         }
       }
     },
-    "groupRules.location.placeholder": {
-      "comment": "Placeholder of the event location field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ex.: Casa da vó"
+    "groupRules.location.placeholder" : {
+      "comment" : "Placeholder of the event location field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ex.: Casa da vó"
           }
         }
       }
     },
-    "groupRules.maxValue.error.tooHigh": {
-      "comment": "Error below the minimum or maximum gift value when it is above the limit. %@ is the formatted limit, such as R$ 100.000,00.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O valor máximo permitido é %@."
+    "groupRules.maxValue.error.tooHigh" : {
+      "comment" : "Error below the minimum or maximum gift value when it is above the limit. %@ is the formatted limit, such as R$ 100.000,00.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O valor máximo permitido é %@."
           }
         }
       }
     },
-    "groupRules.maxValue.error.zero": {
-      "comment": "Error below the minimum or maximum gift value when it is zero.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Informe um valor maior que zero."
+    "groupRules.maxValue.error.zero" : {
+      "comment" : "Error below the minimum or maximum gift value when it is zero.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe um valor maior que zero."
           }
         }
       }
     },
-    "groupRules.maxValue.label": {
-      "comment": "Label of the maximum gift value field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Valor máximo"
+    "groupRules.maxValue.label" : {
+      "comment" : "Label of the maximum gift value field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valor máximo"
           }
         }
       }
     },
-    "groupRules.maxValue.placeholder": {
-      "comment": "Placeholder of the maximum gift value field when no value is set.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sem limite"
+    "groupRules.maxValue.placeholder" : {
+      "comment" : "Placeholder of the maximum gift value field when no value is set.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem limite"
           }
         }
       }
     },
-    "groupRules.minValue.error.aboveMax": {
-      "comment": "Error below the minimum gift value field when it is higher than the maximum.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O valor mínimo não pode ser maior que o máximo."
+    "groupRules.minValue.error.aboveMax" : {
+      "comment" : "Error below the minimum gift value field when it is higher than the maximum.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O valor mínimo não pode ser maior que o máximo."
           }
         }
       }
     },
-    "groupRules.minValue.label": {
-      "comment": "Title of the minimum gift value field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Valor mínimo"
+    "groupRules.minValue.label" : {
+      "comment" : "Title of the minimum gift value field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valor mínimo"
           }
         }
       }
     },
-    "groupRules.minValue.placeholder": {
-      "comment": "Placeholder of the minimum gift value field, which is optional.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sem mínimo"
+    "groupRules.minValue.placeholder" : {
+      "comment" : "Placeholder of the minimum gift value field, which is optional.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem mínimo"
           }
         }
       }
     },
-    "groupRules.name.accessibilityLabel": {
-      "comment": "VoiceOver label of the required group name field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nome do grupo, obrigatório"
+    "groupRules.name.accessibilityLabel" : {
+      "comment" : "VoiceOver label of the required group name field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome do grupo, obrigatório"
           }
         }
       }
     },
-    "groupRules.name.error.empty": {
-      "comment": "Error below the group name when it is empty.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Informe o nome do grupo."
+    "groupRules.name.error.empty" : {
+      "comment" : "Error below the group name when it is empty.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe o nome do grupo."
           }
         }
       }
     },
-    "groupRules.name.label": {
-      "comment": "Label of the group name field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nome do grupo"
+    "groupRules.name.label" : {
+      "comment" : "Label of the group name field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome do grupo"
           }
         }
       }
     },
-    "groupRules.name.placeholder": {
-      "comment": "Placeholder of the group name field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ex.: Família 2026"
+    "groupRules.name.placeholder" : {
+      "comment" : "Placeholder of the group name field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ex.: Família 2026"
           }
         }
       }
     },
-    "groupRules.next": {
-      "comment": "Bottom button of the rules step that goes to the participants step.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Próximo: participantes"
+    "groupRules.next" : {
+      "comment" : "Bottom button of the rules step that goes to the participants step.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximo: participantes"
           }
         }
       }
     },
-    "groupRules.notes.footer": {
-      "comment": "Footer below the notes field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todos os participantes veem estas regras."
+    "groupRules.notes.footer" : {
+      "comment" : "Footer below the notes field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os participantes veem estas regras."
           }
         }
       }
     },
-    "groupRules.notes.label": {
-      "comment": "Label of the group notes field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Observações"
+    "groupRules.notes.label" : {
+      "comment" : "Label of the group notes field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Observações"
           }
         }
       }
     },
-    "groupRules.notes.placeholder": {
-      "comment": "Placeholder of the group notes field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ex.: tema, horário"
+    "groupRules.notes.placeholder" : {
+      "comment" : "Placeholder of the group notes field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ex.: tema, horário"
           }
         }
       }
     },
-    "groupRules.section.rules": {
-      "comment": "Header of the section with the optional group rules.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Regras (opcional)"
+    "groupRules.section.rules" : {
+      "comment" : "Header of the section with the optional group rules.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regras (opcional)"
           }
         }
       }
     },
-    "groupRules.title": {
-      "comment": "Title of step 1 of the group creation flow.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Novo grupo"
+    "groupRules.title" : {
+      "comment" : "Title of step 1 of the group creation flow.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo grupo"
           }
         }
       }
     },
-    "groupStatus.button.resend": {
-      "comment": "Button on a participant's row when their link was already sent once.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reenviar"
+    "groupStatus.button.resend" : {
+      "comment" : "Button on a participant's row when their link was already sent once.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reenviar"
           }
         }
       }
     },
-    "groupStatus.button.resend.accessibilityLabel": {
-      "comment": "VoiceOver action on a participant's row when the link was already sent. %@ is the participant's name.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reenviar link para %@"
+    "groupStatus.button.resend.accessibilityLabel" : {
+      "comment" : "VoiceOver action on a participant's row when the link was already sent. %@ is the participant's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reenviar link para %@"
           }
         }
       }
     },
-    "groupStatus.button.share": {
-      "comment": "Button on a participant's row that opens the share sheet with their personal link.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviar"
+    "groupStatus.button.share" : {
+      "comment" : "Button on a participant's row that opens the share sheet with their personal link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar"
           }
         }
       }
     },
-    "groupStatus.button.share.accessibilityLabel": {
-      "comment": "VoiceOver action on a participant's row. %@ is the participant's name.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviar link para %@"
+    "groupStatus.button.share.accessibilityLabel" : {
+      "comment" : "VoiceOver action on a participant's row. %@ is the participant's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar link para %@"
           }
         }
       }
     },
-    "groupStatus.delete.confirm": {
-      "comment": "Destructive button of the alert that confirms deleting a group.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Excluir"
+    "groupStatus.delete.confirm" : {
+      "comment" : "Destructive button of the alert that confirms deleting a group.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir"
           }
         }
       }
     },
-    "groupStatus.delete.error": {
-      "comment": "Title of the alert shown when deleting the group failed for a reason other than the connection.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi possível excluir o grupo."
+    "groupStatus.delete.error" : {
+      "comment" : "Title of the alert shown when deleting the group failed for a reason other than the connection.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível excluir o grupo."
           }
         }
       }
     },
-    "groupStatus.delete.message": {
-      "comment": "Message of the alert that confirms deleting a group.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Os links enviados deixarão de funcionar. Essa ação não pode ser desfeita."
+    "groupStatus.delete.message" : {
+      "comment" : "Message of the alert that confirms deleting a group.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os links enviados deixarão de funcionar. Essa ação não pode ser desfeita."
           }
         }
       }
     },
-    "groupStatus.delete.progress": {
-      "comment": "Shown with a spinner while the group is being deleted.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Excluindo grupo…"
+    "groupStatus.delete.progress" : {
+      "comment" : "Shown with a spinner while the group is being deleted.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluindo grupo…"
           }
         }
       }
     },
-    "groupStatus.delete.title": {
-      "comment": "Title of the alert that confirms deleting a group. %@ is the group name.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Excluir “%@”?"
+    "groupStatus.delete.title" : {
+      "comment" : "Title of the alert that confirms deleting a group. %@ is the group name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir “%@”?"
           }
         }
       }
     },
-    "groupStatus.error.lostAccess": {
-      "comment": "Shown when another iPhone recovered the group and this device is no longer its organizer.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este grupo agora é administrado em outro aparelho."
+    "groupStatus.error.lostAccess" : {
+      "comment" : "Shown when another iPhone recovered the group and this device is no longer its organizer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este grupo agora é administrado em outro aparelho."
           }
         }
       }
     },
-    "groupStatus.error.notFound": {
-      "comment": "Shown when the group was deleted or expired.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este grupo não existe mais."
+    "groupStatus.error.notFound" : {
+      "comment" : "Shown when the group was deleted or expired.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este grupo não existe mais."
           }
         }
       }
     },
-    "groupStatus.error.statusUpdate": {
-      "comment": "Alert shown when a completed send could not be recorded on the server.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi possível atualizar o status do envio."
+    "groupStatus.error.statusUpdate" : {
+      "comment" : "Alert shown when a completed send could not be recorded on the server.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível atualizar o status do envio."
           }
         }
       }
     },
-    "groupStatus.hero.message": {
-      "comment": "Message below the title of the group status screen.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envie o link de cada pessoa. Só ela vai ver quem tirou."
+    "groupStatus.hero.message" : {
+      "comment" : "Message below the title of the group status screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envie o link de cada pessoa. Só ela vai ver quem tirou."
           }
         }
       }
     },
-    "groupStatus.hero.title": {
-      "comment": "Title at the top of the organizer's group status screen.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sorteio feito!"
+    "groupStatus.hero.title" : {
+      "comment" : "Title at the top of the organizer's group status screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorteio feito!"
           }
         }
       }
     },
-    "groupStatus.lostAccess.action": {
-      "comment": "Button that goes back to the group list after this device lost the group.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voltar para os grupos"
+    "groupStatus.lostAccess.action" : {
+      "comment" : "Button that goes back to the group list after this device lost the group.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltar para os grupos"
           }
         }
       }
     },
-    "groupStatus.menu.accessibilityLabel": {
-      "comment": "Accessibility label of the button that opens the group options menu on the status screen.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opções do grupo"
+    "groupStatus.menu.accessibilityLabel" : {
+      "comment" : "Accessibility label of the button that opens the group options menu on the status screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opções do grupo"
           }
         }
       }
     },
-    "groupStatus.menu.delete": {
-      "comment": "Destructive item of the group options menu.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Excluir grupo"
+    "groupStatus.menu.delete" : {
+      "comment" : "Destructive item of the group options menu.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir grupo"
           }
         }
       }
     },
-    "groupStatus.menu.recoveryLink": {
-      "comment": "Item of the group options menu that shares the recovery link again.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Link de recuperação"
+    "groupStatus.menu.recoveryLink" : {
+      "comment" : "Item of the group options menu that shares the recovery link again.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link de recuperação"
           }
         }
       }
     },
-    "groupStatus.menu.shareMessage": {
-      "comment": "Item of the group options menu that opens the share message editor.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mensagem de envio"
+    "groupStatus.menu.shareMessage" : {
+      "comment" : "Item of the group options menu that opens the share message editor.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensagem de envio"
           }
         }
       }
     },
-    "groupStatus.organizer.myDraw": {
-      "comment": "Button on the organizer's own row that opens their own draw.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Meu sorteio"
+    "groupStatus.organizer.myDraw" : {
+      "comment" : "Button on the organizer's own row that opens their own draw.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meu sorteio"
           }
         }
       }
     },
-    "groupStatus.organizer.name": {
-      "comment": "Name on the organizer's own row. %@ is the organizer's name.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ (você)"
+    "groupStatus.organizer.name" : {
+      "comment" : "Name on the organizer's own row. %@ is the organizer's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (você)"
           }
         }
       }
     },
-    "groupStatus.privacyNote": {
-      "comment": "Note at the bottom of the group status screen explaining that the organizer never sees the draw result.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Como organizador, você vê só o status. O resultado de cada pessoa fica escondido, inclusive de você."
+    "groupStatus.privacyNote" : {
+      "comment" : "Note at the bottom of the group status screen explaining that the organizer never sees the draw result.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como organizador, você vê só o status. O resultado de cada pessoa fica escondido, inclusive de você."
           }
         }
       }
     },
-    "groupStatus.recovery.shareMessage": {
-      "comment": "Text shared with the recovery link. %1$@ is the group name; %2$@ is the link.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Link de recuperação do amigo secreto “%1$@” no Sortix. Use só se trocar de iPhone e não envie para ninguém: %2$@"
+    "groupStatus.recovery.shareMessage" : {
+      "comment" : "Text shared with the recovery link. %1$@ is the group name; %2$@ is the link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link de recuperação do amigo secreto “%1$@” no Sortix. Use só se trocar de iPhone e não envie para ninguém: %2$@"
           }
         }
       }
     },
-    "groupStatus.recoveryCard.action": {
-      "comment": "Button on the recovery card that opens the share sheet with the recovery link.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guardar link"
+    "groupStatus.recoveryCard.action" : {
+      "comment" : "Button on the recovery card that opens the share sheet with the recovery link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar link"
           }
         }
       }
     },
-    "groupStatus.recoveryCard.message": {
-      "comment": "Message of the recovery link card on the status screen.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se você trocar de iPhone, ele devolve o acesso a este grupo e ao seu sorteio. Não envie para ninguém."
+    "groupStatus.recoveryCard.message" : {
+      "comment" : "Message of the recovery link card on the status screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se você trocar de iPhone, ele devolve o acesso a este grupo e ao seu sorteio. Não envie para ninguém."
           }
         }
       }
     },
-    "groupStatus.recoveryCard.title": {
-      "comment": "Title of the card on the status screen that asks the organizer to save the recovery link.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guarde seu link de recuperação"
+    "groupStatus.recoveryCard.title" : {
+      "comment" : "Title of the card on the status screen that asks the organizer to save the recovery link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarde seu link de recuperação"
           }
         }
       }
     },
-    "groupStatus.row.accessibilityLabel": {
-      "comment": "VoiceOver label of a participant's row. %1$@ is the name; %2$@ is the link status, such as \"Link enviado\".",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, %2$@"
+    "groupStatus.row.accessibilityLabel" : {
+      "comment" : "VoiceOver label of a participant's row. %1$@ is the name; %2$@ is the link status, such as \"Link enviado\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
           }
         }
       }
     },
-    "groupStatus.rules.accessibilityLabel": {
-      "comment": "Accessibility label of the info button that shows the group rules on the status screen.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ver regras do grupo"
+    "groupStatus.rules.accessibilityLabel" : {
+      "comment" : "Accessibility label of the info button that shows the group rules on the status screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver regras do grupo"
           }
         }
       }
     },
-    "groupStatus.rules.empty": {
-      "comment": "Message of the group rules alert when the group has no rules.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nenhuma regra definida."
+    "groupStatus.rules.empty" : {
+      "comment" : "Message of the group rules alert when the group has no rules.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma regra definida."
           }
         }
       }
     },
-    "groupStatus.rules.line": {
-      "comment": "One line of the group rules alert. %1$@ is the rule name, such as \"Valor máximo\"; %2$@ is its value.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@: %2$@"
+    "groupStatus.rules.line" : {
+      "comment" : "One line of the group rules alert. %1$@ is the rule name, such as \"Valor máximo\"; %2$@ is its value.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@"
           }
         }
       }
     },
-    "groupStatus.rules.title": {
-      "comment": "Title of the alert that shows the group rules.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Regras do grupo"
+    "groupStatus.rules.title" : {
+      "comment" : "Title of the alert that shows the group rules.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regras do grupo"
           }
         }
       }
     },
-    "groupStatus.section.sentCount": {
-      "comment": "Trailing text of the participants list title on the group status screen. %1$lld is how many links were sent; %2$lld is how many people receive a link (always 2 or more, the organizer is not counted).",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld de %2$lld enviados"
+    "groupStatus.section.sentCount" : {
+      "comment" : "Trailing text of the participants list title on the group status screen. %1$lld is how many links were sent; %2$lld is how many people receive a link (always 2 or more, the organizer is not counted).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld enviados"
           }
         }
       }
     },
-    "groupStatus.sendOptions.otherApps": {
-      "comment": "Send option that opens the share sheet.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outros apps"
+    "groupStatus.sendOptions.otherApps" : {
+      "comment" : "Send option that opens the share sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outros apps"
           }
         }
       }
     },
-    "groupStatus.sendOptions.title": {
-      "comment": "Title of the send options for a participant picked from the address book. %@ is the participant's name.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviar link para %@"
+    "groupStatus.sendOptions.title" : {
+      "comment" : "Title of the send options for a participant picked from the address book. %@ is the participant's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar link para %@"
           }
         }
       }
     },
-    "groupStatus.sendOptions.whatsApp": {
-      "comment": "Send option that opens a WhatsApp chat with the participant, with the message typed.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WhatsApp"
+    "groupStatus.sendOptions.whatsApp" : {
+      "comment" : "Send option that opens a WhatsApp chat with the participant, with the message typed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WhatsApp"
           }
         }
       }
     },
-    "groupStatus.share.message": {
-      "comment": "Text sent through the share sheet with a participant's personal link. %1$@ is the participant's name; %2$@ is the group name; %3$@ is the link.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oi, %1$@! Você está no amigo secreto “%2$@”. Este é o seu link pessoal para descobrir quem você tirou. Não encaminhe para ninguém: %3$@"
+    "groupStatus.share.message" : {
+      "comment" : "Text sent through the share sheet with a participant's personal link. %1$@ is the participant's name; %2$@ is the group name; %3$@ is the link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oi, %1$@! Você está no amigo secreto “%2$@”. Este é o seu link pessoal para descobrir quem você tirou. Não encaminhe para ninguém: %3$@"
           }
         }
       }
     },
-    "groupStatus.status.notShared": {
-      "comment": "Status of a participant whose link was never sent.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Link não enviado"
+    "groupStatus.status.notShared" : {
+      "comment" : "Status of a participant whose link was never sent.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link não enviado"
           }
         }
       }
     },
-    "groupStatus.status.organizer": {
-      "comment": "Status of the organizer's own row on the group status screen.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seu link está pronto"
+    "groupStatus.status.organizer" : {
+      "comment" : "Status of the organizer's own row on the group status screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu link está pronto"
           }
         }
       }
     },
-    "groupStatus.status.revealed": {
-      "comment": "Status of a participant who already revealed who they drew.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Já revelou"
+    "groupStatus.status.revealed" : {
+      "comment" : "Status of a participant who already revealed who they drew.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Já revelou"
           }
         }
       }
     },
-    "groupStatus.status.shared": {
-      "comment": "Status of a participant whose link was sent but who has not revealed yet.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Link enviado"
+    "groupStatus.status.shared" : {
+      "comment" : "Status of a participant whose link was sent but who has not revealed yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link enviado"
           }
         }
       }
     },
-    "memberWishes.remove.message": {
-      "comment": "Message of the confirmation before the organizer removes someone else's suggestion. %1$@ is the suggestion description; %2$@ is the person's name.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%1$@”, de %2$@, deixará de aparecer para todo o grupo."
+    "memberWishes.remove.message" : {
+      "comment" : "Message of the confirmation before the organizer removes someone else's suggestion. %1$@ is the suggestion description; %2$@ is the person's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%1$@”, de %2$@, deixará de aparecer para todo o grupo."
           }
         }
       }
     },
-    "memberWishes.section.title": {
-      "comment": "Section title above someone else's gift suggestions, below their name.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sugestões de presente"
+    "memberWishes.section.title" : {
+      "comment" : "Section title above someone else's gift suggestions, below their name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sugestões de presente"
           }
         }
       }
     },
-    "myWishes.action.edit": {
-      "comment": "Swipe action and VoiceOver action that edits a suggestion.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Editar"
+    "myWishes.action.edit" : {
+      "comment" : "Swipe action and VoiceOver action that edits a suggestion.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar"
           }
         }
       }
     },
-    "myWishes.action.remove": {
-      "comment": "Swipe action and VoiceOver action that removes a suggestion.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remover"
+    "myWishes.action.remove" : {
+      "comment" : "Swipe action and VoiceOver action that removes a suggestion.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover"
           }
         }
       }
     },
-    "myWishes.announcement.removed": {
-      "comment": "VoiceOver announcement after a suggestion is removed.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sugestão removida"
+    "myWishes.announcement.removed" : {
+      "comment" : "VoiceOver announcement after a suggestion is removed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sugestão removida"
           }
         }
       }
     },
-    "myWishes.announcement.saved": {
-      "comment": "VoiceOver announcement after a suggestion is saved.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sugestão salva"
+    "myWishes.announcement.saved" : {
+      "comment" : "VoiceOver announcement after a suggestion is saved.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sugestão salva"
           }
         }
       }
     },
-    "myWishes.button.add": {
-      "comment": "Button that opens the form to add a gift suggestion.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adicionar sugestão"
+    "myWishes.button.add" : {
+      "comment" : "Button that opens the form to add a gift suggestion.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar sugestão"
           }
         }
       }
     },
-    "myWishes.empty": {
-      "comment": "Message shown when the person has no suggestions yet.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O que você quer ganhar?"
+    "myWishes.empty" : {
+      "comment" : "Message shown when the person has no suggestions yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que você quer ganhar?"
           }
         }
       }
     },
-    "myWishes.intro": {
-      "comment": "Text at the top of the person's own suggestions.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quem tirar você verá estas sugestões."
+    "myWishes.empty.message" : {
+      "comment" : "Below the title of the empty suggestions list, when the group has no gift value.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sugira opções de presente para quem te tirou."
           }
         }
       }
     },
-    "myWishes.limitReached": {
-      "comment": "Shown instead of the add button when the limit is reached. Argument: the maximum number of suggestions.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Você já tem %lld sugestões. Para incluir outra, edite ou remova uma."
+    "myWishes.empty.messageWithGiftValue" : {
+      "comment" : "Below the title of the empty suggestions list, when the group has a gift value. %@ is the gift value phrase (giftValue.inline.*), such as \"até R$ 200,00\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sugira opções para quem te tirou. As sugestões devem atender o limite definido pelo grupo: %@."
           }
         }
       }
     },
-    "myWishes.remove.message": {
-      "comment": "Message of the remove confirmation. Argument: the suggestion's description.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” deixará de aparecer para quem tirou você."
+    "myWishes.intro" : {
+      "comment" : "Text at the top of the person's own suggestions, when there is at least one.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quem tirar você verá estas sugestões."
           }
         }
       }
     },
-    "myWishes.remove.title": {
-      "comment": "Title of the confirmation before removing a suggestion.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remover sugestão?"
+    "myWishes.limitReached" : {
+      "comment" : "Shown instead of the add button when the limit is reached. Argument: the maximum number of suggestions.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você já tem %lld sugestões. Para incluir outra, edite ou remova uma."
           }
         }
       }
     },
-    "myWishes.termsNotice": {
-      "comment": "Tappable line below the suggestions that opens the terms of use page.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ao adicionar sugestões, você concorda com os Termos de uso."
+    "myWishes.remove.message" : {
+      "comment" : "Message of the remove confirmation. Argument: the suggestion's description.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” deixará de aparecer para quem tirou você."
           }
         }
       }
     },
-    "myWishes.title": {
-      "comment": "Title of the screen with the person's own gift suggestions.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Minhas sugestões"
+    "myWishes.remove.title" : {
+      "comment" : "Title of the confirmation before removing a suggestion.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover sugestão?"
           }
         }
       }
     },
-    "participantDetail.done": {
-      "comment": "Button that closes the participant detail.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Concluir"
+    "myWishes.termsNotice" : {
+      "comment" : "Tappable line below the suggestions that opens the terms of use page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ao adicionar sugestões, você concorda com os Termos de uso."
           }
         }
       }
     },
-    "participantDetail.name.placeholder": {
-      "comment": "Placeholder of a participant's name field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nome"
+    "myWishes.title" : {
+      "comment" : "Title of the screen with the person's own gift suggestions.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minhas sugestões"
           }
         }
       }
     },
-    "participantDetail.organizer.namePlaceholder": {
-      "comment": "Placeholder and title for the organizer while their name is empty.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seu nome"
+    "participantDetail.done" : {
+      "comment" : "Button that closes the participant detail.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concluir"
           }
         }
       }
     },
-    "participantDetail.remove": {
-      "comment": "Destructive button that removes the participant from the group being created.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remover participante"
+    "participantDetail.name.placeholder" : {
+      "comment" : "Placeholder of a participant's name field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome"
           }
         }
       }
     },
-    "participantDetail.restrictions.empty": {
-      "comment": "Shown in the restrictions section when the group has no other participants.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adicione outros participantes para definir restrições."
+    "participantDetail.organizer.namePlaceholder" : {
+      "comment" : "Placeholder and title for the organizer while their name is empty.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu nome"
           }
         }
       }
     },
-    "participantDetail.restrictions.none": {
-      "comment": "Footer of the restrictions list when nothing is marked. %@ is the participant name.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ pode tirar qualquer pessoa."
+    "participantDetail.remove" : {
+      "comment" : "Destructive button that removes the participant from the group being created.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover participante"
           }
         }
       }
     },
-    "participantDetail.restrictions.summary": {
-      "comment": "Footer of the restrictions list. %lld is the number of people this participant cannot draw.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld pessoa selecionada. Toque para marcar ou desmarcar."
+    "participantDetail.restrictions.empty" : {
+      "comment" : "Shown in the restrictions section when the group has no other participants.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione outros participantes para definir restrições."
+          }
+        }
+      }
+    },
+    "participantDetail.restrictions.none" : {
+      "comment" : "Footer of the restrictions list when nothing is marked. %@ is the participant name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ pode tirar qualquer pessoa."
+          }
+        }
+      }
+    },
+    "participantDetail.restrictions.summary" : {
+      "comment" : "Footer of the restrictions list. %lld is the number of people this participant cannot draw.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld pessoa selecionada. Toque para marcar ou desmarcar."
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld pessoas selecionadas. Toque para marcar ou desmarcar."
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld pessoas selecionadas. Toque para marcar ou desmarcar."
                 }
               }
             }
@@ -2153,155 +2213,155 @@
         }
       }
     },
-    "participantDetail.section.name": {
-      "comment": "Header of the name section in the participant detail. Also the VoiceOver label of the name field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nome"
+    "participantDetail.section.name" : {
+      "comment" : "Header of the name section in the participant detail. Also the VoiceOver label of the name field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome"
           }
         }
       }
     },
-    "participantDetail.section.restrictions": {
-      "comment": "Header of the restrictions list. %@ is the participant's name.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quem %@ não pode tirar?"
+    "participantDetail.section.restrictions" : {
+      "comment" : "Header of the restrictions list. %@ is the participant's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quem %@ não pode tirar?"
           }
         }
       }
     },
-    "participantDetail.title": {
-      "comment": "Title of the participant detail screen.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Editar participante"
+    "participantDetail.title" : {
+      "comment" : "Title of the participant detail screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar participante"
           }
         }
       }
     },
-    "participants.action.remove": {
-      "comment": "Swipe action that removes a participant.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remover"
+    "participants.action.remove" : {
+      "comment" : "Swipe action that removes a participant.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover"
           }
         }
       }
     },
-    "participants.add.accessibilityLabel": {
-      "comment": "VoiceOver label of the field that adds a participant.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adicionar participante"
+    "participants.add.accessibilityLabel" : {
+      "comment" : "VoiceOver label of the field that adds a participant.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar participante"
           }
         }
       }
     },
-    "participants.add.button": {
-      "comment": "Button next to the name field that adds the participant.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adicionar"
+    "participants.add.button" : {
+      "comment" : "Button next to the name field that adds the participant.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar"
           }
         }
       }
     },
-    "participants.add.placeholder": {
-      "comment": "Placeholder of the field that adds a participant.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nome do participante"
+    "participants.add.placeholder" : {
+      "comment" : "Placeholder of the field that adds a participant.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome do participante"
           }
         }
       }
     },
-    "participants.contacts.button": {
-      "comment": "Button that opens the contact picker to add a participant.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adicionar dos contatos"
+    "participants.contacts.button" : {
+      "comment" : "Button that opens the contact picker to add a participant.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar dos contatos"
           }
         }
       }
     },
-    "participants.error.contactWithoutName": {
-      "comment": "Error when the chosen contact has no name.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este contato não tem nome."
+    "participants.error.contactWithoutName" : {
+      "comment" : "Error when the chosen contact has no name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este contato não tem nome."
           }
         }
       }
     },
-    "participants.error.duplicate": {
-      "comment": "Error when a participant name repeats another one.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Já existe um participante com esse nome."
+    "participants.error.duplicate" : {
+      "comment" : "Error when a participant name repeats another one.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Já existe um participante com esse nome."
           }
         }
       }
     },
-    "participants.error.limit": {
-      "comment": "Error when the group reached the participant limit. %lld is the limit.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O grupo já tem o máximo de %lld participantes."
+    "participants.error.limit" : {
+      "comment" : "Error when the group reached the participant limit. %lld is the limit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O grupo já tem o máximo de %lld participantes."
           }
         }
       }
     },
-    "participants.error.nameTooLong": {
-      "comment": "Error when a participant name is too long. %lld is the character limit.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Use no máximo %lld caractere."
+    "participants.error.nameTooLong" : {
+      "comment" : "Error when a participant name is too long. %lld is the character limit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Use no máximo %lld caractere."
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Use no máximo %lld caracteres."
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Use no máximo %lld caracteres."
                 }
               }
             }
@@ -2309,35 +2369,35 @@
         }
       }
     },
-    "participants.footer.limits": {
-      "comment": "Footer below the last participant. %1$lld is the minimum and %2$lld the maximum number of participants.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mínimo de %1$lld e máximo de %2$lld participantes."
+    "participants.footer.limits" : {
+      "comment" : "Footer below the last participant. %1$lld is the minimum and %2$lld the maximum number of participants.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mínimo de %1$lld e máximo de %2$lld participantes."
           }
         }
       }
     },
-    "participants.header.count": {
-      "comment": "Header of the participants list, shown in uppercase. %lld is the number of participants, including the organizer.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld participante"
+    "participants.header.count" : {
+      "comment" : "Header of the participants list, shown in uppercase. %lld is the number of participants, including the organizer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld participante"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld participantes"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld participantes"
                 }
               }
             }
@@ -2345,371 +2405,371 @@
         }
       }
     },
-    "participants.header.hint": {
-      "comment": "Hint on the right of the participants list header.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toque para editar"
+    "participants.header.hint" : {
+      "comment" : "Hint on the right of the participants list header.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque para editar"
           }
         }
       }
     },
-    "participants.next": {
-      "comment": "Bottom button of the participants step that goes to the review step.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Revisar e sortear"
+    "participants.next" : {
+      "comment" : "Bottom button of the participants step that goes to the review step.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar e sortear"
           }
         }
       }
     },
-    "participants.organizer.placeholder": {
-      "comment": "Hint on the organizer's row while their name is empty.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toque para informar seu nome"
+    "participants.organizer.placeholder" : {
+      "comment" : "Hint on the organizer's row while their name is empty.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque para informar seu nome"
           }
         }
       }
     },
-    "participants.organizer.tag": {
-      "comment": "Shown after the organizer's name on their card, such as Gabriel (Você).",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Você"
+    "participants.organizer.tag" : {
+      "comment" : "Shown after the organizer's name on their card, such as Gabriel (Você).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você"
           }
         }
       }
     },
-    "participants.restrictions.title": {
-      "comment": "Label above the names a participant cannot draw, on their card.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não pode tirar"
+    "participants.restrictions.title" : {
+      "comment" : "Label above the names a participant cannot draw, on their card.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não pode tirar"
           }
         }
       }
     },
-    "participants.title": {
-      "comment": "Title of step 2 of the group creation flow.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Participantes"
+    "participants.title" : {
+      "comment" : "Title of step 2 of the group creation flow.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Participantes"
           }
         }
       }
     },
-    "recovery.alreadyHere": {
-      "comment": "Message shown when the recovery link is opened on the iPhone that already manages the group.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este grupo já é administrado neste iPhone."
+    "recovery.alreadyHere" : {
+      "comment" : "Message shown when the recovery link is opened on the iPhone that already manages the group.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este grupo já é administrado neste iPhone."
           }
         }
       }
     },
-    "recovery.confirm.action": {
-      "comment": "Button that confirms taking over a group with the recovery link.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recuperar"
+    "recovery.confirm.action" : {
+      "comment" : "Button that confirms taking over a group with the recovery link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recuperar"
           }
         }
       }
     },
-    "recovery.confirm.message": {
-      "comment": "Message of the recovery confirmation. Argument: the group name.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O grupo “%@” passará a ser administrado neste iPhone. O outro aparelho perderá o acesso."
+    "recovery.confirm.message" : {
+      "comment" : "Message of the recovery confirmation. Argument: the group name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O grupo “%@” passará a ser administrado neste iPhone. O outro aparelho perderá o acesso."
           }
         }
       }
     },
-    "recovery.confirm.title": {
-      "comment": "Title of the confirmation before taking over a group with the recovery link.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recuperar grupo?"
+    "recovery.confirm.title" : {
+      "comment" : "Title of the confirmation before taking over a group with the recovery link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recuperar grupo?"
           }
         }
       }
     },
-    "restrictionsTip.confirm": {
-      "comment": "Button that closes the restrictions popup.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entendido"
+    "restrictionsTip.confirm" : {
+      "comment" : "Button that closes the restrictions popup.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entendido"
           }
         }
       }
     },
-    "restrictionsTip.example.caption": {
-      "comment": "Caption below the restrictions popup illustration. Uses the example names.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No sorteio, Lucas nunca vai tirar Marina nem Paulo."
+    "restrictionsTip.example.caption" : {
+      "comment" : "Caption below the restrictions popup illustration. Uses the example names.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sorteio, Lucas nunca vai tirar Marina nem Paulo."
           }
         }
       }
     },
-    "restrictionsTip.example.firstReceiver": {
-      "comment": "First example name the example participant cannot draw.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marina"
+    "restrictionsTip.example.firstReceiver" : {
+      "comment" : "First example name the example participant cannot draw.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marina"
           }
         }
       }
     },
-    "restrictionsTip.example.giver": {
-      "comment": "Example participant name in the restrictions popup illustration.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lucas"
+    "restrictionsTip.example.giver" : {
+      "comment" : "Example participant name in the restrictions popup illustration.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lucas"
           }
         }
       }
     },
-    "restrictionsTip.example.secondReceiver": {
-      "comment": "Second example name the example participant cannot draw.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paulo"
+    "restrictionsTip.example.secondReceiver" : {
+      "comment" : "Second example name the example participant cannot draw.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paulo"
           }
         }
       }
     },
-    "restrictionsTip.message": {
-      "comment": "Explanation in the restrictions popup.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toque no nome de um participante para editá-lo e escolher quem ele não pode tirar no sorteio."
+    "restrictionsTip.message" : {
+      "comment" : "Explanation in the restrictions popup.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque no nome de um participante para editá-lo e escolher quem ele não pode tirar no sorteio."
           }
         }
       }
     },
-    "restrictionsTip.title": {
-      "comment": "Title of the popup that teaches how to add restrictions.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adicione regras ao sorteio"
+    "restrictionsTip.title" : {
+      "comment" : "Title of the popup that teaches how to add restrictions.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione regras ao sorteio"
           }
         }
       }
     },
-    "reveal.accessibilitySummary": {
-      "comment": "VoiceOver label of the reveal header. %@ is the drawn person's name.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Você tirou %@"
+    "reveal.accessibilitySummary" : {
+      "comment" : "VoiceOver label of the reveal header. %@ is the drawn person's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você tirou %@"
           }
         }
       }
     },
-    "reveal.section.wishes": {
-      "comment": "Title above the drawn person's suggestions. %@ is the drawn person's name.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sugestões de presente de %@"
+    "reveal.section.wishes" : {
+      "comment" : "Title above the drawn person's suggestions. %@ is the drawn person's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sugestões de presente de %@"
           }
         }
       }
     },
-    "reveal.wishes.empty": {
-      "comment": "Shown when the drawn person has no suggestions yet. %@ is their name.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ ainda não adicionou sugestões. Volte mais tarde para conferir."
+    "reveal.wishes.empty" : {
+      "comment" : "Shown when the drawn person has no suggestions yet. %@ is their name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ainda não adicionou sugestões. Volte mais tarde para conferir."
           }
         }
       }
     },
-    "reveal.youDrew": {
-      "comment": "Small text above the drawn person's name on the reveal screen. Displayed in uppercase.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Você tirou"
+    "reveal.youDrew" : {
+      "comment" : "Small text above the drawn person's name on the reveal screen. Displayed in uppercase.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você tirou"
           }
         }
       }
     },
-    "shareTemplate.footer": {
-      "comment": "Footer below the share message text. %1$@, %2$@ and %3$@ are the name, group and link tokens, such as {nome}.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Use %1$@ para o nome da pessoa, %2$@ para o nome do grupo e %3$@ para o link. O texto fica salvo só neste iPhone."
+    "shareTemplate.footer" : {
+      "comment" : "Footer below the share message text. %1$@, %2$@ and %3$@ are the name, group and link tokens, such as {nome}.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use %1$@ para o nome da pessoa, %2$@ para o nome do grupo e %3$@ para o link. O texto fica salvo só neste iPhone."
           }
         }
       }
     },
-    "shareTemplate.linkMissing": {
-      "comment": "Notice when the share message has no link token. %@ is the link token, such as {link}.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sem %@ no texto, o link vai no final da mensagem."
+    "shareTemplate.linkMissing" : {
+      "comment" : "Notice when the share message has no link token. %@ is the link token, such as {link}.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem %@ no texto, o link vai no final da mensagem."
           }
         }
       }
     },
-    "shareTemplate.restoreDefault": {
-      "comment": "Button that puts the default share message back in the editor.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restaurar texto padrão"
+    "shareTemplate.restoreDefault" : {
+      "comment" : "Button that puts the default share message back in the editor.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar texto padrão"
           }
         }
       }
     },
-    "shareTemplate.section": {
-      "comment": "Header above the share message text.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Texto enviado com cada link"
+    "shareTemplate.section" : {
+      "comment" : "Header above the share message text.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto enviado com cada link"
           }
         }
       }
     },
-    "shareTemplate.title": {
-      "comment": "Title of the share message editor sheet.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mensagem de envio"
+    "shareTemplate.title" : {
+      "comment" : "Title of the share message editor sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensagem de envio"
           }
         }
       }
     },
-    "shareTemplate.token.group": {
-      "comment": "Token replaced by the group name in the share message. Keep the braces.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "{grupo}"
+    "shareTemplate.token.group" : {
+      "comment" : "Token replaced by the group name in the share message. Keep the braces.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{grupo}"
           }
         }
       }
     },
-    "shareTemplate.token.link": {
-      "comment": "Token replaced by the personal link in the share message. Keep the braces.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "{link}"
+    "shareTemplate.token.link" : {
+      "comment" : "Token replaced by the personal link in the share message. Keep the braces.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{link}"
           }
         }
       }
     },
-    "shareTemplate.token.name": {
-      "comment": "Token replaced by the participant's name in the share message. Keep the braces.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "{nome}"
+    "shareTemplate.token.name" : {
+      "comment" : "Token replaced by the participant's name in the share message. Keep the braces.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{nome}"
           }
         }
       }
     },
-    "validation.tooLong": {
-      "comment": "Error below a text field whose text is too long. Argument: the maximum number of characters.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Use no máximo %lld caractere."
+    "validation.tooLong" : {
+      "comment" : "Error below a text field whose text is too long. Argument: the maximum number of characters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Use no máximo %lld caractere."
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Use no máximo %lld caracteres."
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Use no máximo %lld caracteres."
                 }
               }
             }
@@ -2717,306 +2777,306 @@
         }
       }
     },
-    "wish.color": {
-      "comment": "Color pill of a gift suggestion. %@ is the color, such as \"Azul\".",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cor: %@"
+    "wish.color" : {
+      "comment" : "Color pill of a gift suggestion. %@ is the color, such as \"Azul\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cor: %@"
           }
         }
       }
     },
-    "wish.link.accessibilityHint": {
-      "comment": "VoiceOver hint of the link line of a gift suggestion.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abre o link da sugestão"
+    "wish.link.accessibilityHint" : {
+      "comment" : "VoiceOver hint of the link line of a gift suggestion.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre o link da sugestão"
           }
         }
       }
     },
-    "wish.size": {
-      "comment": "Size pill of a gift suggestion. %@ is the size, such as \"M\".",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tamanho: %@"
+    "wish.size" : {
+      "comment" : "Size pill of a gift suggestion. %@ is the size, such as \"M\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamanho: %@"
           }
         }
       }
     },
-    "wishCard.options.accessibilityLabel": {
-      "comment": "Accessibility label of the options button on someone else's suggestion card.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opções da sugestão"
+    "wishCard.options.accessibilityLabel" : {
+      "comment" : "Accessibility label of the options button on someone else's suggestion card.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opções da sugestão"
           }
         }
       }
     },
-    "wishCard.options.remove": {
-      "comment": "Menu item, only for the organizer, that removes someone else's offensive suggestion.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remover sugestão"
+    "wishCard.options.remove" : {
+      "comment" : "Menu item, only for the organizer, that removes someone else's offensive suggestion.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover sugestão"
           }
         }
       }
     },
-    "wishCard.options.report": {
-      "comment": "Menu item on someone else's suggestion that prepares an email to report offensive content.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Denunciar"
+    "wishCard.options.report" : {
+      "comment" : "Menu item on someone else's suggestion that prepares an email to report offensive content.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denunciar"
           }
         }
       }
     },
-    "wishForm.color.label": {
-      "comment": "Label of the optional color field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cor"
+    "wishForm.color.label" : {
+      "comment" : "Label of the optional color field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cor"
           }
         }
       }
     },
-    "wishForm.color.placeholder": {
-      "comment": "Example shown in the empty color field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ex.: Azul"
+    "wishForm.color.placeholder" : {
+      "comment" : "Example shown in the empty color field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ex.: Azul"
           }
         }
       }
     },
-    "wishForm.description.accessibilityLabel": {
-      "comment": "VoiceOver label of the required description field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Descrição, obrigatória"
+    "wishForm.description.accessibilityLabel" : {
+      "comment" : "VoiceOver label of the required description field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descrição, obrigatória"
           }
         }
       }
     },
-    "wishForm.description.error.empty": {
-      "comment": "Error below the description field when it is empty.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Informe uma descrição."
+    "wishForm.description.error.empty" : {
+      "comment" : "Error below the description field when it is empty.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe uma descrição."
           }
         }
       }
     },
-    "wishForm.description.label": {
-      "comment": "Label of the required description field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Descrição"
+    "wishForm.description.label" : {
+      "comment" : "Label of the required description field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descrição"
           }
         }
       }
     },
-    "wishForm.description.placeholder": {
-      "comment": "Example shown in the empty description field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ex.: Livro de receitas"
+    "wishForm.description.placeholder" : {
+      "comment" : "Example shown in the empty description field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ex.: Livro de receitas"
           }
         }
       }
     },
-    "wishForm.error.notFound": {
-      "comment": "Error when the suggestion being edited was removed meanwhile.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esta sugestão não existe mais."
+    "wishForm.error.notFound" : {
+      "comment" : "Error when the suggestion being edited was removed meanwhile.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta sugestão não existe mais."
           }
         }
       }
     },
-    "wishForm.error.offensive": {
-      "comment": "Error below a suggestion field whose text has an offensive word.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este texto tem palavras impróprias. Escreva de outro jeito."
+    "wishForm.error.offensive" : {
+      "comment" : "Error below a suggestion field whose text has an offensive word.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este texto tem palavras impróprias. Escreva de outro jeito."
           }
         }
       }
     },
-    "wishForm.link.error.invalid": {
-      "comment": "Error below the link field when it is not a web address.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Use um link de site, como loja.com/produto."
+    "wishForm.link.error.invalid" : {
+      "comment" : "Error below the link field when it is not a web address.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use um link de site, como loja.com/produto."
           }
         }
       }
     },
-    "wishForm.link.label": {
-      "comment": "Label of the optional link field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Link"
+    "wishForm.link.label" : {
+      "comment" : "Label of the optional link field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link"
           }
         }
       }
     },
-    "wishForm.link.placeholder": {
-      "comment": "Example shown in the empty link field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ex.: loja.com/produto"
+    "wishForm.link.placeholder" : {
+      "comment" : "Example shown in the empty link field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ex.: loja.com/produto"
           }
         }
       }
     },
-    "wishForm.notes.label": {
-      "comment": "Label of the optional notes field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Observações"
+    "wishForm.notes.label" : {
+      "comment" : "Label of the optional notes field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Observações"
           }
         }
       }
     },
-    "wishForm.notes.placeholder": {
-      "comment": "Example shown in the empty notes field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ex.: Prefiro capa dura"
+    "wishForm.notes.placeholder" : {
+      "comment" : "Example shown in the empty notes field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ex.: Prefiro capa dura"
           }
         }
       }
     },
-    "wishForm.size.label": {
-      "comment": "Label of the optional size field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tamanho"
+    "wishForm.size.label" : {
+      "comment" : "Label of the optional size field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamanho"
           }
         }
       }
     },
-    "wishForm.size.placeholder": {
-      "comment": "Example shown in the empty size field.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ex.: M, 40"
+    "wishForm.size.placeholder" : {
+      "comment" : "Example shown in the empty size field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ex.: M, 40"
           }
         }
       }
     },
-    "wishForm.title.add": {
-      "comment": "Title of the suggestion form when adding.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nova sugestão"
+    "wishForm.title.add" : {
+      "comment" : "Title of the suggestion form when adding.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nova sugestão"
           }
         }
       }
     },
-    "wishForm.title.edit": {
-      "comment": "Title of the suggestion form when editing.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Editar sugestão"
+    "wishForm.title.edit" : {
+      "comment" : "Title of the suggestion form when editing.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar sugestão"
           }
         }
       }
     },
-    "wishReport.email.body": {
-      "comment": "Body of the email that reports an offensive suggestion. %1$@ is the person's name, %2$@ the suggestion description and %3$@ the group's technical code.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quero denunciar uma sugestão de presente imprópria.\n\nPessoa: %1$@\nSugestão: %2$@\nCódigo do grupo: %3$@\n\nMotivo (opcional):\n"
+    "wishReport.email.body" : {
+      "comment" : "Body of the email that reports an offensive suggestion. %1$@ is the person's name, %2$@ the suggestion description and %3$@ the group's technical code.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quero denunciar uma sugestão de presente imprópria.\n\nPessoa: %1$@\nSugestão: %2$@\nCódigo do grupo: %3$@\n\nMotivo (opcional):\n"
           }
         }
       }
     },
-    "wishReport.email.subject": {
-      "comment": "Subject of the email that reports an offensive suggestion to support.",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Denúncia de conteúdo no Sortix"
+    "wishReport.email.subject" : {
+      "comment" : "Subject of the email that reports an offensive suggestion to support.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denúncia de conteúdo no Sortix"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

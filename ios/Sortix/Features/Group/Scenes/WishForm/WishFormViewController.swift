@@ -105,6 +105,7 @@ final class WishFormViewController: UIViewController {
     // MARK: - Rendering
 
     private func render(_ state: WishFormState) {
+        formView.setGiftValue(state.giftValue?.text)
         formView.descriptionRow.configure(
             text: state.draft.description,
             errorMessage: descriptionMessage(for: state.descriptionError)

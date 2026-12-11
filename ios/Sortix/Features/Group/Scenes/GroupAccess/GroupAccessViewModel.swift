@@ -7,11 +7,11 @@ final class GroupAccessViewModel {
     enum Navigation {
         /// The reveal screen.
         case reveal(AccessToken)
-        /// The owner's own suggestions.
-        case myWishes(AccessToken)
+        /// The owner's own suggestions, which mention the gift value.
+        case myWishes(AccessToken, giftValue: GiftValueRange?)
         /// The other participants, each opening their suggestions (BR-57). The organizer can also
         /// remove suggestions there (BR-63).
-        case groupMembers([GroupAccess.Member], groupID: GroupID, isOrganizer: Bool, giftValue: GiftValueRange?)
+        case groupMembers([GroupAccess.Member], groupID: GroupID, isOrganizer: Bool)
         /// The status screen, where the organizer sends the links again (section 5.6).
         case groupStatus(GroupID)
     }
@@ -76,18 +76,12 @@ final class GroupAccessViewModel {
 
     func didTapMyWishes() {
         guard state.phase == .loaded else { return }
-        onNavigation?(.myWishes(token))
+        onNavigation?(.myWishes(token, giftValue: state.giftValue))
     }
 
     func didTapMembers() {
         guard state.phase == .loaded, let groupID, !state.members.isEmpty else { return }
-        let navigation = Navigation.groupMembers(
-            state.members,
-            groupID: groupID,
-            isOrganizer: state.isOrganizer,
-            giftValue: state.giftValue
-        )
-        onNavigation?(navigation)
+        onNavigation?(.groupMembers(state.members, groupID: groupID, isOrganizer: state.isOrganizer))
     }
 
     /// The send button in the bar, only on the organizer's own link.

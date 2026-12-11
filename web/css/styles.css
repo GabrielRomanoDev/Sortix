@@ -760,9 +760,19 @@ textarea:focus-visible {
 
 /* Form */
 
-.form fieldset {
+.form {
+  margin: 24px 0 16px;
+}
+
+/* The title and the gift value sit right above the fields card, like a section header. */
+.form > .card-title,
+.form > .info-item {
+  margin: 0 4px 8px;
+}
+
+.form > .card {
+  min-width: 0;
   margin: 0;
-  padding: 0;
   border: 0;
 }
 
@@ -820,8 +830,17 @@ textarea:focus-visible {
 
 /* Group suggestions */
 
+/* The subtitle sits halfway between the title and the list. */
+.members-header {
+  margin-bottom: 12px;
+}
+
+.members-header p {
+  margin-top: 12px;
+}
+
 .member-list {
-  margin: 16px 0;
+  margin: 12px 0 16px;
   padding: 4px 16px;
   list-style: none;
 }

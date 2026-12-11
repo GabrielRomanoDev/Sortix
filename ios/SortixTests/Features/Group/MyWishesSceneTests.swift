@@ -21,9 +21,10 @@ struct MyWishesSceneTests {
 
     private func makeViewModel(
         service: MockWishService,
+        giftValue: GiftValueRange? = nil,
         crashReporter: MockCrashReporter = MockCrashReporter()
     ) -> MyWishesViewModel {
-        MyWishesViewModel(token: token, wishService: service, crashReporter: crashReporter)
+        MyWishesViewModel(token: token, giftValue: giftValue, wishService: service, crashReporter: crashReporter)
     }
 
     private func load(_ viewModel: MyWishesViewModel) async {
@@ -49,6 +50,18 @@ struct MyWishesSceneTests {
         #expect(viewModel.state.phase == .loaded)
         #expect(viewModel.state.wishes.map(\.description) == ["Livro", "Caneca"])
         #expect(!viewModel.state.isLimitReached)
+    }
+
+    @Test func stateKeepsTheGiftValueAfterLoading() async {
+        let viewModel = makeViewModel(
+            service: MockWishService(loadResults: [.success([])]),
+            giftValue: .between(min: "R$ 100,00", max: "R$ 200,00")
+        )
+
+        await load(viewModel)
+
+        #expect(viewModel.state.wishes.isEmpty)
+        #expect(viewModel.state.giftValue == .between(min: "R$ 100,00", max: "R$ 200,00"))
     }
 
     @Test func fiveWishesReachTheLimit() async {

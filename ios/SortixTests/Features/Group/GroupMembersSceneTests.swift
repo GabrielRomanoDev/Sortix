@@ -23,8 +23,6 @@ struct GroupMembersSceneTests {
         )
     }
 
-    private let giftValue = GiftValueRange.upTo("R$ 100,00")
-
     private func makeViewModel(
         members: [GroupAccess.Member],
         wishService: MockWishService = MockWishService()
@@ -33,7 +31,6 @@ struct GroupMembersSceneTests {
             members: members,
             groupID: groupID,
             isOrganizer: true,
-            giftValue: giftValue,
             wishService: wishService
         )
     }
@@ -78,10 +75,10 @@ struct GroupMembersSceneTests {
 
     @Test func selectingAMemberOpensTheirSuggestions() {
         let viewModel = makeViewModel(members: [member("Ana"), member("Carla")])
-        var opened: (GroupAccess.Member, GroupID, Bool, GiftValueRange?)?
+        var opened: (GroupAccess.Member, GroupID, Bool)?
         viewModel.onNavigation = { navigation in
-            if case .memberWishes(let member, let groupID, let isOrganizer, let giftValue) = navigation {
-                opened = (member, groupID, isOrganizer, giftValue)
+            if case .memberWishes(let member, let groupID, let isOrganizer) = navigation {
+                opened = (member, groupID, isOrganizer)
             }
         }
 
@@ -90,7 +87,6 @@ struct GroupMembersSceneTests {
         #expect(opened?.0 == member("Carla"))
         #expect(opened?.1 == groupID)
         #expect(opened?.2 == true)
-        #expect(opened?.3 == giftValue)
     }
 
     @Test func selectingAnUnknownMemberDoesNothing() {
