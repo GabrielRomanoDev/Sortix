@@ -57,10 +57,10 @@ enum ColorToken {
 
     // MARK: - Status
 
-    /// Icons of cautionary notices and amber accents placed on `surface`.
+    /// Amber accents on neutral backgrounds. On `warningSoft`, use `warningStrong`.
     static var warning: UIColor { UIColor(resource: .warning) }
 
-    /// Text placed on `warningSoft`, such as cautionary notices and the reveal call to action.
+    /// Text and icons placed on `warningSoft`, such as cautionary notices and the reveal call to action.
     static var warningStrong: UIColor { UIColor(resource: .warningStrong) }
 
     /// Tinted background of cautionary notices and of the reveal call to action.

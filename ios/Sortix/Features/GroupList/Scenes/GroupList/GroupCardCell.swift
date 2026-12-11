@@ -48,7 +48,7 @@ final class GroupCardCell: UICollectionViewListCell {
         case .participating:
             iconTile.backgroundColor = ColorToken.warningSoft
             iconView.image = IconToken.participating.image
-            iconView.tintColor = ColorToken.warning
+            iconView.tintColor = ColorToken.warningStrong
         }
     }
 

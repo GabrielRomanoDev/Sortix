@@ -51,7 +51,7 @@ final class NoticeBannerView: UIView {
             messageLabel.textColor = ColorToken.accentStrong
         case .warning:
             backgroundColor = ColorToken.warningSoft
-            iconView.tintColor = ColorToken.warning
+            iconView.tintColor = ColorToken.warningStrong
             messageLabel.textColor = ColorToken.warningStrong
         }
     }
