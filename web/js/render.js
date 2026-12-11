@@ -28,6 +28,36 @@ export function applyStaticTexts(root = document) {
   });
 }
 
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+
+/** Lucide icons built in JavaScript; the other ones are inline in the HTML. */
+const ICON_PATHS = {
+  "arrow-up-right": ["M7 7h10v10", "M7 17 17 7"],
+  "chevron-right": ["m9 18 6-6-6-6"],
+};
+
+/** A decorative Lucide icon, as large as its CSS class says. */
+export function icon(name, className) {
+  const svg = document.createElementNS(SVG_NAMESPACE, "svg");
+  const attributes = {
+    class: className,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    "stroke-width": "2",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "aria-hidden": "true",
+  };
+  Object.entries(attributes).forEach(([key, value]) => svg.setAttribute(key, value));
+  ICON_PATHS[name].forEach((data) => {
+    const path = document.createElementNS(SVG_NAMESPACE, "path");
+    path.setAttribute("d", data);
+    svg.append(path);
+  });
+  return svg;
+}
+
 /** The first character of a name as a person reads it (a whole emoji or accented letter), in upper case. */
 export function initial(name) {
   const trimmed = name.trim();
@@ -86,7 +116,7 @@ export function wishCard(wish, { reportHref } = {}) {
     anchor.target = "_blank";
     anchor.rel = "noopener noreferrer";
     anchor.setAttribute("aria-label", t("wish.link.accessibilityLabel", { site }));
-    anchor.append(element("span", { className: "wish-link-arrow", text: " ↗" }));
+    anchor.append(icon("arrow-up-right", "wish-link-arrow"));
     card.append(anchor);
   }
   if (reportHref) {

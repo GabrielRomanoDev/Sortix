@@ -11,7 +11,7 @@ import {
   tPlural,
 } from "./i18n.js";
 import { LIMITS } from "./limits.js";
-import { applyStaticTexts, avatar, byId, element, initial, wishCard } from "./render.js";
+import { applyStaticTexts, avatar, byId, element, icon, initial, wishCard } from "./render.js";
 import { reportHref } from "./report.js";
 import { createWishesSection } from "./wishes.js";
 
@@ -211,7 +211,7 @@ function createMemberRow(member, index) {
   button.type = "button";
   button.setAttribute("aria-expanded", "false");
   button.setAttribute("aria-controls", panel.id);
-  button.append(avatar(member.name, index), text);
+  button.append(avatar(member.name, index), text, icon("chevron-right", "chevron"));
 
   const item = element("li", { className: "member" });
   item.append(button, panel);

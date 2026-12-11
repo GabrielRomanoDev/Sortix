@@ -373,10 +373,10 @@ textarea:focus-visible {
   cursor: pointer;
 }
 
-.back-link::before {
-  content: "‹";
-  font-size: 1.5rem;
-  line-height: 1;
+.back-link svg {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 /* Access: group card */
@@ -620,13 +620,11 @@ textarea:focus-visible {
   font-size: 0.8125rem;
 }
 
-.link-card::after,
-.member-button::after {
-  content: "›";
+.chevron {
   flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
   color: var(--text-secondary);
-  font-size: 1.5rem;
-  line-height: 1;
   transition: transform 0.2s;
 }
 
@@ -726,6 +724,13 @@ textarea:focus-visible {
   font-size: 0.875rem;
   font-weight: 500;
   text-decoration: none;
+}
+
+.wish-link-arrow {
+  width: 1em;
+  height: 1em;
+  margin-left: 4px;
+  vertical-align: -0.125em;
 }
 
 .wish-report {
@@ -875,8 +880,8 @@ textarea:focus-visible {
   cursor: default;
 }
 
-.member-button.is-loading::after,
-.member-button[aria-disabled="true"]::after {
+.member-button.is-loading .chevron,
+.member-button[aria-disabled="true"] .chevron {
   visibility: hidden;
 }
 
@@ -895,13 +900,12 @@ textarea:focus-visible {
   font-weight: 400;
 }
 
-.member-button[aria-expanded="true"]::after {
+.member-button[aria-expanded="true"] .chevron {
   transform: rotate(90deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .link-card::after,
-  .member-button::after {
+  .chevron {
     transition: none;
   }
 }
