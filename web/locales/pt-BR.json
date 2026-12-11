@@ -66,6 +66,16 @@
         "one": "{count} participante",
         "other": "{count} participantes"
       }
+    },
+    "status": {
+      "empty": "Ainda não adicionou sugestões",
+      "count": {
+        "one": "{count} sugestão",
+        "other": "{count} sugestões"
+      }
+    },
+    "row": {
+      "accessibilityLabel": "{name}, {status}"
     }
   },
   "giftValue": {

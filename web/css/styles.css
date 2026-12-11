@@ -860,7 +860,7 @@ textarea:focus-visible {
   align-items: center;
   gap: 12px;
   width: 100%;
-  min-height: 56px;
+  min-height: 64px;
   padding: 10px 0;
   border: 0;
   background: transparent;
@@ -871,10 +871,28 @@ textarea:focus-visible {
   cursor: pointer;
 }
 
-.member-name {
+.member-button[aria-disabled="true"] {
+  cursor: default;
+}
+
+.member-button.is-loading::after,
+.member-button[aria-disabled="true"]::after {
+  visibility: hidden;
+}
+
+.member-text {
+  display: flex;
+  flex-direction: column;
   flex-grow: 1;
+  gap: 2px;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.member-status {
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 400;
 }
 
 .member-button[aria-expanded="true"]::after {

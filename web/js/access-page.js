@@ -1,6 +1,15 @@
 import { addWish, loadMemberWishes, loadMyWishes, removeWish, reveal, resolveLink, updateWish } from "./data.js";
 import { Reason } from "./errors.js";
-import { formatDate, formatDateTime, formatGiftValue, formatGiftValueInline, loadMessages, t, tPlural } from "./i18n.js";
+import {
+  formatDate,
+  formatDateTime,
+  formatGiftValue,
+  formatGiftValueInline,
+  formatMemberStatus,
+  loadMessages,
+  t,
+  tPlural,
+} from "./i18n.js";
 import { LIMITS } from "./limits.js";
 import { applyStaticTexts, avatar, byId, element, initial, wishCard } from "./render.js";
 import { reportHref } from "./report.js";
@@ -12,6 +21,9 @@ import { createWishesSection } from "./wishes.js";
 const VIEWS = ["loading", "message-view", "access-view", "members-view", "reveal-view", "wishes-view"];
 
 const token = decodeURIComponent(window.location.pathname.split("/")[2] ?? "");
+
+let members = [];
+let groupId = null;
 
 const wishes = createWishesSection({
   load: () => loadMyWishes(token),
@@ -96,7 +108,7 @@ function renderAccess(link) {
   if (link.revealedAt) {
     revealedAt.textContent = t("groupAccess.revealedAt", formatDateTime(link.revealedAt));
   }
-  renderMembers(link);
+  renderMembersCard(link);
 }
 
 /** Location, date and notes, only the ones the organizer filled in (the value is on the reveal). */
@@ -162,66 +174,117 @@ function openWishes() {
 
 // MARK: - Group suggestions
 
-/** Everyone else in the group, each opening their suggestions in place (BR-57). */
-function renderMembers(link) {
-  const members = link.members
+/** Everyone else in the group, sorted by name. The card is hidden when there is nobody. */
+function renderMembersCard(link) {
+  members = link.members
     .filter((member) => member.id !== link.participantId)
     .sort((first, second) => first.name.localeCompare(second.name, document.documentElement.lang));
-  const list = byId("members-list");
-  list.replaceChildren(...members.map((member, index) => memberItem(member, index, link.groupId)));
-  byId("members-count").textContent = tPlural("groupMembers.section.count", members.length);
+  groupId = link.groupId;
   byId("members-button").hidden = members.length === 0;
 }
 
-function memberItem(member, index, groupId) {
-  const item = element("li", { className: "member" });
-  const panelId = `member-${member.id}`;
-  const button = element("button", { className: "member-button" });
-  button.type = "button";
-  button.setAttribute("aria-expanded", "false");
-  button.setAttribute("aria-controls", panelId);
-  button.append(avatar(member.name, index), element("span", { className: "member-name", text: member.name }));
-  const panel = element("div", { className: "member-panel" });
-  panel.id = panelId;
-  panel.hidden = true;
-  button.addEventListener("click", () => {
-    const isOpening = panel.hidden;
-    panel.hidden = !isOpening;
-    button.setAttribute("aria-expanded", String(isOpening));
-    if (isOpening) {
-      loadMember(member, groupId, panel);
-    }
-  });
-  item.append(button, panel);
-  return item;
+function openMembers() {
+  renderMembers();
+  showOnly("members-view");
+  focus("members-title");
 }
 
-async function loadMember(member, groupId, panel) {
-  panel.replaceChildren(element("p", { className: "secondary", text: t("page.loading") }));
-  try {
-    const memberWishes = await loadMemberWishes(token, groupId, member.id);
-    if (memberWishes.length === 0) {
-      const empty = t("reveal.wishes.empty", { name: member.name });
-      panel.replaceChildren(element("p", { className: "secondary", text: empty }));
-      return;
-    }
-    const list = element("ul", { className: "wish-list" });
-    memberWishes.forEach((wish) => {
-      const item = element("li");
-      const href = reportHref({ groupId, memberName: member.name, description: wish.description });
-      item.append(wishCard(wish, { reportHref: href }));
-      list.append(item);
-    });
-    panel.replaceChildren(list);
-  } catch (error) {
-    const message = error.reason === Reason.NETWORK
-      ? `${t("common.error.network.title")}. ${t("common.error.network.message")}`
-      : t("common.error.generic.message");
-    const retry = element("button", { className: "button button-small", text: t("common.action.retry") });
-    retry.type = "button";
-    retry.addEventListener("click", () => loadMember(member, groupId, panel));
-    panel.replaceChildren(element("p", { className: "feedback", text: message }), retry);
+/** Shows the names at once and reads everyone's suggestions in parallel (BR-57). */
+function renderMembers() {
+  byId("members-count").textContent = tPlural("groupMembers.section.count", members.length);
+  const rows = members.map(createMemberRow);
+  byId("members-list").replaceChildren(...rows.map((row) => row.item));
+  rows.forEach(loadMember);
+}
+
+function createMemberRow(member, index) {
+  const panel = element("div", { className: "member-panel" });
+  panel.id = `member-${member.id}`;
+  panel.hidden = true;
+
+  const status = element("span", { className: "member-status" });
+  status.hidden = true;
+  const text = element("span", { className: "member-text" });
+  text.append(element("span", { className: "member-name", text: member.name }), status);
+
+  const button = element("button", { className: "member-button is-loading" });
+  button.type = "button";
+  button.setAttribute("aria-expanded", "false");
+  button.setAttribute("aria-controls", panel.id);
+  button.append(avatar(member.name, index), text);
+
+  const item = element("li", { className: "member" });
+  item.append(button, panel);
+  const row = { member, item, button, status, panel, hasFailed: false };
+  button.addEventListener("click", () => toggleMember(row));
+  return row;
+}
+
+function toggleMember(row) {
+  if (row.button.getAttribute("aria-disabled") === "true") {
+    return;
   }
+  const isOpening = row.panel.hidden;
+  row.panel.hidden = !isOpening;
+  row.button.setAttribute("aria-expanded", String(isOpening));
+  if (isOpening && row.hasFailed) {
+    loadMember(row);
+  }
+}
+
+/** A failed read leaves the row with the name alone; opening it tries again. */
+async function loadMember(row) {
+  row.hasFailed = false;
+  row.panel.replaceChildren(element("p", { className: "secondary", text: t("page.loading") }));
+  try {
+    const memberWishes = await loadMemberWishes(token, groupId, row.member.id);
+    renderMemberStatus(row, memberWishes.length);
+    renderMemberWishes(row, memberWishes);
+  } catch (error) {
+    row.hasFailed = true;
+    renderMemberError(row, error);
+  } finally {
+    row.button.classList.remove("is-loading");
+  }
+}
+
+function renderMemberStatus(row, count) {
+  const status = formatMemberStatus(count);
+  row.status.textContent = status;
+  row.status.hidden = false;
+  row.button.setAttribute("aria-label", t("groupMembers.row.accessibilityLabel", { name: row.member.name, status }));
+  if (count === 0) {
+    disableMember(row);
+  }
+}
+
+/** Nothing to open. `aria-disabled` instead of `disabled` keeps the focus and the row readable. */
+function disableMember(row) {
+  row.panel.hidden = true;
+  row.button.removeAttribute("aria-expanded");
+  row.button.removeAttribute("aria-controls");
+  row.button.setAttribute("aria-disabled", "true");
+}
+
+function renderMemberWishes(row, memberWishes) {
+  const list = element("ul", { className: "wish-list" });
+  memberWishes.forEach((wish) => {
+    const item = element("li");
+    const href = reportHref({ groupId, memberName: row.member.name, description: wish.description });
+    item.append(wishCard(wish, { reportHref: href }));
+    list.append(item);
+  });
+  row.panel.replaceChildren(list);
+}
+
+function renderMemberError(row, error) {
+  const message = error.reason === Reason.NETWORK
+    ? `${t("common.error.network.title")}. ${t("common.error.network.message")}`
+    : t("common.error.generic.message");
+  const retry = element("button", { className: "button button-small", text: t("common.action.retry") });
+  retry.type = "button";
+  retry.addEventListener("click", () => loadMember(row));
+  row.panel.replaceChildren(element("p", { className: "feedback", text: message }), retry);
 }
 
 // MARK: - Reveal
@@ -272,10 +335,7 @@ async function start() {
   byId("reveal-back").addEventListener("click", openLink);
   byId("my-wishes-button").addEventListener("click", openWishes);
   byId("wishes-back").addEventListener("click", () => showAccess("my-wishes-button"));
-  byId("members-button").addEventListener("click", () => {
-    showOnly("members-view");
-    focus("members-title");
-  });
+  byId("members-button").addEventListener("click", openMembers);
   byId("members-back").addEventListener("click", () => showAccess("members-button"));
   openLink();
 }

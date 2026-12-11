@@ -972,6 +972,8 @@ There is no loading: the screen does not access the network.
 
 **Accessibility:** each row is a button labeled "Ana, 3 sugestões" (`groupMembers.row.accessibilityLabel`), or the name alone while the count is unknown, with the hint "Mostra as sugestões de presente".
 
+**Website:** the same texts and parallel reads (`loadMemberWishes`), done each time the members section opens. A row with suggestions expands in place, reusing what was read. A row without suggestions has no chevron and does not expand (`aria-disabled`). A row whose read failed shows the name alone and stays expandable: opening it tries again. The section has no footer.
+
 **Localization keys**
 
 | Key | pt-BR text |
@@ -1147,7 +1149,7 @@ The website mirrors screens 6, 6.1, 7, 8 and 8b in a single page (`access.html`)
 | Page | Route | Content |
 |---|---|---|
 | Home | `/` | What Sortix is, how it works (the five App Store screenshots, `web/images/app/`), the App Store button (a "Em breve na App Store" note until the App Store ID exists) and links to privacy and support |
-| Access | `/g/<token>` → `access.html` | Access section (screen 6: group card, reveal card, "Suas sugestões de presente" card with progress and "Sugestões dos outros participantes" card), members section (screen 6.1, whose members open their suggestions in place as on screen 8c), reveal section (screen 7) and "Minhas sugestões" section with the form (screens 8 and 8b). Each section has a back button to the access section |
+| Access | `/g/<token>` → `access.html` | Access section (screen 6: group card, reveal card, "Suas sugestões de presente" card with progress and "Sugestões dos outros participantes" card), members section (screen 6.1, whose members open their suggestions in place as on screen 8c, with the differences in section 5.7a), reveal section (screen 7) and "Minhas sugestões" section with the form (screens 8 and 8b). Each section has a back button to the access section |
 | Recovery | `/r/<token>` → `recovery.html` | Explains that the link must be opened on the iPhone with the app, how to use it and that it must not be shared, and shows the App Store button. Reads no data. |
 | Privacy | `/privacidade` → `privacidade.html` | Privacy policy (section 17.4) |
 | Terms of use | `/termos` → `termos.html` | Rules for suggestions, zero tolerance for offensive content and abusive users, how moderation works (filter, report, organizer removal, answer within 24 hours) and contact (guideline 1.2) |

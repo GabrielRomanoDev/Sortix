@@ -5,6 +5,7 @@ import {
   formatGiftValue,
   formatGiftValueInline,
   formatList,
+  formatMemberStatus,
   formatMoney,
   pickLanguage,
   setMessages,
@@ -51,6 +52,25 @@ describe("tPlural", () => {
   test("picks the plural category", () => {
     expect(tPlural("myWishes.limitReached", 1)).toBe("Você já tem 1 sugestão. Para incluir outra, edite ou remova uma.");
     expect(tPlural("myWishes.limitReached", 5)).toBe("Você já tem 5 sugestões. Para incluir outra, edite ou remova uma.");
+  });
+});
+
+describe("formatMemberStatus", () => {
+  test("has its own text when there are no suggestions", () => {
+    expect(formatMemberStatus(0)).toBe("Ainda não adicionou sugestões");
+  });
+
+  test.each([
+    [1, "1 sugestão"],
+    [3, "3 sugestões"],
+    [5, "5 sugestões"],
+  ])("counts %i", (count, expected) => {
+    expect(formatMemberStatus(count)).toBe(expected);
+  });
+
+  test("joins the name and the status for screen readers", () => {
+    const params = { name: "Ana", status: formatMemberStatus(3) };
+    expect(t("groupMembers.row.accessibilityLabel", params)).toBe("Ana, 3 sugestões");
   });
 });
 

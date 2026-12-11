@@ -115,6 +115,12 @@ export function formatGiftValueInline({ minGiftValue, maxGiftValue }) {
   return maxGiftValue ? t("giftValue.inline.maximum", { value: formatMoney(maxGiftValue) }) : null;
 }
 
+/** How many suggestions a person added: "Ainda não adicionou sugestões", "1 sugestão" or "3 sugestões". */
+export function formatMemberStatus(count) {
+  // Portuguese uses the "one" form for zero, so it needs its own text.
+  return count === 0 ? t("groupMembers.status.empty") : tPlural("groupMembers.status.count", count);
+}
+
 export function formatList(names) {
   return new Intl.ListFormat(locale, { type: "conjunction" }).format(names);
 }
