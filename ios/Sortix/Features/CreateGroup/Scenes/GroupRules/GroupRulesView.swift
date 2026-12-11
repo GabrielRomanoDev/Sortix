@@ -1,7 +1,8 @@
 import UIKit
 
-/// Step 1 of the creation flow: the header with the progress bar, the form ("Nome do grupo",
-/// "Regras" and "Observações") and the "Próximo" button at the bottom.
+/// Step 1 of the creation flow: the header with the progress bar and the form ("Nome do grupo",
+/// "Regras" and "Observações"). The "Próximo" button is the last item of the form, not pinned to the
+/// bottom: the form is long, and a pinned button covered part of "Observações" on smaller screens.
 final class GroupRulesView: UIView {
     let headerView = ScreenHeaderView(step: (current: 1, total: CreateGroupStep.total))
     let formView = FormScrollView()
@@ -92,11 +93,12 @@ final class GroupRulesView: UIView {
         formView.addArrangedSubview(groupSection)
         formView.addArrangedSubview(rulesSection)
         formView.addArrangedSubview(notesSection)
+        formView.addArrangedSubview(nextButton)
     }
 
     private func setUpLayout() {
         backgroundColor = ColorToken.background
-        let stack = UIStackView(arrangedSubviews: [headerView, formView, FooterActionView(button: nextButton)])
+        let stack = UIStackView(arrangedSubviews: [headerView, formView])
         stack.axis = .vertical
         addSubviewsForAutoLayout(stack)
         NSLayoutConstraint.activate([

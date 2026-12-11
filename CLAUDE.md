@@ -139,7 +139,7 @@ One pattern for the whole app, with closures:
 - **Dynamic lists:** `UICollectionView` with `UICollectionViewCompositionalLayout.list(using:)`, `.insetGrouped` appearance, `UICollectionViewDiffableDataSource`, `CellRegistration` with `UICollectionViewListCell` and `UIListContentConfiguration`. Do not use `UITableView`.
 - **Fixed forms:** `FormScrollView` with Design System components (`FormSectionView`, `TextFieldRow`, `TextViewRow`, `ToggleRow`, `DatePickerRow`, `CurrencyFieldRow`). Keyboard handled with `view.keyboardLayoutGuide`.
 - **Empty, loading and error states:** `UIContentUnavailableConfiguration`.
-- **Primary button:** `PrimaryButton`, pinned to the bottom safe area, with `showsActivityIndicator` during operations.
+- **Primary button:** `PrimaryButton`, pinned to the bottom safe area, with `showsActivityIndicator` during operations. Exception for long forms: when a pinned button would cover the last field (the "Novo grupo" rules step), it is the last item of the `FormScrollView` and scrolls with the content.
 - **Titles:** `prefersLargeTitles` only on the group list.
 - **External links:** `SFSafariViewController`.
 

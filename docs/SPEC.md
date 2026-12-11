@@ -496,7 +496,7 @@ sequenceDiagram
 - **Lists with dynamic data:** `UICollectionView` with `UICollectionViewCompositionalLayout.list(using:)` and `UICollectionLayoutListConfiguration(appearance: .insetGrouped)`, `UICollectionViewDiffableDataSource`, `CellRegistration` with `UICollectionViewListCell` and `UIListContentConfiguration`.
 - **Forms with fixed fields:** `FormScrollView` (`UIScrollView` with a vertical `UIStackView`) built from Design System components (`FormSectionView`, `TextFieldRow`, `TextViewRow`, `ToggleRow`, `DatePickerRow`, `CurrencyFieldRow`), which reproduce the `insetGrouped` look. This avoids cell reuse problems with fields being edited. The keyboard is handled with `view.keyboardLayoutGuide`.
 - **Empty, loading and error states:** `UIContentUnavailableConfiguration` (iOS 17), shown in a `UIContentUnavailableView` placed below the screen header.
-- **Primary button:** `PrimaryButton` (`UIButton.Configuration.filled()`, size `.large`, 54 pt minimum height), full width inside a `FooterActionView` at the bottom of the screen, above the keyboard (`keyboardLayoutGuide`). The `.destructive` style (red text on a card background) is used for "Remover participante". During operations, it uses `configuration.showsActivityIndicator = true`.
+- **Primary button:** `PrimaryButton` (`UIButton.Configuration.filled()`, size `.large`, 54 pt minimum height), full width inside a `FooterActionView` at the bottom of the screen, above the keyboard (`keyboardLayoutGuide`). Exception for long forms: on screen 2 (`GroupRules`) the button is the last item of the `FormScrollView` and scrolls with the content instead of being pinned. The `.destructive` style (red text on a card background) is used for "Remover participante". During operations, it uses `configuration.showsActivityIndicator = true`.
 - **Titles:** in the `ScreenHeaderView`, never in the navigation bar: `largeTitle` (34 bold) on the group list and `title` (28 bold) on the other screens.
 - **External links** (suggestions, privacy, support): opened in `SFSafariViewController`.
 - **Texts:** all through String Catalog keys. The tables below list the key and the pt-BR text. Shared keys are in 5.12.
@@ -572,7 +572,7 @@ sequenceDiagram
   - "Regras (opcional)": `CurrencyFieldRow` for the minimum value and another for the maximum value (`keyboardType = .numberPad`, digits fill the cents from right to left and the value is formatted with `Decimal.FormatStyle.Currency`), `ToggleRow` "Data da confraternização" which, when on, shows a `DatePickerRow` "Data" with the compact picker on the right (`UIDatePicker` with `datePickerMode = .date`, `preferredDatePickerStyle = .compact`, `minimumDate` = today, `maximumDate` = one year from today) and `TextFieldRow` for the location.
   - "Observações": `TextViewRow` without a title, with the footer "Todos os participantes veem estas regras."
 - Error messages (`InlineErrorLabel`) below each field.
-- Bottom: `PrimaryButton` "Próximo: participantes" (disabled until the name is valid).
+- End of the form: `PrimaryButton` "Próximo: participantes" (disabled until the name is valid), added as the last item of the `FormScrollView`, after the "Observações" section, so it scrolls with the content. This is the one exception to the pinned primary button (section 5.0): the form is long enough that a pinned button covered part of "Observações".
 
 **States**
 
